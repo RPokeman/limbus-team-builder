@@ -1829,6 +1829,30 @@
     "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Blind_Obsession_Ishmael.png/130px-Blind_Obsession_Ishmael.png"
   },
   {
+    "page": "Tears_of_the_Tarnished_Blood_汚血泣淚_Ishmael",
+    "name": "Tears of the Tarnished Blood 汚血泣淚 Ishmael",
+    "sinner": "Ishmael",
+    "tier": "WAW",
+    "releaseDate": "2026-12-10",
+    "isDefault": false,
+    "affinity": "gluttony",
+    "type": "pierce",
+    "cost": {
+      "wrath": 0,
+      "lust": 0,
+      "sloth": 0,
+      "gluttony": 0,
+      "gloom": 0,
+      "pride": 0,
+      "envy": 0
+    },
+    "statusTags": [
+      "rupture",
+      "poise"
+    ],
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Placeholder_E.G.O.png/130px-Placeholder_E.G.O.png"
+  },
+  {
     "page": "What_is_Cast_Rodion",
     "name": "What is Cast Rodion",
     "sinner": "Rodion",

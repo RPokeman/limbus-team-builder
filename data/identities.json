@@ -1481,6 +1481,46 @@
     ]
   },
   {
+    "page": "Heishou_Pack_-_Si_Branch_Adept_Meursault",
+    "name": "Heishou Pack - Si Branch Adept Meursault",
+    "prefix": "Heishou Pack - Si Branch Adept",
+    "sinner": "Meursault",
+    "rarity": 3,
+    "releaseDate": "2026-12-10",
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Placeholder_Identity.png/256px-Placeholder_Identity.png",
+    "skills": [
+      {
+        "slot": "skill1",
+        "sin": "envy",
+        "type": "slash"
+      },
+      {
+        "slot": "skill2",
+        "sin": "gluttony",
+        "type": "slash"
+      },
+      {
+        "slot": "skill3",
+        "sin": "pride",
+        "type": "slash"
+      },
+      {
+        "slot": "defense",
+        "sin": "gluttony",
+        "type": "clashable_guard"
+      }
+    ],
+    "affinities": [
+      "envy",
+      "gluttony",
+      "pride"
+    ],
+    "statusTags": [
+      "rupture",
+      "poise"
+    ]
+  },
+  {
     "page": "LCB_Sinner_Hong_Lu",
     "name": "LCB Sinner Hong Lu",
     "prefix": "LCB Sinner",
@@ -3046,6 +3086,46 @@
     "statusTags": [
       "poise",
       "tremor"
+    ]
+  },
+  {
+    "page": "Night_Drifter_of_the_Drunken_Palm_Sinclair",
+    "name": "Night Drifter of the Drunken Palm Sinclair",
+    "prefix": "Night Drifter of the Drunken Palm",
+    "sinner": "Sinclair",
+    "rarity": 3,
+    "releaseDate": "2026-12-10",
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Placeholder_Identity.png/256px-Placeholder_Identity.png",
+    "skills": [
+      {
+        "slot": "skill1",
+        "sin": "lust",
+        "type": "slash"
+      },
+      {
+        "slot": "skill2",
+        "sin": "gluttony",
+        "type": "slash"
+      },
+      {
+        "slot": "skill3",
+        "sin": "pride",
+        "type": "slash"
+      },
+      {
+        "slot": "defense",
+        "sin": "gluttony",
+        "type": "evade"
+      }
+    ],
+    "affinities": [
+      "lust",
+      "gluttony",
+      "pride"
+    ],
+    "statusTags": [
+      "rupture",
+      "poise"
     ]
   },
   {
