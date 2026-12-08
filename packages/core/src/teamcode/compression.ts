@@ -1,5 +1,5 @@
 import pako from "pako";
-import { TEAM_PAYLOAD_BYTES } from "./payload";
+import { TEAM_PAYLOAD_BYTES } from "./payload.ts";
 
 function b64ToBytes(b64: string): Uint8Array {
   const bin = atob(b64);

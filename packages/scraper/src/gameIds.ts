@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { WikiClient } from "./wiki";
+import type { WikiClient } from "./wiki.ts";
 
 type CatalogEntry = { page: string; name: string; sinner: string };
 type IdentityEntry = CatalogEntry & { releaseDate: string };

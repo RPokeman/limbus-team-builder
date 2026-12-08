@@ -3,14 +3,9 @@
   "private": true,
   "packageManager": "pnpm@10.26.2",
   "scripts": {
-    "dev": "pnpm -r dev",
-    "build": "pnpm -r build",
+    "build": "pnpm -C apps/web build",
     "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint",
     "scrape": "pnpm -C packages/scraper scrape",
-    "web": "pnpm -C apps/web dev"
-  },
-  "devDependencies": {
-    "tsup": "^8.5.1"
+    "test": "node --test"
   }
 }

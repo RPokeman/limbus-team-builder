@@ -1,7 +1,7 @@
 // packages\scraper\src\parse\identities.ts
-import type { AttackType, IdentityRecord, IdentitySkillMeta, Sin } from "../types";
-import { categoriesToAffinities, categoriesToCoreStatusTags, extractCategories } from "./categories";
-import { extractSkillBlock, getParamLine, getSkillParam, parseDateDotsToIso } from "./wikitext";
+import type { AttackType, IdentityRecord, IdentitySkillMeta, Sin } from "../types.ts";
+import { categoriesToAffinities, categoriesToCoreStatusTags, extractCategories } from "./categories.ts";
+import { extractSkillBlock, getParamLine, getSkillParam, parseDateDotsToIso } from "./wikitext.ts";
 
 function normalizeSinner(raw: string): string {
   let v = raw.trim();

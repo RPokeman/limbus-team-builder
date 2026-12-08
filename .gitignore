@@ -1,9 +1,11 @@
 node_modules/
+/.pnpm-store/
 dist/
 dev-dist/
 coverage/
 apps/web/public/dataset.json
 apps/web/public/images/
+/.project-notes/
 
 .env
 .env.*

@@ -7,7 +7,7 @@ import {
   type Sin,
   type SinnerId,
   type TeamState,
-} from "./types";
+} from "./types.ts";
 
 function indexBaseIdentities(catalog: Catalog): Partial<Record<SinnerId, string>> {
   const bySinner: Partial<Record<SinnerId, string>> = {};

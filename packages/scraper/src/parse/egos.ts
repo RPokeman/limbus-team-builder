@@ -1,7 +1,7 @@
 // packages\scraper\src\parse\egos.ts
-import type { AttackType, EgoRisk, Sin } from "../types";
-import { extractCategories, categoriesToCoreStatusTags } from "./categories";
-import { getParamLine, parseDateDotsToIso } from "./wikitext";
+import type { AttackType, EgoRisk, Sin } from "../types.ts";
+import { extractCategories, categoriesToCoreStatusTags } from "./categories.ts";
+import { getParamLine, parseDateDotsToIso } from "./wikitext.ts";
 
 function normalizeSinner(raw: string): string {
   let v = raw.trim();

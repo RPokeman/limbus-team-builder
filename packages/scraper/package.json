@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "scrape": "tsx src/index.ts"
+    "scrape": "node src/index.ts",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "cheerio": "^1.1.2"
   },
   "devDependencies": {
     "@types/node": "^25.0.3",
-    "tsx": "^4.19.0",
     "typescript": "^5.5.0"
   }
 }

@@ -1,5 +1,5 @@
 // packages\scraper\src\portraits.ts
-import { WIKI_ORIGIN } from "./wiki";
+import { WIKI_ORIGIN } from "./wiki.ts";
 
 /**
  * Build a direct MediaWiki thumbnail URL:

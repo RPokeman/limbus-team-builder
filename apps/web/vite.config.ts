@@ -1,20 +1,14 @@
 // apps/web/vite.config.ts
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   base: process.env.VITE_BASE_PATH ?? "/",
+  publicDir: false,
 
   plugins: [
-    react(),
     VitePWA({
       registerType: "autoUpdate",
-
-      // Enable SW in `pnpm -C apps/web dev`
-      devOptions: {
-        enabled: true,
-      },
 
       // You can add real icons later; leaving empty avoids adding repo bloat now.
       manifest: {
@@ -55,6 +49,4 @@ export default defineConfig({
       },
     }),
   ],
-
-  server: {},
 });

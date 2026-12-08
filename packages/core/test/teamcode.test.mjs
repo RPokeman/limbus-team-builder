@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { DEFAULT_RESET_TEAM_CODE } from "../dist/baseline.js";
-import { normalizeTeamState } from "../dist/team.js";
+import { DEFAULT_RESET_TEAM_CODE } from "@limbus/core/baseline";
+import { normalizeTeamState } from "@limbus/core/team";
 import {
   decodeOuterTeamCode,
   decodeTeamStateFromOuterCodeSafe,
   encodeTeamStateToOuterCode,
-} from "../dist/teamcode.js";
-import { SINNER_ORDER } from "../dist/types.js";
+} from "@limbus/core/teamcode";
+import { SINNER_ORDER } from "@limbus/core/types";
 
 // This full loadout was imported into the game to verify the packing and ID mapping.
 const fullCode =

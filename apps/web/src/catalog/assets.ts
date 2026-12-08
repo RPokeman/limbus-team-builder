@@ -1,6 +1,6 @@
 import type { Catalog, EgoRecord, IdentityRecord } from "@limbus/core/types";
 
-const assetBaseUrl = (import.meta.env.VITE_API_ORIGIN || import.meta.env.BASE_URL).replace(/\/+$/, "");
+const assetBaseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
 
 function assetUrl(path: string) {
   return `${assetBaseUrl}/${path.replace(/^\/+/, "")}`;
@@ -52,10 +52,6 @@ function titleCase(s: string) {
 
 export function sinIconUrl(sin: string) {
   return assetUrl(`images/types/sin/${titleCase(sin)}.png`);
-}
-
-export function skillBgUrl(sin: string, skillIndex: 1 | 2 | 3) {
-  return assetUrl(`images/types/skill_bg/${sin}_${skillIndex}.png`);
 }
 
 export function physicalIconUrl(attackType: string) {

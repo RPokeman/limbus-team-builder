@@ -1,8 +1,8 @@
-import { decodeOuterTeamCode, encodeOuterTeamCode } from "./teamcode/compression";
-import { TEAM_PAYLOAD_BYTES, readBits, writeBits } from "./teamcode/payload";
-import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoTier, type TeamState } from "./types";
+import { decodeOuterTeamCode, encodeOuterTeamCode } from "./teamcode/compression.ts";
+import { TEAM_PAYLOAD_BYTES, readBits, writeBits } from "./teamcode/payload.ts";
+import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoTier, type TeamState } from "./types.ts";
 
-export { decodeOuterTeamCode, encodeOuterTeamCode } from "./teamcode/compression";
+export { decodeOuterTeamCode, encodeOuterTeamCode } from "./teamcode/compression.ts";
 
 const ITEM_BITS = 7;
 const SLOT_TYPE_BITS = 4;

@@ -1,7 +1,7 @@
 // packages\scraper\src\scrape\identities.ts
 import * as cheerio from "cheerio";
-import type { WikiClient } from "../wiki";
-import { fileNameFromThumbSrc, thumbUrlFromFileName } from "../portraits";
+import type { WikiClient } from "../wiki.ts";
+import { fileNameFromThumbSrc, thumbUrlFromFileName } from "../portraits.ts";
 
 export interface IdentityIndexEntry {
   page: string;

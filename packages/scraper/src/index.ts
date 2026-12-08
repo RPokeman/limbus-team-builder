@@ -1,12 +1,12 @@
 // packages\scraper\src\index.ts
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { createWikiClient } from "./wiki";
-import { scrapeIdentityIndex } from "./scrape/identities";
-import { scrapeEgoIndex } from "./scrape/egos";
-import { parseIdentityPage } from "./parse/identities";
-import { parseEgoPage } from "./parse/egos";
-import { refreshGameIds } from "./gameIds";
+import { createWikiClient } from "./wiki.ts";
+import { scrapeIdentityIndex } from "./scrape/identities.ts";
+import { scrapeEgoIndex } from "./scrape/egos.ts";
+import { parseIdentityPage } from "./parse/identities.ts";
+import { parseEgoPage } from "./parse/egos.ts";
+import { refreshGameIds } from "./gameIds.ts";
 
 async function main() {
   const wiki = createWikiClient({

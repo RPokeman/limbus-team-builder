@@ -1,5 +1,5 @@
 // packages\scraper\src\parse\categories.ts
-import type { Sin, StatusTag } from "../types";
+import type { Sin, StatusTag } from "../types.ts";
 
 const SIN_BY_LABEL: Record<string, Sin> = {
   Lust: "lust",

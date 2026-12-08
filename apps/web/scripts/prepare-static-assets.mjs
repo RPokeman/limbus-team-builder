@@ -7,15 +7,13 @@ const __dirname = path.dirname(__filename);
 
 const repoRoot = path.resolve(__dirname, "../../..");
 const dataDir = path.join(repoRoot, "data");
-const publicDir = path.join(repoRoot, "apps/web/public");
+const outputDir = path.join(repoRoot, "apps/web/dist");
 const sourceImagesDir = path.join(dataDir, "images");
-const targetImagesDir = path.join(publicDir, "images");
+const targetImagesDir = path.join(outputDir, "images");
 
 function readJson(fileName) {
   return JSON.parse(fs.readFileSync(path.join(dataDir, fileName), "utf8"));
 }
-
-fs.mkdirSync(publicDir, { recursive: true });
 
 const gameIds = readJson("game-ids.json");
 
@@ -35,9 +33,5 @@ const dataset = {
   egos: attachGameIds(readJson("egos.json"), gameIds.egos),
 };
 
-fs.writeFileSync(path.join(publicDir, "dataset.json"), `${JSON.stringify(dataset)}\n`);
-
-if (fs.existsSync(sourceImagesDir)) {
-  fs.rmSync(targetImagesDir, { recursive: true, force: true });
-  fs.cpSync(sourceImagesDir, targetImagesDir, { recursive: true });
-}
+fs.writeFileSync(path.join(outputDir, "dataset.json"), `${JSON.stringify(dataset)}\n`);
+fs.cpSync(sourceImagesDir, targetImagesDir, { recursive: true });
