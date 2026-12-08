@@ -4,7 +4,7 @@ export type StoredTeam = {
   code: string;
 };
 
-export const DEFAULT_TEAMS_COUNT = 20;
+export const DEFAULT_TEAMS_COUNT = 40;
 
 const STORAGE_KEY = "limbus_team_builder_v2_teams";
 

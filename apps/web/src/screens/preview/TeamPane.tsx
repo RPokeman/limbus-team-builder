@@ -1,51 +1,80 @@
-// apps/web/src/screens/preview/TeamPane.tsx
-import React, { useMemo, useState } from "react";
-import type { IdentityRecord, TeamState } from "@limbus/core/types";
-import { SINNER_ORDER } from "@limbus/core/types";
+import React, { useMemo } from "react";
+import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoRecord, type IdentityRecord,
+  type SinnerId, type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
+import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl } from "../../catalog/assets";
+import type { DetailsMode } from "./DetailsToggle";
 
-import { identityPortraitUrl, rarityBorderUrl } from "../../catalog/assets";
+const sinnerMarks: Record<SinnerId, string> = {
+  "Yi Sang": "YS", Faust: "FA", "Don Quixote": "DQ", "Ryōshū": "RY",
+  Meursault: "ME", "Hong Lu": "HL", Heathcliff: "HC", Ishmael: "IS",
+  Rodion: "RO", Sinclair: "SI", Outis: "OU", Gregor: "GR",
+};
 
-export default function TeamPane(props: {
-  identities: IdentityRecord[];
+const skillRows = [
+  { slot: "skill1", label: "I" },
+  { slot: "skill2", label: "II" },
+  { slot: "skill3", label: "III" },
+  { slot: "defense", label: "DEF" },
+] as const;
+
+export default function TeamPane({
+  dataset,
+  team,
+  detailsMode,
+  onClickCard,
+}: {
+  dataset: Catalog;
   team: TeamState;
-  detailsMode: "min" | "skills" | "ego";
+  detailsMode: DetailsMode;
   onClickCard: (slotIndex: number) => void;
 }) {
-  const { identities, team, detailsMode, onClickCard } = props;
-
-  const idsByPage = useMemo(() => {
-    const m = new Map<string, IdentityRecord>();
-    for (const id of identities) m.set(id.page, id);
-    return m;
-  }, [identities]);
+  const identities = useMemo(() => new Map(dataset.identities.map((id) => [id.page, id])), [dataset.identities]);
+  const egos = useMemo(() => new Map(dataset.egos.map((ego) => [ego.page, ego])), [dataset.egos]);
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
-        gap: 10,
-      }}
-    >
-      {SINNER_ORDER.map((sinner, idx) => {
-        const slot = team.slots[idx];
-        const ident = slot?.identityKey ? idsByPage.get(slot.identityKey) : undefined;
+    <div className="preview-roster-grid" data-view={detailsMode}>
+      {SINNER_ORDER.map((sinner, index) => {
+        const slot = team.slots[index];
+        const identity = slot ? identities.get(slot.identityKey) : undefined;
+        const label = identity?.prefix || identity?.name || sinner;
+        const action = detailsMode === "ego" ? "Edit E.G.O." : "Edit Identity";
 
         return (
           <button
             key={sinner}
-            onClick={() => onClickCard(idx)}
-            style={{
-              padding: 0,
-              border: "none",
-              background: "transparent",
-              cursor: "pointer",
-              outline: "none",
-              boxShadow: "none",
-              WebkitTapHighlightColor: "transparent",
-            }}
+            type="button"
+            className="preview-card"
+            aria-label={`${action} for ${sinner}`}
+            aria-describedby={`preview-card-description-${index}`}
+            onClick={() => onClickCard(index)}
           >
-            <IdentityCard identity={ident} identityKey={slot?.identityKey} detailsMode={detailsMode} />
+            {identity && (
+              <img
+                className="preview-card-portrait"
+                src={identityPortraitUrl(identity.page)}
+                alt=""
+                draggable={false}
+                decoding="async"
+                referrerPolicy="no-referrer"
+              />
+            )}
+            <img
+              className="preview-card-frame"
+              src={rarityBorderUrl(identity?.rarity ?? 1)}
+              alt=""
+              draggable={false}
+              decoding="async"
+            />
+            <span className="preview-card-rarity" aria-hidden="true">{"0".repeat(identity?.rarity ?? 1)}</span>
+            <span className="preview-card-emblem" title={sinner} aria-hidden="true">{sinnerMarks[sinner]}</span>
+            <span
+              id={`preview-card-description-${index}`}
+              className={detailsMode === "min" ? "preview-card-name" : "preview-sr-only"}
+            >
+              {label}
+            </span>
+            {detailsMode === "skills" && <SkillOverlay identity={identity} />}
+            {detailsMode === "ego" && <EgoOverlay slot={slot} egos={egos} />}
           </button>
         );
       })}
@@ -53,132 +82,46 @@ export default function TeamPane(props: {
   );
 }
 
-function IdentityCard(props: {
-  identity?: IdentityRecord;
-  identityKey?: string;
-  detailsMode: "min" | "skills" | "ego";
-}) {
-  const { identity, identityKey, detailsMode } = props;
-  const [hovered, setHovered] = useState(false);
-
-  const rarity = identity?.rarity ?? 1;
-
-  // Let the portrait define the card height (canonical image ratio).
-  const portrait = identity?.page ? identityPortraitUrl(identity.page) : "";
-  const border = rarityBorderUrl(rarity);
-
-  // Your tuned values
-  const BORDER_SCALE_X = 1.09;
-  const BORDER_SCALE_Y = 1.065;
-
-  // Show PREFIX only (identities.json provides identity.prefix)
-  const labelText = identity?.prefix ?? identityKey ?? "—";
-
+function SkillOverlay({ identity }: { identity?: IdentityRecord }) {
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        position: "relative",
-        width: "100%",
-        borderRadius: 10,
-        overflow: "hidden",
-        background: "#101015",
+    <span className="preview-card-overlay preview-skill-overlay">
+      {skillRows.map(({ slot, label }) => {
+        const skill: SkillMeta | undefined = identity?.skills.find((entry) => entry.slot === slot);
+        return (
+          <span className="preview-skill-row" data-sin={skill?.sin} key={slot} title={skill?.type.replaceAll("_", " ") ?? "Skill data unavailable"}>
+            <span>{label}</span>
+            {skill ? (
+              <img src={physicalIconUrl(skill.type)} alt={`${skill.sin} ${skill.type.replaceAll("_", " ")}`} />
+            ) : (
+              <span aria-label="Skill data unavailable">—</span>
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
-        boxShadow: hovered
-          ? "0 0 0 1px rgba(255, 210, 120, 0.95), 0 0 10px rgba(255, 210, 120, 0.35)"
-          : "none",
-        transition: "box-shadow 120ms ease",
-      }}
-    >
-      {portrait ? (
-        <img
-          src={portrait}
-          alt={identity?.name ?? identity?.page ?? "Identity"}
-          draggable={false}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          style={{
-            display: "block",
-            width: "100%",
-            height: "auto",
-            objectFit: "cover",
-            filter: detailsMode === "min" ? "none" : "brightness(0.55)",
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
-        />
-      ) : (
-        <div
-          style={{
-            height: 160,
-            display: "grid",
-            placeItems: "center",
-            opacity: 0.7,
-            fontSize: 12,
-          }}
-        >
-          No portrait
-        </div>
-      )}
-
-      {/* Border overlay: fill the card, then overscale so it reads flush */}
-      <img
-        src={border}
-        alt=""
-        draggable={false}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "fill",
-          pointerEvents: "none",
-          userSelect: "none",
-          transform: `scaleX(${BORDER_SCALE_X}) scaleY(${BORDER_SCALE_Y})`,
-          transformOrigin: "center",
-        }}
-      />
-
-      {/* Prefix label: in-game-ish (right aligned), no background, pure white, grows upward */}
-      <div
-        style={{
-          position: "absolute",
-          // right-anchored like the game UI
-          right: 21,
-          bottom: 28,
-
-          // constrain width so it doesn't look like a title card; lets it wrap upward from the right
-          maxWidth: "81%",
-
-          textAlign: "right",
-          color: "#F2C94C",
-
-          // font + stack: close approximation without bundling a proprietary font
-          fontFamily:
-            '"Roboto Condensed","Archivo Narrow","Noto Sans KR","Pretendard","Source Han Sans KR","Segoe UI",system-ui,sans-serif',
-          fontSize: 21,
-          fontWeight: 800,
-          lineHeight: 1.05,
-
-          // allow wrapping + growth upward
-          whiteSpace: "normal",
-          overflowWrap: "normal",
-          wordBreak: "normal",
-
-          textShadow:
-            "0 2px 0 rgba(45, 26, 5, 0.85), 0 0 6px rgba(255, 200, 90, 0.35)",
-
-          pointerEvents: "none",
-          userSelect: "none",
-        }}
-      >
-        {labelText}
-      </div>
-    </div>
+function EgoOverlay({ slot, egos }: { slot?: TeamSlot; egos: Map<string, EgoRecord> }) {
+  return (
+    <span className="preview-card-overlay preview-ego-overlay">
+      {EGO_TIER_ORDER.map((tier) => {
+        const key = slot?.egos[tier];
+        const ego = key ? egos.get(key) : undefined;
+        const sinnerSuffix = ego ? ` ${ego.sinner}` : "";
+        const name = ego?.name.endsWith(sinnerSuffix) ? ego.name.slice(0, -sinnerSuffix.length) : ego?.name;
+        return (
+          <span key={tier} className="preview-ego-row" data-sin={ego?.affinity} title={name ?? `${tier} empty`}>
+            <span className="preview-ego-tier">{tier}</span>
+            {ego && (
+              <>
+                <span className="preview-ego-name">{name}</span>
+                <img src={egoIconUrl(ego.page)} alt="" decoding="async" referrerPolicy="no-referrer" />
+              </>
+            )}
+          </span>
+        );
+      })}
+    </span>
   );
 }

@@ -1,23 +1,16 @@
-// apps/web/src/screens/preview/TeamReset.tsx
 import React from "react";
+import ControlIcon from "./ControlIcon";
 
-export default function TeamReset(props: { onReset: () => void }) {
+export default function TeamReset({ onReset }: { onReset: () => void }) {
   return (
     <button
-      onClick={props.onReset}
-      title="Reset Team"
-      style={{
-        width: 44,
-        height: 40,
-        borderRadius: 8,
-        border: "1px solid #3a1010",
-        background: "linear-gradient(180deg, #7a1212, #4b0d0d)",
-        color: "#fff",
-        cursor: "pointer",
-        fontWeight: 900,
-      }}
+      type="button"
+      className="preview-control preview-icon-button preview-reset"
+      onClick={onReset}
+      aria-label="Reset team"
+      title="Reset team"
     >
-      🗑
+      <ControlIcon name="reset" />
     </button>
   );
 }

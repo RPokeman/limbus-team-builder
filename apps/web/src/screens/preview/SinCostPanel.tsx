@@ -1,114 +1,53 @@
-// apps/web/src/screens/preview/SinCostPanel.tsx
 import React, { useMemo } from "react";
 import { computeSinAndCost } from "@limbus/core/team";
-import { SIN_ORDER, type Catalog, type TeamState } from "@limbus/core/types";
-
+import { SINNER_ORDER, SIN_ORDER, type Catalog, type TeamState } from "@limbus/core/types";
 import { sinIconUrl } from "../../catalog/assets";
 
-export default function SinCostPanel(props: { dataset: Catalog; team: TeamState }) {
-  const { dataset, team } = props;
-
+export default function SinCostPanel({ dataset, team }: { dataset: Catalog; team: TeamState }) {
   const { sinTotals, costTotals } = useMemo(() => computeSinAndCost(dataset, team), [dataset, team]);
-
-  const gridCols = "36px 72px 72px";
+  const completeIds = useMemo(() => new Set(dataset.identities
+    .filter(({ skills }) => ["skill1", "skill2", "skill3"].every((slot) => skills.some((skill) => skill.slot === slot)))
+    .map(({ page }) => page)), [dataset.identities]);
+  const partialGeneration = team.slots.some(({ identityKey }) => !completeIds.has(identityKey));
 
   return (
-    <div
-      style={{
-        borderRadius: 10,
-        border: "1px solid #1e1e22",
-        overflow: "hidden",
-        background: "#0f0f13",
-      }}
-    >
-      <div
-        style={{
-          padding: "10px 12px",
-          fontWeight: 900,
-          letterSpacing: 0.6,
-          borderBottom: "1px solid #1e1e22",
-          background: "linear-gradient(180deg, #1b1b22, #14141a)",
-        }}
-      >
-        SIN | COST
-      </div>
-
-      <div style={{ padding: 12, display: "grid", gap: 10 }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: gridCols,
-            gap: 10,
-            alignItems: "center",
-            opacity: 0.85,
-            fontSize: 11,
-            fontWeight: 900,
-          }}
-        >
-          <div />
-          <div style={{ textAlign: "center" }}>SIN</div>
-          <div style={{ textAlign: "center" }}>COST</div>
-        </div>
-
-        {SIN_ORDER.map((sin) => (
-          <div
-            key={sin}
-            style={{
-              display: "grid",
-              gridTemplateColumns: gridCols,
-              gap: 10,
-              alignItems: "center",
-            }}
-          >
-            <img
-              src={sinIconUrl(sin)}
-              alt=""
-              draggable={false}
-              loading="eager"
-              decoding="async"
-              style={{ width: 28, height: 28, display: "block" }}
-            />
-            <div
-              style={{
-                textAlign: "center",
-                fontWeight: 900,
-                fontSize: 20,
-                letterSpacing: 0.5,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {sinTotals[sin] ?? 0}
-            </div>
-            <div
-              style={{
-                textAlign: "center",
-                fontWeight: 900,
-                fontSize: 20,
-                letterSpacing: 0.5,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {costTotals[sin] ?? 0}
-            </div>
-          </div>
-        ))}
-
-        <button
-          style={{
-            marginTop: 6,
-            width: "100%",
-            padding: "10px 12px",
-            borderRadius: 10,
-            border: "1px solid #2b2b31",
-            background: "#15151a",
-            color: "#eee",
-            cursor: "pointer",
-            fontWeight: 900,
-          }}
-        >
-          Details
-        </button>
-      </div>
-    </div>
+    <section className="preview-panel preview-resources" aria-labelledby="preview-resources-heading">
+      <h2 id="preview-resources-heading" className="preview-panel-heading">Sin &amp; Cost</h2>
+      <table className="preview-resource-table" aria-label="Team Sin and E.G.O. cost totals">
+        <thead>
+          <tr><th scope="col">Sin</th><th scope="col">Gain</th><th scope="col">Cost</th></tr>
+        </thead>
+        <tbody>
+          {SIN_ORDER.map((sin) => (
+            <tr key={sin}>
+              <th scope="row"><img src={sinIconUrl(sin)} alt={sin} title={sin} /></th>
+              <td>{sinTotals[sin]}</td>
+              <td>{costTotals[sin]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {partialGeneration && <p className="preview-resource-note">Gain totals exclude missing skill data.</p>}
+      <details className="preview-resource-details">
+        <summary>Details</summary>
+        <table className="preview-resource-table preview-breakdown" aria-label="Resource totals by Sinner">
+          <thead>
+            <tr><th scope="col">Sinner</th><th scope="col">Gain</th><th scope="col">Cost</th></tr>
+          </thead>
+          <tbody>
+            {team.slots.map((slot, index) => {
+              const totals = computeSinAndCost(dataset, { slots: [slot] });
+              return (
+                <tr key={SINNER_ORDER[index]}>
+                  <th scope="row">{SINNER_ORDER[index]}</th>
+                  <td>{Object.values(totals.sinTotals).reduce((sum, value) => sum + value, 0)}</td>
+                  <td>{Object.values(totals.costTotals).reduce((sum, value) => sum + value, 0)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </details>
+    </section>
   );
 }

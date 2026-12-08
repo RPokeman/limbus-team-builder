@@ -7,6 +7,7 @@ import type { Catalog, TeamState } from "@limbus/core/types";
 
 import { setPortraits } from "../catalog/assets";
 import { loadDataset } from "../catalog/dataset";
+import type { DetailsMode } from "../screens/preview/DetailsToggle";
 import PreviewScreen from "../screens/preview/PreviewScreen";
 import SelectorScreen from "../screens/selector/SelectorScreen";
 import {
@@ -18,7 +19,6 @@ import {
 } from "../state/teamsStorage";
 import GameViewport from "./GameViewport";
 
-type DetailsMode = "min" | "skills" | "ego";
 type SelectorOptions = { mode?: "identities" | "ego"; sinnerIndex?: number };
 
 function getTeamState(code: string, catalog: Catalog): TeamState {
@@ -28,9 +28,11 @@ function getTeamState(code: string, catalog: Catalog): TeamState {
 export default function App(): JSX.Element {
   const [dataset, setDataset] = useState<Catalog | null>(null);
   const [datasetError, setDatasetError] = useState<string | null>(null);
-  const [teams, setTeams] = useState(() =>
-    loadTeamsFromStorage() ?? createDefaultTeams(DEFAULT_TEAMS_COUNT, DEFAULT_RESET_TEAM_CODE),
-  );
+  const [teams, setTeams] = useState(() => {
+    const defaults = createDefaultTeams(DEFAULT_TEAMS_COUNT, DEFAULT_RESET_TEAM_CODE);
+    const saved = loadTeamsFromStorage();
+    return saved ? [...saved, ...defaults.slice(saved.length)] : defaults;
+  });
   const [activeTeamIndex, setActiveTeamIndex] = useState(0);
   const [detailsMode, setDetailsMode] = useState<DetailsMode>("min");
   const [selector, setSelector] = useState<SelectorOptions | null>(null);
@@ -103,9 +105,9 @@ export default function App(): JSX.Element {
     );
   }
 
-  return (
-    <GameViewport>
-      {selector ? (
+  if (selector) {
+    return (
+      <GameViewport>
         <SelectorScreen
           dataset={dataset}
           teamState={teamState}
@@ -114,26 +116,28 @@ export default function App(): JSX.Element {
           initialSinnerIndex={selector.sinnerIndex}
           initialMode={selector.mode}
         />
-      ) : (
-        <PreviewScreen
-          dataset={dataset}
-          teams={teams}
-          activeTeamIndex={activeTeamIndex}
-          onSelectTeam={setActiveTeamIndex}
-          teamState={teamState}
-          teamName={activeTeam.name}
-          setTeamName={(name) => updateActiveTeam({ name })}
-          teamCode={activeTeam.code}
-          setTeamCode={loadTeamCode}
-          onResetTeam={() => updateActiveTeam({
-            name: `TEAMS #${activeTeamIndex + 1}`,
-            code: DEFAULT_RESET_TEAM_CODE,
-          })}
-          onEnterSelector={(mode, sinnerIndex) => setSelector({ mode, sinnerIndex })}
-          detailsMode={detailsMode}
-          setDetailsMode={setDetailsMode}
-        />
-      )}
-    </GameViewport>
+      </GameViewport>
+    );
+  }
+
+  return (
+    <PreviewScreen
+      dataset={dataset}
+      teams={teams}
+      activeTeamIndex={activeTeamIndex}
+      onSelectTeam={setActiveTeamIndex}
+      teamState={teamState}
+      teamName={activeTeam.name}
+      setTeamName={(name) => updateActiveTeam({ name })}
+      teamCode={activeTeam.code}
+      setTeamCode={loadTeamCode}
+      onResetTeam={() => updateActiveTeam({
+        name: `TEAMS #${activeTeamIndex + 1}`,
+        code: DEFAULT_RESET_TEAM_CODE,
+      })}
+      onEnterSelector={(mode, sinnerIndex) => setSelector({ mode, sinnerIndex })}
+      detailsMode={detailsMode}
+      setDetailsMode={setDetailsMode}
+    />
   );
 }

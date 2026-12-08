@@ -1,81 +1,54 @@
-// apps/web/src/screens/preview/TeamName.tsx
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import ControlIcon from "./ControlIcon";
 
-export default function TeamName(props: { name: string; onRename: (name: string) => void }) {
-  const { name, onRename } = props;
+export default function TeamName({ name, onRename }: { name: string; onRename: (name: string) => void }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(name);
+  const renameButton = useRef<HTMLButtonElement>(null);
 
-  const commit = () => {
-    const next = draft.trim() || name;
-    onRename(next);
+  function finish() {
     setEditing(false);
-  };
+    requestAnimationFrame(() => renameButton.current?.focus());
+  }
+
+  if (editing) {
+    return (
+      <form
+        className="preview-team-name"
+        onSubmit={(event) => {
+          event.preventDefault();
+          onRename(draft.trim() || name);
+          finish();
+        }}
+      >
+        <input
+          aria-label="Team name"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => { if (event.key === "Escape") finish(); }}
+          autoFocus
+        />
+        <button type="submit" className="preview-control">Save</button>
+      </form>
+    );
+  }
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-      {!editing ? (
-        <>
-          <div style={{ fontWeight: 900, letterSpacing: 0.4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            {name}
-          </div>
-          <button
-            onClick={() => {
-              setDraft(name);
-              setEditing(true);
-            }}
-            title="Rename"
-            style={{
-              width: 28,
-              height: 28,
-              borderRadius: 6,
-              border: "1px solid #2b2b31",
-              background: "#15151a",
-              color: "#eee",
-              cursor: "pointer",
-              fontWeight: 900,
-            }}
-          >
-            ✎
-          </button>
-        </>
-      ) : (
-        <>
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") commit();
-              if (e.key === "Escape") setEditing(false);
-            }}
-            autoFocus
-            style={{
-              width: 220,
-              maxWidth: "50vw",
-              padding: "7px 8px",
-              borderRadius: 6,
-              border: "1px solid #2b2b31",
-              background: "#0f0f13",
-              color: "#eee",
-              fontWeight: 800,
-            }}
-          />
-          <button
-            onClick={commit}
-            style={{
-              padding: "7px 10px",
-              borderRadius: 6,
-              border: "1px solid #2b2b31",
-              background: "#15151a",
-              color: "#eee",
-              cursor: "pointer",
-              fontWeight: 900,
-            }}
-          >
-            Save
-          </button>
-        </>
-      )}
+    <div className="preview-team-name">
+      <h1 title={name}>{name}</h1>
+      <button
+        ref={renameButton}
+        type="button"
+        className="preview-control preview-icon-button"
+        onClick={() => {
+          setDraft(name);
+          setEditing(true);
+        }}
+        aria-label="Rename team"
+        title="Rename team"
+      >
+        <ControlIcon name="rename" />
+      </button>
     </div>
   );
 }
