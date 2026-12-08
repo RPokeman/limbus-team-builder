@@ -1,38 +1,8 @@
 // apps/web/src/screens/selector/CatalogGrid.tsx
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import type { EgoRecord, IdentityRecord, TeamState, EgoTier } from "@limbus/core/types";
-import { VerticalDragScroll } from "../../components/VerticalDragScroll";
-import { egoIconUrl, identityPortraitUrl, rarityBorderUrl } from "../../assets";
-import { SINNER_ORDER } from "@limbus/core/types";
-
-function getName(rec: any): string {
-  return String(rec?.name ?? rec?.page ?? "");
-}
-
-function getTier(rec: any): EgoTier {
-  return (rec?.tier as EgoTier) ?? "ZAYIN";
-}
-
-function getSinnerName(rec: any): string {
-  return String(rec?.sinner ?? "");
-}
-
-function getRarity(rec: any): number {
-  return Number(rec?.rarity ?? 1);
-}
-
-function getIdentityKey(rec: any): string {
-  return String(rec?.page ?? rec?.key ?? rec?.id ?? "");
-}
-
-function getEgoKey(rec: any): string {
-  return String(rec?.page ?? rec?.key ?? rec?.id ?? "");
-}
-
-function sinnerIndexFromName(name: string): number | null {
-  const idx = SINNER_ORDER.indexOf(name as any);
-  return idx >= 0 ? idx : null;
-}
+import React, { useEffect, useRef, useState } from "react";
+import { SINNER_ORDER, type EgoRecord, type IdentityRecord, type TeamState } from "@limbus/core/types";
+import { egoIconUrl, identityPortraitUrl, rarityBorderUrl } from "../../catalog/assets";
+import { VerticalDragScroll } from "./VerticalDragScroll";
 
 function LazyImg(props: {
   src: string;
@@ -96,55 +66,25 @@ function LazyImg(props: {
 
 export function CatalogGrid(props: {
   mode: "identities" | "ego";
-  sinnerSelected: boolean;
 
   orderedKeys: string[];
   byIdentityKey: Map<string, IdentityRecord>;
   byEgoKey: Map<string, EgoRecord>;
 
   teamState: TeamState;
-  selectedSinnerIndex: number | null;
 
   onPickIdentity: (key: string) => void;
   onPickEgo: (key: string) => void;
 }) {
   const {
     mode,
-    sinnerSelected,
     orderedKeys,
     byIdentityKey,
     byEgoKey,
     teamState,
-    selectedSinnerIndex,
     onPickIdentity,
     onPickEgo,
   } = props;
-
-  const selectedIdentityKey = useMemo(() => {
-    if (selectedSinnerIndex == null) return "";
-    return teamState.slots[selectedSinnerIndex]?.identityKey ?? "";
-  }, [teamState, selectedSinnerIndex]);
-
-  const selectedEgos = useMemo(() => {
-    if (selectedSinnerIndex == null) return {};
-    return (teamState.slots[selectedSinnerIndex]?.egos ?? {}) as any;
-  }, [teamState, selectedSinnerIndex]);
-
-  const isIdentityActive = (rec: any, key: string) => {
-    if (sinnerSelected) return key === selectedIdentityKey;
-    const idx = sinnerIndexFromName(getSinnerName(rec));
-    if (idx == null) return false;
-    return (teamState.slots[idx]?.identityKey ?? "") === key;
-  };
-
-  const isEgoActive = (rec: any, key: string) => {
-    const tier = getTier(rec);
-    if (sinnerSelected) return key === String(selectedEgos?.[tier] ?? "");
-    const idx = sinnerIndexFromName(getSinnerName(rec));
-    if (idx == null) return false;
-    const cur = (teamState.slots[idx]?.egos ?? {}) as any;
-    return String(cur[tier] ?? "") === key;
-  };
 
   return (
     <div style={{ padding: 12, height: "100%", minHeight: 0 }}>
@@ -159,19 +99,22 @@ export function CatalogGrid(props: {
         >
           {orderedKeys.map((key) => {
             if (mode === "identities") {
-              const rec: any = byIdentityKey.get(key);
+              const rec = byIdentityKey.get(key);
               if (!rec) return null;
 
-              const active = isIdentityActive(rec, key);
-              const portrait = identityPortraitUrl(getIdentityKey(rec));
-              const border = rarityBorderUrl(getRarity(rec));
+              const slot = teamState.slots[SINNER_ORDER.indexOf(rec.sinner)];
+              const active = slot?.identityKey === rec.page;
+              const enabled = rec.gameId !== undefined;
+              const portrait = identityPortraitUrl(rec.page);
+              const border = rarityBorderUrl(rec.rarity);
 
               return (
                 <button
                   key={key}
                   onClick={() => onPickIdentity(key)}
-                  style={cardStyle(active, true)}
-                  title={getName(rec)}
+                  disabled={!enabled}
+                  style={cardStyle(active, enabled)}
+                  title={enabled ? rec.name : `${rec.name} (team code ID pending)`}
                 >
                   <div
                     style={{
@@ -185,7 +128,7 @@ export function CatalogGrid(props: {
                   >
                     <LazyImg
                       src={portrait}
-                      alt={getName(rec)}
+                      alt={rec.name}
                       style={{
                         position: "absolute",
                         inset: 0,
@@ -227,21 +170,30 @@ export function CatalogGrid(props: {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {getName(rec)}
+                    {rec.name}
                   </div>
+                  {!enabled && <small>Team code ID pending</small>}
                 </button>
               );
             }
 
-            const rec: any = byEgoKey.get(key);
+            const rec = byEgoKey.get(key);
             if (!rec) return null;
 
-            const tier = getTier(rec);
-            const active = isEgoActive(rec, key);
-            const icon = egoIconUrl(getEgoKey(rec));
+            const { tier } = rec;
+            const slot = teamState.slots[SINNER_ORDER.indexOf(rec.sinner)];
+            const active = slot?.egos[tier] === rec.page;
+            const enabled = rec.gameId !== undefined;
+            const icon = egoIconUrl(rec.page);
 
             return (
-              <button key={key} onClick={() => onPickEgo(key)} style={cardStyle(active, true)} title={getName(rec)}>
+              <button
+                key={key}
+                onClick={() => onPickEgo(key)}
+                disabled={!enabled}
+                style={cardStyle(active, enabled)}
+                title={enabled ? rec.name : `${rec.name} (team code ID pending)`}
+              >
                 <div
                   style={{
                     position: "relative",
@@ -254,7 +206,7 @@ export function CatalogGrid(props: {
                 >
                   <LazyImg
                     src={icon}
-                    alt={getName(rec)}
+                    alt={rec.name}
                     style={{
                       position: "absolute",
                       inset: 0,
@@ -296,8 +248,9 @@ export function CatalogGrid(props: {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {getName(rec)}
+                  {rec.name}
                 </div>
+                {!enabled && <small>Team code ID pending</small>}
               </button>
             );
           })}

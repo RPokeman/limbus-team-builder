@@ -1,13 +1,11 @@
-// apps/web/src/components/modals/TeamCodeModal.tsx
 import React, { useEffect, useState } from "react";
 
 export default function TeamCodeModal(props: {
   teamCode: string;
   setTeamCode: (code: string) => void;
-  error: string | null;
   onClose: () => void;
 }) {
-  const { teamCode, setTeamCode, error, onClose } = props;
+  const { teamCode, setTeamCode, onClose } = props;
   const [draft, setDraft] = useState(teamCode);
 
   useEffect(() => setDraft(teamCode), [teamCode]);
@@ -91,8 +89,6 @@ export default function TeamCodeModal(props: {
               lineHeight: 1.25,
             }}
           />
-
-          {error && <div style={{ color: "#ff6b6b", fontSize: 12 }}>{error}</div>}
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <button onClick={copy} style={btnWide()}>

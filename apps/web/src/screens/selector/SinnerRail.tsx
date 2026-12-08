@@ -2,9 +2,9 @@
 import React, { useMemo } from "react";
 import type { IdentityRecord, TeamState } from "@limbus/core/types";
 import { SINNER_ORDER } from "@limbus/core/types";
-import { identityPortraitUrl } from "../../assets";
+import { identityPortraitUrl } from "../../catalog/assets";
 
-type SinnerFilter = "ALL" | number;
+import type { SinnerFilter } from "./filtering";
 
 export function SinnerRail(props: {
   sinnerFilter: SinnerFilter;

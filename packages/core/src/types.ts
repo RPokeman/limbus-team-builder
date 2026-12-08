@@ -31,11 +31,13 @@ export const SINNER_ORDER: SinnerId[] = [
 
 export type IdentityRarity = 1 | 2 | 3;
 
-// Note: UI uses only ZAYIN/TETH/HE/WAW right now.
-export type EgoTier = "ZAYIN" | "TETH" | "HE" | "WAW" | "ALEPH";
+export const EGO_TIER_ORDER = ["ZAYIN", "TETH", "HE", "WAW", "ALEPH"] as const;
+export type EgoTier = (typeof EGO_TIER_ORDER)[number];
 
 // These come from your trusted JSON (lowercase).
 export type Sin = "wrath" | "lust" | "sloth" | "gluttony" | "gloom" | "pride" | "envy";
+
+export const SIN_ORDER: readonly Sin[] = ["wrath", "lust", "sloth", "gluttony", "gloom", "pride", "envy"];
 
 // These come from your trusted JSON (lowercase).
 export type PhysicalType =
@@ -64,15 +66,17 @@ export interface SkillMeta {
 }
 
 export interface IdentityRecord {
+  gameId?: number;
   page: string;
   name: string;
+  prefix?: string;
   sinner: SinnerId;
   rarity: IdentityRarity;
   releaseDate: string;
   skills: SkillMeta[];
   affinities: Sin[];
   statusTags: StatusTag[];
-  isBase: boolean;
+  portraitUrl?: string;
 }
 
 export interface EgoCost {
@@ -86,23 +90,23 @@ export interface EgoCost {
 }
 
 export interface EgoRecord {
+  gameId?: number;
   page: string;
   name: string;
   sinner: SinnerId;
   tier: EgoTier;
-  releaseDate: string;
+  releaseDate: string | null;
   isDefault: boolean;
   affinity: Sin;
   type: PhysicalType;
   cost: EgoCost;
   statusTags: StatusTag[];
+  portraitUrl?: string;
 }
 
-export interface OrdinalTables {
-  identityOrdinal: Record<SinnerId, Record<string, number>>;
-  egoOrdinal: Record<SinnerId, Record<EgoTier, Record<string, number>>>;
-  // optional: reserved low-bit patterns for specific EGOs (pos1 HE etc.)
-  egoFlags?: Record<SinnerId, Partial<Record<EgoTier, Record<string, number>>>>;
+export interface Catalog {
+  identities: IdentityRecord[];
+  egos: EgoRecord[];
 }
 
 export interface TeamSlot {
@@ -110,8 +114,11 @@ export interface TeamSlot {
   identityKey: string;
   // ego page keys by tier (matches egos.json "page")
   egos: Partial<Record<EgoTier, string>>;
+  // Preserve the game's slot field when editing an imported loadout.
+  slotType?: number;
 }
 
 export interface TeamState {
   slots: TeamSlot[]; // length 12, sinner order
+  headerBit?: number;
 }

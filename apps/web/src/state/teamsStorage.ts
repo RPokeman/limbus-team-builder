@@ -6,7 +6,7 @@ export type StoredTeam = {
 
 export const DEFAULT_TEAMS_COUNT = 20;
 
-const STORAGE_KEY = "limbus_team_builder_v1_teams";
+const STORAGE_KEY = "limbus_team_builder_v2_teams";
 
 export function createDefaultTeams(count: number, resetCode: string): StoredTeam[] {
   return Array.from({ length: count }, (_, i) => ({

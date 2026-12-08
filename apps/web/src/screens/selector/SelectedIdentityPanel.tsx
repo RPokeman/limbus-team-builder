@@ -1,14 +1,9 @@
 // apps/web/src/screens/selector/SelectedIdentityPanel.tsx
 import React, { useMemo } from "react";
-import type { EgoRecord, IdentityRecord, TeamState, EgoTier } from "@limbus/core/types";
-import { identityPortraitUrl } from "../../assets";
+import { EGO_TIER_ORDER, type EgoRecord, type IdentityRecord, type TeamState } from "@limbus/core/types";
+import { identityPortraitUrl } from "../../catalog/assets";
 
-const TIERS: EgoTier[] = ["ZAYIN", "TETH", "HE", "WAW", "ALEPH"];
 const CARD_ASPECT = 333 / 465;
-
-function getName(rec: any): string {
-  return String(rec?.name ?? rec?.page ?? "");
-}
 
 export function SelectedIdentityPanel(props: {
   sinnerIndex: number | null;
@@ -28,8 +23,8 @@ export function SelectedIdentityPanel(props: {
 
   const equipped = useMemo(() => {
     if (!slot) return [];
-    return TIERS.map((tier) => {
-      const key = String((slot.egos as any)?.[tier] ?? "");
+    return EGO_TIER_ORDER.map((tier) => {
+      const key = slot.egos[tier] ?? "";
       const rec = key ? egosByKey.get(key) ?? null : null;
       return { tier, key, rec };
     });
@@ -83,7 +78,7 @@ export function SelectedIdentityPanel(props: {
             {portrait ? (
               <img
                 src={portrait}
-                alt={identityRec ? getName(identityRec) : "Identity"}
+                alt={identityRec?.name ?? "Identity"}
                 draggable={false}
                 loading="lazy"
                 decoding="async"
@@ -131,7 +126,7 @@ export function SelectedIdentityPanel(props: {
             >
               <div style={{ fontWeight: 900 }}>{sinnerName}</div>
               <div style={{ fontSize: 12, opacity: 0.85, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {identityRec ? getName(identityRec) : "(no identity selected)"}
+                {identityRec?.name ?? "(no identity selected)"}
               </div>
             </div>
           </div>
@@ -153,7 +148,7 @@ export function SelectedIdentityPanel(props: {
                 }}
               >
                 <div style={{ fontWeight: 900, opacity: 0.9 }}>{tier}</div>
-                <div style={{ fontSize: 12, opacity: 0.85 }}>{rec ? getName(rec) : "(empty)"}</div>
+                <div style={{ fontSize: 12, opacity: 0.85 }}>{rec?.name ?? "(empty)"}</div>
               </div>
             ))}
           </div>

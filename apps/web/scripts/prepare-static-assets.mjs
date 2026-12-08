@@ -17,10 +17,22 @@ function readJson(fileName) {
 
 fs.mkdirSync(publicDir, { recursive: true });
 
+const gameIds = readJson("game-ids.json");
+
+function attachGameIds(records, mapping) {
+  const seen = new Set();
+  return records.map((record) => {
+    const gameId = mapping[record.page];
+    if (!Number.isInteger(gameId)) return record;
+    if (seen.has(gameId)) throw new Error(`Duplicate game ID ${gameId} for ${record.page}`);
+    seen.add(gameId);
+    return { ...record, gameId };
+  });
+}
+
 const dataset = {
-  identities: readJson("identities.json"),
-  egos: readJson("egos.json"),
-  ordinals: readJson("ordinals.json"),
+  identities: attachGameIds(readJson("identities.json"), gameIds.identities),
+  egos: attachGameIds(readJson("egos.json"), gameIds.egos),
 };
 
 fs.writeFileSync(path.join(publicDir, "dataset.json"), `${JSON.stringify(dataset)}\n`);

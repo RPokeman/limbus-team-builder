@@ -1,36 +1,43 @@
-// apps/web/src/assets.ts
-import type { EgoTier } from "@limbus/core/types";
+import type { Catalog, EgoRecord, IdentityRecord } from "@limbus/core/types";
 
-const configuredApiOrigin = (import.meta as any).env?.VITE_API_ORIGIN?.toString();
-export const API_ORIGIN =
-  configuredApiOrigin && configuredApiOrigin.length > 0
-    ? configuredApiOrigin.replace(/\/+$/, "")
-    : ((import.meta as any).env?.BASE_URL ?? "/").toString().replace(/\/+$/, "");
+const assetBaseUrl = (import.meta.env.VITE_API_ORIGIN || import.meta.env.BASE_URL).replace(/\/+$/, "");
 
 function assetUrl(path: string) {
-  return `${API_ORIGIN}/${path.replace(/^\/+/, "")}`;
+  return `${assetBaseUrl}/${path.replace(/^\/+/, "")}`;
 }
 
-// Filled at runtime from /dataset
 type Portraits = {
   identities: Record<string, string>;
   egos: Record<string, string>;
 };
 
-let PORTRAITS: Portraits | null = null;
+let portraits: Portraits | null = null;
 
-export function setPortraits(p: Portraits | null) {
-  PORTRAITS = p;
+function indexPortraits(records: (IdentityRecord | EgoRecord)[]): Record<string, string> {
+  const urls: Record<string, string> = {};
+  for (const record of records) {
+    const page = String(record?.page ?? "");
+    const url = String(record?.portraitUrl ?? "");
+    if (page && url) urls[page] = url;
+  }
+  return urls;
+}
+
+export function setPortraits(catalog: Catalog) {
+  portraits = {
+    identities: indexPortraits(catalog.identities),
+    egos: indexPortraits(catalog.egos),
+  };
 }
 
 export function identityPortraitUrl(identityPage: string) {
-  const url = PORTRAITS?.identities?.[identityPage];
+  const url = portraits?.identities[identityPage];
   if (url) return url;
   return assetUrl(`images/identities/${encodeURIComponent(identityPage)}.png`);
 }
 
 export function egoIconUrl(egoPage: string) {
-  const url = PORTRAITS?.egos?.[egoPage];
+  const url = portraits?.egos[egoPage];
   if (url) return url;
   return assetUrl(`images/egos/${encodeURIComponent(egoPage)}.png`);
 }
@@ -64,5 +71,3 @@ export function physicalIconUrl(attackType: string) {
   const file = map[attackType] ?? "Slash.png";
   return assetUrl(`images/types/physical/${file}`);
 }
-
-export const EGO_TIER_ORDER: EgoTier[] = ["ZAYIN", "TETH", "HE", "WAW", "ALEPH"];

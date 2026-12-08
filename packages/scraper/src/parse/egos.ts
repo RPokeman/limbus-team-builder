@@ -1,5 +1,5 @@
 // packages\scraper\src\parse\egos.ts
-import type { AttackType, EgoRisk, Sin, StatusTag } from "../types";
+import type { AttackType, EgoRisk, Sin } from "../types";
 import { extractCategories, categoriesToCoreStatusTags } from "./categories";
 import { getParamLine, parseDateDotsToIso } from "./wikitext";
 
@@ -74,7 +74,7 @@ export function parseEgoPage(args: {
   const cost = parseCost(wikitext);
 
   const categories = extractCategories(wikitext);
-  const statusTags = categoriesToCoreStatusTags(categories) as StatusTag[];
+  const statusTags = categoriesToCoreStatusTags(categories);
 
   return {
     page,

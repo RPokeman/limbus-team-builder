@@ -17,13 +17,12 @@ const DATA_DIR = path.join(ROOT, "data");
 const IMAGES_DIR = path.join(DATA_DIR, "images");
 
 function readJson<T>(file: string): T {
-  const p = path.join(DATA_DIR, file);
-  return JSON.parse(fs.readFileSync(p, "utf8"));
+  return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-const identities = readJson<any[]>("identities.json");
-const egos = readJson<any[]>("egos.json");
-const ordinals = readJson<any>("ordinals.json");
+const identities = readJson<any[]>(path.join(DATA_DIR, "identities.json"));
+const egos = readJson<any[]>(path.join(DATA_DIR, "egos.json"));
+const ordinals = readJson<any>(path.resolve(__dirname, "../ordinals.json"));
 
 if (fs.existsSync(IMAGES_DIR)) {
   app.use("/images", express.static(IMAGES_DIR));

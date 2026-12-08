@@ -29,26 +29,3 @@ export interface IdentityRecord {
 
 /** EGO risk levels as seen on the wiki (kept as-is, uppercase) */
 export type EgoRisk = "ZAYIN" | "TETH" | "HE" | "WAW" | "ALEPH";
-
-export interface EgoSinCost {
-  sin: Sin;
-  cost: number; // blank => 0
-}
-
-export interface EgoSkillMeta {
-  sin: Sin;
-  type: AttackType; // EGOs are typically slash/blunt/pierce, but union is fine
-}
-
-export interface EgoRecord {
-  page: string;
-  name: string;
-  prefix: string;
-  sinner: string;
-  affinity: Sin;
-  risk: EgoRisk;
-  portraitUrl: string; // single URL only
-  sinCosts: EgoSinCost[];
-  skill: EgoSkillMeta; // awakening skill
-  statusTags: StatusTag[]; // core 7 only, derived from categories
-}

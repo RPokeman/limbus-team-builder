@@ -1,20 +1,11 @@
 // apps/web/src/screens/preview/SinCostPanel.tsx
 import React, { useMemo } from "react";
-import type { EgoRecord, IdentityRecord, OrdinalTables, Sin, TeamState } from "@limbus/core/types";
+import { computeSinAndCost } from "@limbus/core/team";
+import { SIN_ORDER, type Catalog, type TeamState } from "@limbus/core/types";
 
-import { sinIconUrl } from "../../assets";
-import { computeSinAndCost } from "../../state/computeSinCost";
+import { sinIconUrl } from "../../catalog/assets";
 
-type Dataset = {
-  identities: IdentityRecord[];
-  egos: EgoRecord[];
-  ordinals: OrdinalTables;
-  assetBaseUrl?: string;
-};
-
-const SIN_ORDER: Sin[] = ["wrath", "lust", "sloth", "gluttony", "gloom", "pride", "envy"];
-
-export default function SinCostPanel(props: { dataset: Dataset; team: TeamState }) {
+export default function SinCostPanel(props: { dataset: Catalog; team: TeamState }) {
   const { dataset, team } = props;
 
   const { sinTotals, costTotals } = useMemo(() => computeSinAndCost(dataset, team), [dataset, team]);

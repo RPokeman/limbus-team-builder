@@ -6,7 +6,7 @@ import { scrapeIdentityIndex } from "./scrape/identities";
 import { scrapeEgoIndex } from "./scrape/egos";
 import { parseIdentityPage } from "./parse/identities";
 import { parseEgoPage } from "./parse/egos";
-import { buildOrdinals } from "./ordinals";
+import { refreshGameIds } from "./gameIds";
 
 async function main() {
   const wiki = createWikiClient({
@@ -36,8 +36,6 @@ async function main() {
     );
   }
 
-  await writeFile(resolve(dataDir, "identities.json"), JSON.stringify(identities, null, 2), "utf8");
-
   /* ------------------ EGOs ------------------ */
 
   const egoIndex = await scrapeEgoIndex(wiki);
@@ -55,11 +53,9 @@ async function main() {
     );
   }
 
+  await refreshGameIds(dataDir, wiki, identities, egos);
+  await writeFile(resolve(dataDir, "identities.json"), JSON.stringify(identities, null, 2), "utf8");
   await writeFile(resolve(dataDir, "egos.json"), JSON.stringify(egos, null, 2), "utf8");
-
-  /* ------------------ Ordinals ------------------ */
-
-  await buildOrdinals(dataDir);
 }
 
 main().catch((e) => {

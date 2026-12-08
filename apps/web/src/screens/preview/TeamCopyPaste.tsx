@@ -1,11 +1,10 @@
 // apps/web/src/screens/preview/TeamCopyPaste.tsx
 import React, { useState } from "react";
-import TeamCodeModal from "../../components/modals/TeamCodeModal";
+import TeamCodeModal from "./TeamCodeModal";
 
 export default function TeamCopyPaste(props: {
   teamCode: string;
   setTeamCode: (code: string) => void;
-  teamCodeError: string | null;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -32,7 +31,6 @@ export default function TeamCopyPaste(props: {
         <TeamCodeModal
           teamCode={props.teamCode}
           setTeamCode={props.setTeamCode}
-          error={props.teamCodeError}
           onClose={() => setOpen(false)}
         />
       )}

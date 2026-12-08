@@ -15,14 +15,18 @@
       "types": "./dist/teamcode.d.ts",
       "default": "./dist/teamcode.js"
     },
+    "./team": {
+      "types": "./dist/team.d.ts",
+      "default": "./dist/team.js"
+    },
     "./baseline": {
       "types": "./dist/baseline.d.ts",
       "default": "./dist/baseline.js"
     }
   },
   "scripts": {
-    "build": "tsup src/types.ts src/teamcode.ts src/baseline.ts --dts --format esm --outDir dist",
-    "dev": "tsup src/types.ts src/teamcode.ts src/baseline.ts --dts --format esm --outDir dist --watch"
+    "build": "tsup src/types.ts src/teamcode.ts src/team.ts src/baseline.ts --dts --format esm --outDir dist",
+    "dev": "tsup src/types.ts src/teamcode.ts src/team.ts src/baseline.ts --dts --format esm --outDir dist --watch"
   },
   "dependencies": {
     "pako": "^2.1.0"

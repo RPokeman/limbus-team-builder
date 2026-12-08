@@ -1,30 +1,23 @@
 // apps/web/src/screens/preview/TeamPane.tsx
 import React, { useMemo, useState } from "react";
-import type { EgoRecord, IdentityRecord, OrdinalTables, TeamState } from "@limbus/core/types";
+import type { IdentityRecord, TeamState } from "@limbus/core/types";
 import { SINNER_ORDER } from "@limbus/core/types";
 
-import { identityPortraitUrl, rarityBorderUrl } from "../../assets";
-
-type Dataset = {
-  identities: IdentityRecord[];
-  egos: EgoRecord[];
-  ordinals: OrdinalTables;
-  assetBaseUrl?: string;
-};
+import { identityPortraitUrl, rarityBorderUrl } from "../../catalog/assets";
 
 export default function TeamPane(props: {
-  dataset: Dataset;
+  identities: IdentityRecord[];
   team: TeamState;
   detailsMode: "min" | "skills" | "ego";
   onClickCard: (slotIndex: number) => void;
 }) {
-  const { dataset, team, detailsMode, onClickCard } = props;
+  const { identities, team, detailsMode, onClickCard } = props;
 
   const idsByPage = useMemo(() => {
     const m = new Map<string, IdentityRecord>();
-    for (const id of dataset.identities) m.set(id.page, id);
+    for (const id of identities) m.set(id.page, id);
     return m;
-  }, [dataset.identities]);
+  }, [identities]);
 
   return (
     <div
@@ -79,7 +72,7 @@ function IdentityCard(props: {
   const BORDER_SCALE_Y = 1.065;
 
   // Show PREFIX only (identities.json provides identity.prefix)
-  const labelText = (identity as any)?.prefix ?? identityKey ?? "—";
+  const labelText = identity?.prefix ?? identityKey ?? "—";
 
   return (
     <div

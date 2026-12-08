@@ -1,5 +1,6 @@
 // apps/web/src/screens/selector/FilterPanel.tsx
 import React from "react";
+import { EGO_TIER_ORDER } from "@limbus/core/types";
 
 import type { SelectorMode, IdentityFilterState, EgoFilterState } from "./filtering";
 import {
@@ -7,7 +8,6 @@ import {
   ATTACK_TYPES,
   AFFINITIES,
   KEYWORDS,
-  EGO_TIER_ORDER,
   toggleInSet,
 } from "./filtering";
 

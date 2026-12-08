@@ -2,14 +2,6 @@
 import { WIKI_ORIGIN } from "./wiki";
 
 /**
- * Legacy: stable URL that redirects to canonical file location.
- * (Kept for compatibility, but the scraper index now uses thumb URLs instead.)
- */
-export function filePathUrlFromFileName(fileName: string): string {
-  return `${WIKI_ORIGIN}/wiki/Special:FilePath/${encodeURIComponent(fileName)}`;
-}
-
-/**
  * Build a direct MediaWiki thumbnail URL:
  *   /images/thumb/<FileName>/<N>px-<FileName>
  *
@@ -30,8 +22,4 @@ export function fileNameFromThumbSrc(src: string): string | null {
   const m = s.match(/\/images\/thumb\/([^/]+?)\/\d+px-/i);
   if (!m) return null;
   return decodeURIComponent(m[1]);
-}
-
-export function isUptiedFileName(fileName: string): boolean {
-  return /_uptied\./i.test(fileName);
 }

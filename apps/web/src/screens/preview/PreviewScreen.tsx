@@ -1,34 +1,25 @@
-// apps/web/src/screens/PreviewScreen.tsx
 import React from "react";
 
-import type { EgoRecord, IdentityRecord, OrdinalTables, TeamState } from "@limbus/core/types";
+import type { Catalog, TeamState } from "@limbus/core/types";
 
-import TeamsList from "./preview/TeamsList";
-import TeamName from "./preview/TeamName";
-import TeamCopyPaste from "./preview/TeamCopyPaste";
-import DetailsToggle from "./preview/DetailsToggle";
-import TeamReset from "./preview/TeamReset";
-import TeamPane from "./preview/TeamPane";
-import SinCostPanel from "./preview/SinCostPanel";
-import QuickButtons from "./preview/QuickButtons";
+import TeamsList from "./TeamsList";
+import TeamName from "./TeamName";
+import TeamCopyPaste from "./TeamCopyPaste";
+import DetailsToggle from "./DetailsToggle";
+import TeamReset from "./TeamReset";
+import TeamPane from "./TeamPane";
+import SinCostPanel from "./SinCostPanel";
+import QuickButtons from "./QuickButtons";
 
-import type { StoredTeam } from "../state/teamsStorage";
-
-type Dataset = {
-  identities: IdentityRecord[];
-  egos: EgoRecord[];
-  ordinals: OrdinalTables;
-  assetBaseUrl?: string;
-};
+import type { StoredTeam } from "../../state/teamsStorage";
 
 export default function PreviewScreen(props: {
-  dataset: Dataset;
+  dataset: Catalog;
   teams: StoredTeam[];
   activeTeamIndex: number;
   onSelectTeam: (idx: number) => void;
 
   teamState: TeamState;
-  setTeamState: React.Dispatch<React.SetStateAction<TeamState>>;
 
   teamName: string;
   setTeamName: (name: string) => void;
@@ -43,7 +34,6 @@ export default function PreviewScreen(props: {
 
   onEnterSelector: (initialMode?: "identities" | "ego", initialSinnerIndex?: number) => void;
 
-  teamCodeError: string | null;
 }) {
   const {
     dataset,
@@ -51,7 +41,6 @@ export default function PreviewScreen(props: {
     activeTeamIndex,
     onSelectTeam,
     teamState,
-    setTeamState,
     teamName,
     setTeamName,
     teamCode,
@@ -60,7 +49,6 @@ export default function PreviewScreen(props: {
     setDetailsMode,
     onResetTeam,
     onEnterSelector,
-    teamCodeError,
   } = props;
 
   return (
@@ -105,17 +93,16 @@ export default function PreviewScreen(props: {
         >
           <TeamName name={teamName} onRename={setTeamName} />
 
-          {/* swapped order: Details first, then copy/paste */}
           <DetailsToggle mode={detailsMode} setMode={setDetailsMode} />
 
-          <TeamCopyPaste teamCode={teamCode} setTeamCode={setTeamCode} teamCodeError={teamCodeError} />
+          <TeamCopyPaste teamCode={teamCode} setTeamCode={setTeamCode} />
 
           <TeamReset onReset={onResetTeam} />
         </div>
 
         <div className="hide-scrollbar" style={{ padding: 12, minHeight: 0, minWidth: 0, overflow: "auto" }}>
           <TeamPane
-            dataset={dataset}
+            identities={dataset.identities}
             team={teamState}
             detailsMode={detailsMode}
             onClickCard={(slotIndex) => onEnterSelector("identities", slotIndex)}
