@@ -13,9 +13,14 @@ export default function TeamCopyPaste({
 
   return (
     <>
-      <button type="button" className="preview-control" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        className="preview-control preview-team-code"
+        aria-label="Team Code"
+        title="Team Code"
+        onClick={() => setOpen(true)}
+      >
         <ControlIcon name="copy" />
-        <span>Team Code</span>
       </button>
       {open && <TeamCodeModal teamCode={teamCode} setTeamCode={setTeamCode} onClose={() => setOpen(false)} />}
     </>

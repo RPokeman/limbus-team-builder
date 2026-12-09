@@ -12,9 +12,9 @@ export default function SinCostPanel({ dataset, team }: { dataset: Catalog; team
 
   return (
     <section className="preview-panel preview-resources" aria-labelledby="preview-resources-heading">
-      <h2 id="preview-resources-heading" className="preview-panel-heading">Sin &amp; Cost</h2>
+      <h2 id="preview-resources-heading" className="preview-panel-heading">Sin <span aria-hidden="true">|</span> Cost</h2>
       <table className="preview-resource-table" aria-label="Team Sin and E.G.O. cost totals">
-        <thead>
+        <thead className="preview-sr-only">
           <tr><th scope="col">Sin</th><th scope="col">Gain</th><th scope="col">Cost</th></tr>
         </thead>
         <tbody>
@@ -27,7 +27,7 @@ export default function SinCostPanel({ dataset, team }: { dataset: Catalog; team
           ))}
         </tbody>
       </table>
-      {partialGeneration && <p className="preview-resource-note">Gain totals exclude missing skill data.</p>}
+      {partialGeneration && <p className="preview-resource-note">Gain excludes missing skill data.</p>}
     </section>
   );
 }

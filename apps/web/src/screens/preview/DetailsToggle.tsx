@@ -33,12 +33,13 @@ export default function DetailsToggle({
         ref={toggle}
         className="preview-control preview-details-toggle"
         type="button"
+        aria-label={expanded ? "Close roster details" : "Details"}
         aria-controls={optionsId}
         aria-expanded={expanded}
         onClick={() => setMode(expanded ? "min" : "skills")}
       >
         <ControlIcon name="details" />
-        Details
+        <span className="preview-details-label">Details</span>
       </button>
       <div className="preview-details-reveal" aria-hidden={!expanded} id={optionsId}>
         <div className="preview-details-options" role="group" aria-label="Roster detail view">

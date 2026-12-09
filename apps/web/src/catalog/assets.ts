@@ -52,10 +52,14 @@ export function rarityMarkUrl(rarity: number) {
 
 const formationImages = "images/ui/formation";
 
+export function formationImageUrl(path: string) {
+  return assetUrl(`${formationImages}/${path}.png`);
+}
+
 export type PreviewControlIconName = "rename" | "copy" | "reset" | "identity" | "ego" | "details";
 
 export function previewControlIconUrl(name: PreviewControlIconName) {
-  return assetUrl(`${formationImages}/controls/${name}.png`);
+  return formationImageUrl(`controls/${name}`);
 }
 
 const sinnerEmblemDirectory = "images/types/sinner_emblem";
@@ -83,7 +87,11 @@ export function sinnerEmblemUrl(sinner: SinnerId) {
 }
 
 export function sinIconUrl(sin: Sin) {
-  return assetUrl(`${formationImages}/sin/${sin}.png`);
+  return formationImageUrl(`sin/${sin}`);
+}
+
+export function skillFrameUrl(sin: Sin, slot: 1 | 2 | 3) {
+  return assetUrl(`images/types/skill_bg/${sin}_${slot}.png`);
 }
 
 export function physicalIconUrl(attackType: string) {

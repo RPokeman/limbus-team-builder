@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoRecord, type IdentityRecord,
   type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
-import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl, rarityMarkUrl,
-  sinnerEmblemRingUrl, sinnerEmblemUrl } from "../../catalog/assets";
+import { egoIconUrl, formationImageUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl, rarityMarkUrl,
+  sinnerEmblemRingUrl, sinnerEmblemUrl, skillFrameUrl } from "../../catalog/assets";
 import type { DetailsMode } from "./DetailsToggle";
 import identityNameBreaks from "../../../../../data/identity-name-breaks.json";
 
@@ -21,10 +21,10 @@ function formatIdentityName(label: string, gameId?: number) {
 }
 
 const skillRows = [
-  { slot: "skill1", label: "I" },
-  { slot: "skill2", label: "II" },
-  { slot: "skill3", label: "III" },
-  { slot: "defense", label: "DEF" },
+  { slot: "skill1", label: "I", number: 1 },
+  { slot: "skill2", label: "II", number: 2 },
+  { slot: "skill3", label: "III", number: 3 },
+  { slot: "defense", label: "DEF", number: null },
 ] as const;
 
 export default function TeamPane({
@@ -96,13 +96,16 @@ export default function TeamPane({
 function SkillOverlay({ identity }: { identity?: IdentityRecord }) {
   return (
     <span className="preview-card-overlay preview-skill-overlay">
-      {skillRows.map(({ slot, label }) => {
+      {skillRows.map(({ slot, label, number }) => {
         const skill: SkillMeta | undefined = identity?.skills.find((entry) => entry.slot === slot);
+        const frame = skill && (number ? skillFrameUrl(skill.sin, number) : formationImageUrl("overlays/defense"));
         return (
-          <span className="preview-skill-row" data-sin={skill?.sin} key={slot} title={skill?.type.replaceAll("_", " ") ?? "Skill data unavailable"}>
+          <span className="preview-skill-row" key={slot} title={skill?.type.replaceAll("_", " ") ?? "Skill data unavailable"}>
             <span>{label}</span>
             {skill ? (
-              <img src={physicalIconUrl(skill.type)} alt={`${skill.sin} ${skill.type.replaceAll("_", " ")}`} />
+              <span className="preview-skill-icon" style={{ backgroundImage: `url("${frame}")` }}>
+                <img src={physicalIconUrl(skill.type)} alt={`${skill.sin} ${skill.type.replaceAll("_", " ")}`} />
+              </span>
             ) : (
               <span aria-label="Skill data unavailable">—</span>
             )}
@@ -121,13 +124,14 @@ function EgoOverlay({ slot, egos }: { slot?: TeamSlot; egos: Map<string, EgoReco
         const ego = key ? egos.get(key) : undefined;
         const sinnerSuffix = ego ? ` ${ego.sinner}` : "";
         const name = ego?.name.endsWith(sinnerSuffix) ? ego.name.slice(0, -sinnerSuffix.length) : ego?.name;
+        const tierIcon = formationImageUrl(`overlays/${tier.toLowerCase()}-${ego ? "equipped" : "empty"}`);
         return (
           <span key={tier} className="preview-ego-row" data-sin={ego?.affinity} title={name ?? `${tier} empty`}>
-            <span className="preview-ego-tier">{tier}</span>
+            <img className="preview-ego-tier" src={tierIcon} alt={tier} draggable={false} />
             {ego && (
               <>
                 <span className="preview-ego-name">{name}</span>
-                <img src={egoIconUrl(ego.page)} alt="" decoding="async" referrerPolicy="no-referrer" />
+                <img className="preview-ego-portrait" src={egoIconUrl(ego.page)} alt="" decoding="async" referrerPolicy="no-referrer" />
               </>
             )}
           </span>

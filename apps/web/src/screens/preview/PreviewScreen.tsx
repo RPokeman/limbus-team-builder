@@ -1,5 +1,6 @@
 import React from "react";
 import type { Catalog, TeamState } from "@limbus/core/types";
+import { formationImageUrl } from "../../catalog/assets";
 import type { StoredTeam } from "../../state/teamsStorage";
 import DetailsToggle, { type DetailsMode } from "./DetailsToggle";
 import QuickButtons from "./QuickButtons";
@@ -10,6 +11,25 @@ import TeamPane from "./TeamPane";
 import TeamReset from "./TeamReset";
 import TeamsList from "./TeamsList";
 import "./preview.css";
+
+const formationBackgrounds = {
+  "--roster-art": `url("${formationImageUrl("panels/roster")}")`,
+  "--teams-art": `url("${formationImageUrl("panels/teams")}")`,
+  "--sin-cost-art": `url("${formationImageUrl("panels/sin-cost")}")`,
+  "--dialog-art": `url("${formationImageUrl("panels/code-dialog")}")`,
+  "--code-field-art": `url("${formationImageUrl("panels/code-field")}")`,
+  "--team-row-art": `url("${formationImageUrl("controls/team-row")}")`,
+  "--team-row-selected-art": `url("${formationImageUrl("controls/team-row-selected")}")`,
+  "--team-row-hover-art": `url("${formationImageUrl("controls/team-row-hover")}")`,
+  "--team-name-art": `url("${formationImageUrl("controls/team-name-face")}")`,
+  "--toolbar-button-art": `url("${formationImageUrl("controls/toolbar-face")}")`,
+  "--dialog-button-art": `url("${formationImageUrl("controls/popup-face")}")`,
+  "--details-art": `url("${formationImageUrl("controls/details-face")}")`,
+  "--details-expanded-art": `url("${formationImageUrl("controls/details-hover")}")`,
+  "--catalog-button-art": `url("${formationImageUrl("controls/catalog-face")}")`,
+  "--catalog-hover-art": `url("${formationImageUrl("controls/catalog-hover")}")`,
+  "--ego-row-art": `url("${formationImageUrl("overlays/ego-row")}")`,
+} as React.CSSProperties;
 
 export default function PreviewScreen({
   dataset,
@@ -41,7 +61,7 @@ export default function PreviewScreen({
   onEnterSelector: (mode?: "identities" | "ego", sinnerIndex?: number) => void;
 }) {
   return (
-    <main className="team-preview">
+    <main className="team-preview" style={formationBackgrounds}>
       <div className="preview-layout">
         <TeamsList teams={teams} activeIndex={activeTeamIndex} onSelect={onSelectTeam} />
 
@@ -50,9 +70,11 @@ export default function PreviewScreen({
             <div className="preview-team-actions">
               <TeamName key={activeTeamIndex} name={teamName} onRename={setTeamName} />
               <TeamCopyPaste teamCode={teamCode} setTeamCode={setTeamCode} />
+            </div>
+            <div className="preview-roster-actions">
+              <DetailsToggle mode={detailsMode} setMode={setDetailsMode} />
               <TeamReset onReset={onResetTeam} />
             </div>
-            <DetailsToggle mode={detailsMode} setMode={setDetailsMode} />
           </header>
           <TeamPane
             dataset={dataset}
