@@ -71,9 +71,7 @@ export default function TeamPane({
                 />
               )}
             </span>
-            <span className="preview-card-frame-layer" aria-hidden="true">
-              <img className="preview-card-frame" src={rarityBorderUrl(rarity)} alt="" draggable={false} decoding="async" />
-            </span>
+            <img className="preview-card-frame" src={rarityBorderUrl(rarity)} alt="" draggable={false} decoding="async" aria-hidden="true" />
             <img className="preview-card-rarity" src={rarityMarkUrl(rarity)} alt="" draggable={false} aria-hidden="true" />
             <span className="preview-card-emblem" aria-hidden="true">
               <img className="preview-emblem-ring" src={sinnerEmblemRingUrl(rarity)} alt="" draggable={false} />

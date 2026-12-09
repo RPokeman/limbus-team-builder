@@ -309,9 +309,7 @@
 }
 
 .preview-card {
-  --portrait-inline-inset: 3.5cqw;
-  --portrait-top-inset: 2%;
-  --portrait-bottom-inset: 2.4%;
+  /* Unity's roster slot is 305 × 450. All card layers use the same scale. */
   --unity-slot-unit: calc(100cqw / 305);
   container-type: inline-size;
   position: relative;
@@ -330,7 +328,9 @@
 
 .preview-card-art {
   position: absolute;
-  inset: var(--portrait-top-inset) var(--portrait-inline-inset) var(--portrait-bottom-inset);
+  /* Unity portrait mask is 277 × 412 with its top-left at (6, 26). */
+  inset: calc(26 * var(--unity-slot-unit)) calc(22 * var(--unity-slot-unit))
+    calc(12 * var(--unity-slot-unit)) calc(6 * var(--unity-slot-unit));
   clip-path: polygon(6% 0, 94% 0, 100% 4%, 100% 96%, 94% 100%, 6% 100%, 0 96%, 0 4%);
   background: #1b2731;
 }
@@ -342,19 +342,9 @@
   background: linear-gradient(transparent 54%, #080b11ea 99%);
 }
 
-.preview-card-frame-layer {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
 .preview-card:hover .preview-card-frame { filter: brightness(1.14); }
 
-.preview-card-portrait,
-.preview-card-frame {
+.preview-card-portrait {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -364,8 +354,15 @@
 }
 
 .preview-card-frame {
-  object-fit: fill;
-  transform: scale(1.09, 1.065);
+  /* Unity [Image]Frame stretches its rect, then fits the sprite inside it. */
+  position: absolute;
+  z-index: 1;
+  top: calc(10 * var(--unity-slot-unit));
+  left: calc(-12 * var(--unity-slot-unit));
+  width: calc(319 * var(--unity-slot-unit));
+  height: calc(445 * var(--unity-slot-unit));
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .preview-roster-grid[data-view="skills"] .preview-card-portrait,
@@ -380,9 +377,8 @@
 }
 
 .preview-card-rarity {
-  /* Unity Grade is 110 × 50 at (20, 35), 14 right and 9 down from the mask. */
-  top: calc(var(--portrait-top-inset) + 9 * var(--unity-slot-unit));
-  left: calc(var(--portrait-inline-inset) + 14 * var(--unity-slot-unit));
+  top: calc(35 * var(--unity-slot-unit));
+  left: calc(20 * var(--unity-slot-unit));
   width: calc(110 * var(--unity-slot-unit));
   height: calc(50 * var(--unity-slot-unit));
   object-fit: contain;
@@ -391,10 +387,8 @@
 }
 
 .preview-card-emblem {
-  /* The Unity slot is 305 units wide. The badge overhangs the portrait
-     mask by 24 units at the top and 27 at the right. */
-  top: calc(var(--portrait-top-inset) - 24 * var(--unity-slot-unit));
-  right: calc(var(--portrait-inline-inset) - 27 * var(--unity-slot-unit));
+  top: calc(2 * var(--unity-slot-unit));
+  right: calc(-5 * var(--unity-slot-unit));
   width: calc(100 * var(--unity-slot-unit));
   aspect-ratio: 1;
   pointer-events: none;
@@ -423,9 +417,9 @@
 .preview-card-name {
   position: absolute;
   z-index: 2;
-  /* GroupName sits 21.6 units left of the mask's right edge and 17.99 above its bottom. */
-  right: calc(var(--portrait-inline-inset) + 21.6 * var(--unity-slot-unit));
-  bottom: calc(var(--portrait-bottom-inset) + 17.99 * var(--unity-slot-unit));
+  /* GroupName's bottom-right corner is at (261.4, 420.01) in the slot. */
+  right: calc(43.6 * var(--unity-slot-unit));
+  bottom: calc(29.99 * var(--unity-slot-unit));
   width: calc(230 * var(--unity-slot-unit));
   color: #f8c200;
   text-align: right;
