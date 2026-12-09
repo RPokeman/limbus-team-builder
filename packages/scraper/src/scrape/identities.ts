@@ -55,14 +55,10 @@ export async function scrapeIdentityIndex(wiki: WikiClient): Promise<IdentityInd
 
     if (seen.has(page)) return;
 
-    // Prefer the normal identity art when both normal and uptied art are present.
-    let $img = $card.find("img.IDArt:not(.IDUptieArt)[src*='/images/thumb/']").first();
-    if ($img.length === 0) {
-      $img = $card.find("img[src*='/images/thumb/']").first();
-    }
-    if ($img.length === 0) return;
-
-    const src = $img.attr("src");
+    // The roster uses Uptie art where the Identity has a separate portrait.
+    const src = $card.find("img.IDUptieArt[src*='/images/thumb/']").first().attr("src")
+      ?? $card.find("img.IDArt[src*='/images/thumb/']").first().attr("src")
+      ?? $card.find("img[src*='/images/thumb/']").first().attr("src");
     if (!src) return;
 
     const fileName = fileNameFromThumbSrc(src);

@@ -510,6 +510,18 @@
   text-align: left;
 }
 
+@media (hover: hover) {
+  .preview-card:hover {
+    /* PersonalityCardAnimator grows the whole card from 1.02 to 1.05. */
+    scale: calc(1.05 / 1.02);
+    z-index: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .preview-card { transition: scale 167ms cubic-bezier(.333333, 0, .666667, 1); }
+}
+
 .preview-card-art {
   position: absolute;
   /* Unity portrait mask is 277 × 412 with its top-left at (6, 26). */
@@ -525,8 +537,6 @@
   inset: 0;
   background: linear-gradient(transparent 54%, #080b11ea 99%);
 }
-
-.preview-card:hover .preview-card-frame { filter: brightness(1.14); }
 
 .preview-card-portrait {
   position: absolute;
