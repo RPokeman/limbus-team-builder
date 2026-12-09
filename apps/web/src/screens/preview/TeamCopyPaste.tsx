@@ -20,7 +20,7 @@ export default function TeamCopyPaste({
         title="Team Code"
         onClick={() => setOpen(true)}
       >
-        <ControlIcon name="copy" />
+        <ControlIcon name="copy" tint />
       </button>
       {open && <TeamCodeModal teamCode={teamCode} setTeamCode={setTeamCode} onClose={() => setOpen(false)} />}
     </>

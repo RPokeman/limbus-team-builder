@@ -14,7 +14,7 @@ export default function TeamName({ name, onRename }: { name: string; onRename: (
   if (editing) {
     return (
       <form
-        className="preview-team-name"
+        className="preview-team-name preview-team-name--editing"
         onSubmit={(event) => {
           event.preventDefault();
           onRename(draft.trim() || name);
@@ -34,12 +34,11 @@ export default function TeamName({ name, onRename }: { name: string; onRename: (
   }
 
   return (
-    <div className="preview-team-name">
-      <h1 title={name}>{name}</h1>
+    <h1 className="preview-team-name" aria-label={name}>
       <button
         ref={renameButton}
         type="button"
-        className="preview-control preview-icon-button"
+        className="preview-control preview-rename"
         onClick={() => {
           setDraft(name);
           setEditing(true);
@@ -47,8 +46,9 @@ export default function TeamName({ name, onRename }: { name: string; onRename: (
         aria-label="Rename team"
         title="Rename team"
       >
-        <ControlIcon name="rename" />
+        <span className="preview-team-name-label" title={name}>{name}</span>
+        <ControlIcon name="rename" tint />
       </button>
-    </div>
+    </h1>
   );
 }

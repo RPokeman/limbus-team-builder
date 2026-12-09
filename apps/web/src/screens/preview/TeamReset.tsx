@@ -5,12 +5,12 @@ export default function TeamReset({ onReset }: { onReset: () => void }) {
   return (
     <button
       type="button"
-      className="preview-control preview-icon-button preview-reset"
+      className="preview-control preview-reset"
       onClick={onReset}
       aria-label="Reset team"
       title="Reset team"
     >
-      <ControlIcon name="reset" />
+      <ControlIcon name="reset" tint />
     </button>
   );
 }

@@ -38,7 +38,7 @@ export default function DetailsToggle({
         aria-expanded={expanded}
         onClick={() => setMode(expanded ? "min" : "skills")}
       >
-        <ControlIcon name="details" />
+        <ControlIcon name="details" tint />
         <span className="preview-details-label">Details</span>
       </button>
       <div className="preview-details-reveal" aria-hidden={!expanded} id={optionsId}>
