@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { computeSinAndCost } from "@limbus/core/team";
-import { SINNER_ORDER, SIN_ORDER, type Catalog, type TeamState } from "@limbus/core/types";
+import { SIN_ORDER, type Catalog, type TeamState } from "@limbus/core/types";
 import { sinIconUrl } from "../../catalog/assets";
 
 export default function SinCostPanel({ dataset, team }: { dataset: Catalog; team: TeamState }) {
@@ -28,28 +28,6 @@ export default function SinCostPanel({ dataset, team }: { dataset: Catalog; team
         </tbody>
       </table>
       {partialGeneration && <p className="preview-resource-note">Gain totals exclude missing skill data.</p>}
-      <details className="preview-resource-details">
-        <summary>Details</summary>
-        <div className="preview-breakdown-viewport">
-          <table className="preview-resource-table preview-breakdown" aria-label="Resource totals by Sinner">
-            <thead>
-              <tr><th scope="col">Sinner</th><th scope="col">Gain</th><th scope="col">Cost</th></tr>
-            </thead>
-            <tbody>
-              {team.slots.map((slot, index) => {
-                const totals = computeSinAndCost(dataset, { slots: [slot] });
-                return (
-                  <tr key={SINNER_ORDER[index]}>
-                    <th scope="row">{SINNER_ORDER[index]}</th>
-                    <td>{Object.values(totals.sinTotals).reduce((sum, value) => sum + value, 0)}</td>
-                    <td>{Object.values(totals.costTotals).reduce((sum, value) => sum + value, 0)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </details>
     </section>
   );
 }
