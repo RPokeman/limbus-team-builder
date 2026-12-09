@@ -22,6 +22,7 @@ export default defineConfig({
       },
 
       workbox: {
+        globPatterns: ["**/*.{js,wasm,css,html,ttf}"],
         runtimeCaching: [
           {
             // Cache wiki.gg thumbnails/originals (now that you use /images/thumb/...)

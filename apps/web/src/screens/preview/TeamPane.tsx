@@ -4,6 +4,21 @@ import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoRecord, type Identi
 import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl, rarityMarkUrl,
   sinnerEmblemRingUrl, sinnerEmblemUrl } from "../../catalog/assets";
 import type { DetailsMode } from "./DetailsToggle";
+import identityNameBreaks from "../../../../../data/identity-name-breaks.json";
+
+const nameBreaksByGameId: Partial<Record<number, { title: string; breaks: number[] }>> = identityNameBreaks;
+
+function formatIdentityName(label: string, gameId?: number) {
+  const layout = gameId === undefined ? undefined : nameBreaksByGameId[gameId];
+  if (layout?.title !== label) return label;
+
+  let start = 0;
+  return [...layout.breaks, label.length].map((end) => {
+    const line = label.slice(start, end).trim();
+    start = end;
+    return line;
+  }).join("\n");
+}
 
 const skillRows = [
   { slot: "skill1", label: "I" },
@@ -68,7 +83,7 @@ export default function TeamPane({
               id={`preview-card-description-${index}`}
               className={detailsMode === "min" ? "preview-card-name" : "preview-sr-only"}
             >
-              {label}
+              {detailsMode === "min" ? formatIdentityName(label, identity?.gameId) : label}
               <span className="preview-sr-only">, {"0".repeat(rarity)} rarity</span>
             </span>
             {detailsMode === "skills" && <SkillOverlay identity={identity} />}

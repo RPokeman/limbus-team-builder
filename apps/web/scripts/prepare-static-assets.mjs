@@ -35,3 +35,4 @@ const dataset = {
 
 fs.writeFileSync(path.join(outputDir, "dataset.json"), `${JSON.stringify(dataset)}\n`);
 fs.cpSync(sourceImagesDir, targetImagesDir, { recursive: true });
+fs.copyFileSync(path.join(__dirname, "../src/assets/fonts/Mikodacs-OFL.txt"), path.join(outputDir, "Mikodacs-OFL.txt"));

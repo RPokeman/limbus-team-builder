@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Mikodacs";
+  src: url("../../assets/fonts/Mikodacs.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .team-preview {
   --preview-bg: #0d131a;
   --preview-panel: #161f29;
@@ -303,6 +311,7 @@
 .preview-card {
   --portrait-inline-inset: 3.5cqw;
   --portrait-top-inset: 2%;
+  --portrait-bottom-inset: 2.4%;
   --unity-slot-unit: calc(100cqw / 305);
   container-type: inline-size;
   position: relative;
@@ -321,7 +330,7 @@
 
 .preview-card-art {
   position: absolute;
-  inset: var(--portrait-top-inset) var(--portrait-inline-inset) 2.4%;
+  inset: var(--portrait-top-inset) var(--portrait-inline-inset) var(--portrait-bottom-inset);
   clip-path: polygon(6% 0, 94% 0, 100% 4%, 100% 96%, 94% 100%, 6% 100%, 0 96%, 0 4%);
   background: #1b2731;
 }
@@ -414,16 +423,27 @@
 .preview-card-name {
   position: absolute;
   z-index: 2;
-  right: 9%;
-  bottom: 8%;
-  left: 9%;
-  color: #ffe4ba;
+  /* GroupName sits 21.6 units left of the mask's right edge and 17.99 above its bottom. */
+  right: calc(var(--portrait-inline-inset) + 21.6 * var(--unity-slot-unit));
+  bottom: calc(var(--portrait-bottom-inset) + 17.99 * var(--unity-slot-unit));
+  width: calc(230 * var(--unity-slot-unit));
+  color: #f8c200;
   text-align: right;
-  font-size: clamp(12px, 10cqw, 23px);
-  font-weight: 800;
-  line-height: 1.1;
+  font-family: "Mikodacs", "Segoe UI", sans-serif;
+  font-size: calc(35 * var(--unity-slot-unit));
+  font-weight: 400;
+  font-synthesis: none;
+  /* TMP uses the face's 1.09 em line height minus 0.20 em. Tracking adds
+     the font asset's +6 to the label's -5 in hundredths of an em. */
+  line-height: 0.89;
+  letter-spacing: 0.01em;
+  word-spacing: -0.05em;
+  white-space: pre-line;
   overflow-wrap: anywhere;
-  text-shadow: 0 2px 4px #06090e;
+}
+
+.preview-card:first-child .preview-card-name {
+  width: calc(240 * var(--unity-slot-unit));
 }
 
 .preview-card-overlay {
