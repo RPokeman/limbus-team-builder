@@ -308,29 +308,42 @@
   min-width: 0;
   aspect-ratio: 305 / 450;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid #564335;
+  border: 0;
   border-radius: 7px;
   color: #fff;
-  background: #1b2731;
+  background: transparent;
   cursor: pointer;
   text-align: left;
 }
 
-.preview-card::after {
+.preview-card-art {
+  position: absolute;
+  inset: 2% 3.5% 2.4%;
+  clip-path: polygon(6% 0, 94% 0, 100% 4%, 100% 96%, 94% 100%, 6% 100%, 0 96%, 0 4%);
+  background: #1b2731;
+}
+
+.preview-card-art::after {
   content: "";
   position: absolute;
-  z-index: -1;
   inset: 0;
   background: linear-gradient(transparent 54%, #080b11ea 99%);
 }
 
-.preview-card:hover { border-color: var(--preview-copper); }
+.preview-card-frame-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.preview-card:hover .preview-card-frame { filter: brightness(1.14); }
 
 .preview-card-portrait,
 .preview-card-frame {
   position: absolute;
-  z-index: -2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -339,7 +352,6 @@
 }
 
 .preview-card-frame {
-  z-index: 0;
   object-fit: fill;
   transform: scale(1.09, 1.065);
 }
@@ -352,37 +364,125 @@
 .preview-card-rarity,
 .preview-card-emblem {
   position: absolute;
-  z-index: 1;
-  top: 5.5%;
-  display: grid;
-  place-items: center;
-  color: #fff1df;
-  background: #121a24ec;
-  border: 1px solid #a28265;
+  z-index: 3;
 }
 
 .preview-card-rarity {
-  left: 7%;
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-size: clamp(10px, 7.4cqw, 16px);
-  font-weight: 850;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+  top: 7.8%;
+  left: 6.6%;
+  width: 36%;
+  height: 11%;
+  display: flex;
+  align-items: center;
+  gap: 7%;
+  color: #e2b78e;
+}
+
+.preview-card-rarity[data-rarity="2"] { color: #f1c597; }
+.preview-card-rarity[data-rarity="3"] { color: #ffe299; }
+
+.preview-rarity-mark {
+  width: 16%;
+  height: 68%;
+  border: solid max(1px, 0.9cqw) currentColor;
+  border-radius: 30%;
+  background: #1a1a20b3;
+  transform: skew(-9deg);
+  box-shadow: 0 1px 3px #080d14;
 }
 
 .preview-card-emblem {
-  right: 7%;
-  width: 21%;
+  top: 0.5%;
+  right: -1.6%;
+  width: 32.8%;
   aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: solid max(1px, 1cqw) #ad886b;
   border-radius: 50%;
-  font-size: clamp(9px, 7cqw, 15px);
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  background: radial-gradient(circle at 42% 28%, #2e4050, #111821 74%);
+  box-shadow: inset 0 0 0 2px #121820, 0 2px 5px #04070c91;
+  color: #eee2d3;
+}
+
+.preview-emblem-mark {
+  width: 57%;
+  aspect-ratio: 1;
+  background: currentColor;
+}
+
+.preview-card-emblem[data-mark="glider"] .preview-emblem-mark {
+  clip-path: polygon(5% 44%, 97% 12%, 72% 92%, 54% 63%, 88% 22%, 43% 55%);
+}
+
+.preview-card-emblem[data-mark="hourglass"] .preview-emblem-mark {
+  color: #ead5f4;
+  clip-path: polygon(18% 8%, 82% 8%, 70% 24%, 57% 50%, 70% 76%, 82% 92%, 18% 92%, 30% 76%, 43% 50%, 30% 24%);
+}
+
+.preview-card-emblem[data-mark="windmill"] .preview-emblem-mark {
+  color: #f9d787;
+  clip-path: polygon(41% 4%, 60% 15%, 57% 41%, 89% 29%, 96% 47%, 61% 55%, 70% 86%, 52% 96%, 46% 61%, 13% 72%, 4% 54%, 41% 46%);
+}
+
+.preview-card-emblem[data-mark="flame"] .preview-emblem-mark {
+  color: #ffad93;
+  clip-path: polygon(54% 4%, 72% 33%, 78% 53%, 88% 41%, 94% 69%, 84% 87%, 60% 98%, 32% 95%, 12% 78%, 9% 55%, 24% 36%, 28% 60%, 46% 42%);
+}
+
+.preview-card-emblem[data-mark="sun"] .preview-emblem-mark {
+  color: #f4bb85;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, currentColor 32%, transparent 34%),
+    repeating-conic-gradient(currentColor 0deg 8deg, transparent 8deg 45deg);
+  mask-image: radial-gradient(circle, #000 0 31%, transparent 34% 44%, #000 46%);
+}
+
+.preview-card-emblem[data-mark="gem"] .preview-emblem-mark {
+  color: #97e8c8;
+  clip-path: polygon(50% 5%, 88% 27%, 96% 55%, 50% 95%, 4% 55%, 12% 27%);
+  background: conic-gradient(from 35deg, currentColor, #3e9b88, #d0f5df, #53b99b, currentColor);
+}
+
+.preview-card-emblem[data-mark="bolt"] .preview-emblem-mark {
+  color: #d8b7ff;
+  clip-path: polygon(57% 5%, 20% 56%, 46% 56%, 39% 96%, 81% 39%, 57% 39%, 66% 5%);
+}
+
+.preview-card-emblem[data-mark="waves"] .preview-emblem-mark {
+  color: #a6deff;
+  clip-path: polygon(5% 46%, 26% 24%, 50% 40%, 73% 24%, 96% 46%, 89% 65%, 72% 50%, 50% 65%, 28% 50%, 9% 66%);
+}
+
+.preview-card-emblem[data-mark="coin"] .preview-emblem-mark {
+  width: 49%;
+  color: #f4cf82;
+  border: solid max(1px, 0.95cqw) currentColor;
+  border-radius: 50%;
+  background: linear-gradient(118deg, transparent 43%, currentColor 44% 56%, transparent 57%);
+}
+
+.preview-card-emblem[data-mark="crescent"] .preview-emblem-mark {
+  color: #f7eeaa;
+  border-radius: 50%;
+  mask-image: radial-gradient(circle at 73% 31%, transparent 0 50%, #000 51%);
+}
+
+.preview-card-emblem[data-mark="arrowhead"] .preview-emblem-mark {
+  color: #a8e1dd;
+  clip-path: polygon(50% 5%, 91% 93%, 50% 70%, 9% 93%);
+}
+
+.preview-card-emblem[data-mark="shell"] .preview-emblem-mark {
+  color: #e8b68a;
+  clip-path: polygon(50% 4%, 87% 26%, 94% 61%, 75% 88%, 50% 96%, 25% 88%, 6% 61%, 13% 26%);
+  background: repeating-linear-gradient(0deg, currentColor 0 17%, #987556 18% 28%);
 }
 
 .preview-card-name {
   position: absolute;
+  z-index: 2;
   right: 9%;
   bottom: 8%;
   left: 9%;
@@ -397,6 +497,7 @@
 
 .preview-card-overlay {
   position: absolute;
+  z-index: 2;
   inset: 25% 8% 9%;
   display: grid;
   gap: 3%;

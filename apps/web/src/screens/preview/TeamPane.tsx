@@ -5,9 +5,9 @@ import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl } fro
 import type { DetailsMode } from "./DetailsToggle";
 
 const sinnerMarks: Record<SinnerId, string> = {
-  "Yi Sang": "YS", Faust: "FA", "Don Quixote": "DQ", "Ryōshū": "RY",
-  Meursault: "ME", "Hong Lu": "HL", Heathcliff: "HC", Ishmael: "IS",
-  Rodion: "RO", Sinclair: "SI", Outis: "OU", Gregor: "GR",
+  "Yi Sang": "glider", Faust: "hourglass", "Don Quixote": "windmill", "Ryōshū": "flame",
+  Meursault: "sun", "Hong Lu": "gem", Heathcliff: "bolt", Ishmael: "waves",
+  Rodion: "coin", Sinclair: "crescent", Outis: "arrowhead", Gregor: "shell",
 };
 
 const skillRows = [
@@ -36,6 +36,7 @@ export default function TeamPane({
       {SINNER_ORDER.map((sinner, index) => {
         const slot = team.slots[index];
         const identity = slot ? identities.get(slot.identityKey) : undefined;
+        const rarity = identity?.rarity ?? 1;
         const label = identity?.prefix || identity?.name || sinner;
         const action = detailsMode === "ego" ? "Edit E.G.O." : "Edit Identity";
 
@@ -48,30 +49,33 @@ export default function TeamPane({
             aria-describedby={`preview-card-description-${index}`}
             onClick={() => onClickCard(index)}
           >
-            {identity && (
-              <img
-                className="preview-card-portrait"
-                src={identityPortraitUrl(identity.page)}
-                alt=""
-                draggable={false}
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-            )}
-            <img
-              className="preview-card-frame"
-              src={rarityBorderUrl(identity?.rarity ?? 1)}
-              alt=""
-              draggable={false}
-              decoding="async"
-            />
-            <span className="preview-card-rarity" aria-hidden="true">{"0".repeat(identity?.rarity ?? 1)}</span>
-            <span className="preview-card-emblem" title={sinner} aria-hidden="true">{sinnerMarks[sinner]}</span>
+            <span className="preview-card-art" aria-hidden="true">
+              {identity && (
+                <img
+                  className="preview-card-portrait"
+                  src={identityPortraitUrl(identity.page)}
+                  alt=""
+                  draggable={false}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+              )}
+            </span>
+            <span className="preview-card-frame-layer" aria-hidden="true">
+              <img className="preview-card-frame" src={rarityBorderUrl(rarity)} alt="" draggable={false} decoding="async" />
+            </span>
+            <span className="preview-card-rarity" data-rarity={rarity} title={`${"0".repeat(rarity)} rarity`} aria-hidden="true">
+              {Array.from({ length: rarity }, (_, mark) => <span key={mark} className="preview-rarity-mark" />)}
+            </span>
+            <span className="preview-card-emblem" data-mark={sinnerMarks[sinner]} title={sinner} aria-hidden="true">
+              <span className="preview-emblem-mark" />
+            </span>
             <span
               id={`preview-card-description-${index}`}
               className={detailsMode === "min" ? "preview-card-name" : "preview-sr-only"}
             >
               {label}
+              <span className="preview-sr-only">, {"0".repeat(rarity)} rarity</span>
             </span>
             {detailsMode === "skills" && <SkillOverlay identity={identity} />}
             {detailsMode === "ego" && <EgoOverlay slot={slot} egos={egos} />}
