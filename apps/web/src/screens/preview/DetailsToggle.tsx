@@ -1,4 +1,5 @@
 import React, { useId, useRef } from "react";
+import ControlIcon from "./ControlIcon";
 
 const views = [
   { mode: "skills", label: "Skills" },
@@ -36,7 +37,7 @@ export default function DetailsToggle({
         aria-expanded={expanded}
         onClick={() => setMode(expanded ? "min" : "skills")}
       >
-        <span className="preview-details-chevron" aria-hidden="true" />
+        <ControlIcon name="details" />
         Details
       </button>
       <div className="preview-details-reveal" aria-hidden={!expanded} id={optionsId}>

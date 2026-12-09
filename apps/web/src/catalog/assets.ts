@@ -1,4 +1,4 @@
-import type { Catalog, EgoRecord, IdentityRecord, SinnerId } from "@limbus/core/types";
+import type { Catalog, EgoRecord, IdentityRecord, Sin, SinnerId } from "@limbus/core/types";
 
 const assetBaseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
 
@@ -50,10 +50,12 @@ export function rarityMarkUrl(rarity: number) {
   return assetUrl(`images/types/rarity_mark/rarity_${rarity}.png`);
 }
 
-export type PreviewControlIconName = "rename" | "copy" | "reset" | "identity" | "ego";
+const formationImages = "images/ui/formation";
+
+export type PreviewControlIconName = "rename" | "copy" | "reset" | "identity" | "ego" | "details";
 
 export function previewControlIconUrl(name: PreviewControlIconName) {
-  return assetUrl(`images/types/preview_controls/${name}.png`);
+  return assetUrl(`${formationImages}/controls/${name}.png`);
 }
 
 const sinnerEmblemDirectory = "images/types/sinner_emblem";
@@ -80,12 +82,8 @@ export function sinnerEmblemUrl(sinner: SinnerId) {
   return assetUrl(`${sinnerEmblemDirectory}/${sinnerEmblemNames[sinner]}.png`);
 }
 
-function titleCase(s: string) {
-  return s.length ? s[0].toUpperCase() + s.slice(1) : s;
-}
-
-export function sinIconUrl(sin: string) {
-  return assetUrl(`images/types/sin/${titleCase(sin)}.png`);
+export function sinIconUrl(sin: Sin) {
+  return assetUrl(`${formationImages}/sin/${sin}.png`);
 }
 
 export function physicalIconUrl(attackType: string) {

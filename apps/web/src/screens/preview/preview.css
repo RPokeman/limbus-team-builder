@@ -225,16 +225,14 @@
 
 .preview-details-toggle { order: 1; }
 
-.preview-details-chevron {
-  width: calc(12 * var(--control-unit));
-  height: calc(12 * var(--control-unit));
-  border: solid currentColor;
-  border-width: 0 0 2px 2px;
-  transform: rotate(45deg);
+.preview-details-toggle .preview-icon {
+  width: calc(26 * var(--control-unit));
+  height: calc(26 * var(--control-unit));
+  transform: rotate(180deg);
   transition: transform 180ms ease;
 }
 
-.preview-view-switch[data-expanded="true"] .preview-details-chevron { transform: rotate(225deg); }
+.preview-details-toggle[aria-expanded="true"] .preview-icon { transform: rotate(0deg); }
 
 .preview-details-reveal {
   display: flex;
@@ -270,7 +268,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preview-details-chevron,
+  .preview-details-toggle .preview-icon,
   .preview-details-reveal { transition: none; }
 }
 
