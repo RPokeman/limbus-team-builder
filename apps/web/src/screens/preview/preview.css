@@ -40,6 +40,8 @@
   --control-unit: var(--canvas-unit);
   --roster-width: calc(2065 * var(--canvas-unit));
   --roster-height: calc(1114.45 * var(--canvas-unit));
+  --roster-art-inset: calc(30 * var(--canvas-unit));
+  --panel-gap: calc(8 * var(--canvas-unit));
   --slot-width: calc(305 * var(--canvas-unit));
   --slot-height: calc(450 * var(--canvas-unit));
   --column-gap: calc(5 * var(--canvas-unit));
@@ -47,7 +49,14 @@
   --columns: 6;
   --card-scale: 102%;
   position: absolute;
-  inset: 0;
+  /* Keep the roster's Unity vertical anchor as the side panels move with it. */
+  top: calc((100% - var(--roster-height)) / 2 - 97.5 * var(--canvas-unit));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: max-content var(--roster-width) max-content;
+  grid-template-rows: var(--roster-height);
+  align-items: start;
   font-size: calc(26 * var(--control-unit));
 }
 
@@ -156,15 +165,16 @@
 }
 
 .preview-teams {
-  /* Visible Teams area in the loadout, below the game's preset area. */
-  position: absolute;
-  left: calc(160 * var(--canvas-unit));
-  top: calc(50% - 350 * var(--canvas-unit));
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
   width: calc(286 * var(--canvas-unit));
-  height: calc(770 * var(--canvas-unit));
+  /* Account for the different transparent margins in the two panel sprites. */
+  margin-block: calc(18 * var(--canvas-unit)) calc(16 * var(--canvas-unit));
+  margin-inline-end: calc(var(--panel-gap) - var(--roster-art-inset) - 16 * var(--canvas-unit));
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  padding: calc(20 * var(--control-unit)) calc(18 * var(--control-unit));
+  padding: calc(20 * var(--control-unit)) calc(18 * var(--control-unit)) calc(36 * var(--control-unit));
   border-image: var(--teams-art) 50 50 175 50 fill / calc(36 * var(--control-unit))
     calc(40 * var(--control-unit)) calc(126 * var(--control-unit));
 }
@@ -232,11 +242,7 @@
 .preview-teams-picker { display: none; }
 
 .preview-roster {
-  position: absolute;
-  /* The main panel and roster offsets add to 97.5 units above center. */
-  top: calc((100% - var(--roster-height)) / 2 - 97.5 * var(--canvas-unit));
-  left: calc(444.5 * var(--canvas-unit));
-  width: var(--roster-width);
+  position: relative;
   height: var(--roster-height);
   z-index: 1;
   background: var(--roster-art) center / 100% 100% no-repeat;
@@ -615,12 +621,18 @@
 }
 .preview-ego-portrait { width: 26%; height: 82%; object-fit: cover; }
 
-.preview-resources {
-  /* Visible resource panel footprint, with the shortcut rail beside it. */
-  position: absolute;
-  top: calc(50% - 582 * var(--canvas-unit));
-  left: calc(2478 * var(--canvas-unit));
+.preview-tools {
+  display: grid;
+  justify-items: center;
+  z-index: 2;
   width: calc(220 * var(--canvas-unit));
+  margin-block-start: calc(-4 * var(--canvas-unit));
+  margin-inline-start: calc(var(--panel-gap) - var(--roster-art-inset) - 22 * var(--canvas-unit));
+}
+
+.preview-resources {
+  position: relative;
+  width: 100%;
   height: calc(825 * var(--control-unit));
   padding: calc(76 * var(--control-unit)) calc(17 * var(--control-unit)) 0;
   background: var(--sin-cost-art) center / 100% 100% no-repeat;
@@ -686,11 +698,9 @@
 }
 
 .preview-catalog-actions {
-  /* Right-center anchored Unity buttons. The second is 158 units below the first. */
-  position: absolute;
-  top: calc(50% - 483 * var(--canvas-unit));
-  right: calc(110 * var(--canvas-unit));
   width: calc(150 * var(--canvas-unit));
+  /* Close the transparent margin below the Sin & Cost artwork. */
+  margin-block-start: calc(-37 * var(--canvas-unit));
   display: grid;
   gap: calc(8 * var(--control-unit));
 }
@@ -785,8 +795,9 @@
     --column-gap: 9px;
     --card-scale: 100%;
     position: static;
-    display: grid;
+    transform: none;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     margin: 12px;
     padding-block-end: 12px;
     gap: 12px;
@@ -794,10 +805,9 @@
 
   .preview-teams,
   .preview-roster,
-  .preview-resources,
-  .preview-catalog-actions {
-    position: static;
+  .preview-tools {
     width: auto;
+    margin: 0;
   }
 
   .preview-teams { height: auto; display: block; padding: 0; }
@@ -820,15 +830,17 @@
   .preview-toolbar { min-height: 0; padding: 10px 15px 0; flex-wrap: wrap; }
   .preview-roster-actions { margin-inline-start: auto; }
   .preview-roster-grid { position: static; width: auto; margin: 0; padding: 12px; }
+  .preview-tools { gap: 12px; }
   .preview-resources {
-    position: relative;
-    inset: auto;
-    justify-self: center;
     width: min(100%, 20rem);
     height: 420px;
     padding: 37px 13% 0;
   }
-  .preview-catalog-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-catalog-actions {
+    width: 100%;
+    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .preview-catalog-actions button { height: auto; min-height: 44px; flex-direction: row; }
   .preview-catalog-actions .preview-icon { width: 24px; height: 24px; }
   .preview-resource-table tbody th,

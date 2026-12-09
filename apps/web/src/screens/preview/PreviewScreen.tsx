@@ -84,11 +84,13 @@ export default function PreviewScreen({
           />
         </section>
 
-        <SinCostPanel dataset={dataset} team={teamState} />
-        <QuickButtons
-          onAllIdentities={() => onEnterSelector("identities")}
-          onAllEgos={() => onEnterSelector("ego")}
-        />
+        <aside className="preview-tools" aria-label="Sin totals and catalogs">
+          <SinCostPanel dataset={dataset} team={teamState} />
+          <QuickButtons
+            onAllIdentities={() => onEnterSelector("identities")}
+            onAllEgos={() => onEnterSelector("ego")}
+          />
+        </aside>
       </div>
     </main>
   );
