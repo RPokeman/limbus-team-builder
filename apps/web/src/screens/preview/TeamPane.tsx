@@ -63,7 +63,7 @@ export default function TeamPane({
               {Array.from({ length: rarity }, (_, mark) => <span key={mark} className="preview-rarity-mark" />)}
             </span>
             <span className="preview-card-emblem" aria-hidden="true">
-              <img className="preview-emblem-ring" src={sinnerEmblemRingUrl} alt="" draggable={false} />
+              <img className="preview-emblem-ring" src={sinnerEmblemRingUrl(rarity)} alt="" draggable={false} />
               <img className="preview-emblem-icon" src={sinnerEmblemUrl(sinner)} alt="" draggable={false} />
             </span>
             <span

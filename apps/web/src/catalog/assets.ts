@@ -62,7 +62,9 @@ const sinnerEmblemNames: Record<SinnerId, string> = {
   Gregor: "gregor",
 };
 
-export const sinnerEmblemRingUrl = assetUrl(`${sinnerEmblemDirectory}/ring.png`);
+export function sinnerEmblemRingUrl(rarity: number) {
+  return assetUrl(`${sinnerEmblemDirectory}/ring_${rarity}.png`);
+}
 
 export function sinnerEmblemUrl(sinner: SinnerId) {
   return assetUrl(`${sinnerEmblemDirectory}/${sinnerEmblemNames[sinner]}.png`);
