@@ -1,7 +1,6 @@
 import React from "react";
+import { previewControlIconUrl, type PreviewControlIconName } from "../../catalog/assets";
 
-type IconName = "rename" | "copy" | "reset" | "identity" | "ego";
-
-export default function ControlIcon({ name }: { name: IconName }) {
-  return <span className={`preview-icon preview-icon--${name}`} aria-hidden="true" />;
+export default function ControlIcon({ name }: { name: PreviewControlIconName }) {
+  return <img className="preview-icon" src={previewControlIconUrl(name)} alt="" draggable={false} />;
 }

@@ -50,6 +50,12 @@ export function rarityMarkUrl(rarity: number) {
   return assetUrl(`images/types/rarity_mark/rarity_${rarity}.png`);
 }
 
+export type PreviewControlIconName = "rename" | "copy" | "reset" | "identity" | "ego";
+
+export function previewControlIconUrl(name: PreviewControlIconName) {
+  return assetUrl(`images/types/preview_controls/${name}.png`);
+}
+
 const sinnerEmblemDirectory = "images/types/sinner_emblem";
 const sinnerEmblemNames: Record<SinnerId, string> = {
   "Yi Sang": "yi-sang",

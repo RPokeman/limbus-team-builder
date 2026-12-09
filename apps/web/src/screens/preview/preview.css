@@ -96,90 +96,11 @@
 }
 
 .preview-icon {
-  position: relative;
+  display: block;
   width: calc(36 * var(--control-unit));
   height: calc(36 * var(--control-unit));
   flex: 0 0 auto;
-  color: var(--preview-copper);
-}
-
-.preview-icon::before,
-.preview-icon::after {
-  content: "";
-  position: absolute;
-}
-
-.preview-icon--rename::before {
-  inset: 40% 5% 35%;
-  background: currentColor;
-  transform: rotate(-45deg);
-  clip-path: polygon(0 50%, 27% 0, 100% 0, 100% 100%, 27% 100%);
-}
-
-.preview-icon--rename::after {
-  width: 10%;
-  height: 30%;
-  top: 15%;
-  right: 30%;
-  background: var(--preview-raised);
-  transform: rotate(-45deg);
-}
-
-.preview-icon--copy::before {
-  inset: 10% 30% 30% 10%;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-}
-
-.preview-icon--copy::after {
-  inset: 30% 10% 10% 30%;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-  background: var(--preview-raised);
-}
-
-.preview-icon--reset::before {
-  inset: 15%;
-  border: 1.5px solid currentColor;
-  border-left-color: transparent;
-  border-radius: 50%;
-}
-
-.preview-icon--reset::after {
-  top: 15%;
-  left: 10%;
-  width: 35%;
-  height: 35%;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 100%, 0 100%);
-}
-
-.preview-icon--identity::before {
-  inset: 5% 15%;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-}
-
-.preview-icon--identity::after {
-  width: 40%;
-  height: 45%;
-  top: 25%;
-  left: 30%;
-  border-radius: 45% 45% 28% 28%;
-  background: currentColor;
-}
-
-.preview-icon--ego::before {
-  inset: 20% 5%;
-  border: 1.5px solid currentColor;
-  border-radius: 70% 16%;
-  transform: rotate(34deg);
-}
-
-.preview-icon--ego::after {
-  inset: 35%;
-  border-radius: 50%;
-  background: currentColor;
+  object-fit: contain;
 }
 
 .preview-reset {
@@ -187,7 +108,6 @@
   background: #35262e;
 }
 
-.preview-reset .preview-icon { color: #f1a9a8; }
 .preview-reset:hover { background: #4c3139; border-color: #a56b71; }
 
 .preview-panel-heading {
@@ -641,6 +561,11 @@
   white-space: normal;
 }
 
+.preview-catalog-actions .preview-icon {
+  width: calc(54 * var(--control-unit));
+  height: calc(54 * var(--control-unit));
+}
+
 .preview-dialog {
   --control-unit: 0.038rem;
   width: min(540px, calc(100% - 28px));
@@ -714,6 +639,7 @@
   .preview-roster-grid { position: static; width: auto; margin: 0; padding: 12px; }
   .preview-catalog-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preview-catalog-actions button { height: auto; min-height: 44px; flex-direction: row; }
+  .preview-catalog-actions .preview-icon { width: 24px; height: 24px; }
   .preview-resource-table tbody th,
   .preview-resource-table tbody td { height: 40px; }
 
