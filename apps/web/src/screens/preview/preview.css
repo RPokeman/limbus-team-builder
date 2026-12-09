@@ -190,7 +190,7 @@
   position: relative;
   z-index: 2;
   align-self: stretch;
-  width: calc(286 * var(--canvas-unit));
+  width: calc(311 * var(--canvas-unit));
   /* Account for the different transparent margins in the two panel sprites. */
   margin-block: calc(18 * var(--canvas-unit)) calc(16 * var(--canvas-unit));
   margin-inline-end: calc(var(--panel-gap) - var(--roster-art-inset) - 16 * var(--canvas-unit));
@@ -283,11 +283,11 @@
 
 .preview-toolbar {
   --toolbar-tan: #ebcaa2;
-  min-height: calc(147 * var(--control-unit));
+  min-height: calc(149 * var(--control-unit));
   justify-content: space-between;
   gap: calc(16 * var(--control-unit));
-  padding: calc(57 * var(--control-unit)) calc(85 * var(--control-unit))
-    0 calc(60 * var(--control-unit));
+  padding: calc(58 * var(--control-unit)) calc(105.9 * var(--control-unit))
+    0 calc(73.25 * var(--control-unit));
 }
 
 .preview-team-actions { flex: 1; }
@@ -345,87 +345,127 @@
 .preview-team-name input { width: 0; flex: 1; padding: calc(8 * var(--control-unit)); }
 
 .preview-view-switch {
-  --detail-label-width: calc(187.5 * var(--control-unit));
-  --detail-options-width: calc(250 * var(--control-unit));
+  --details-closed-width: calc(250 * var(--control-unit));
+  --details-open-width: calc(360 * var(--control-unit));
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  padding-inline: calc(12.5 * var(--control-unit));
+  flex: none;
+  width: var(--details-closed-width);
+  height: calc(90 * var(--control-unit));
+  transition: width 200ms ease-out;
+}
+
+.preview-view-switch[data-expanded="true"] {
+  width: var(--details-open-width);
 }
 
 .preview-view-switch::before {
   inset-block: calc(12.5 * var(--control-unit));
   border-image-source: var(--details-art);
 }
-.preview-view-switch:is([data-expanded="true"], :hover, :has(.preview-details-toggle:focus-visible))::before {
+.preview-view-switch[data-expanded="false"]:is(:hover, :has(.preview-details-toggle:focus-visible))::before {
   inset: calc(-3 * var(--control-unit)) calc(-15 * var(--control-unit));
   border-image: var(--details-hover-art) 35 fill / calc(35 * var(--control-unit));
 }
 
+.preview-view-switch[data-expanded="true"]::before { filter: brightness(.75) saturate(1.25); }
+.preview-view-switch[data-expanded="true"]::after {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-3 * var(--control-unit)) calc(-15 * var(--control-unit));
+  content: "";
+  pointer-events: none;
+  border-image: var(--toolbar-hover-art) 35 fill / calc(35 * var(--control-unit));
+}
+
 .preview-details-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 5fr 15fr 5fr 70fr 5fr;
+  justify-items: center;
   gap: 0;
   padding: 0;
-  min-height: calc(90 * var(--control-unit));
+  min-height: 0;
   color: #040001;
 }
 
-.preview-view-switch:is([data-expanded="true"], :hover) .preview-details-toggle,
-.preview-details-toggle:focus-visible { color: var(--toolbar-tan); }
-.preview-toolbar :is(.preview-rename, .preview-team-code, .preview-reset, .preview-details-toggle):focus-visible {
+.preview-view-switch[data-expanded="false"]:is(:hover, :has(.preview-details-toggle:focus-visible)) .preview-details-toggle {
+  color: var(--toolbar-tan);
+}
+.preview-toolbar :is(.preview-rename, .preview-team-code, .preview-reset):focus-visible,
+.preview-view-switch[data-expanded="false"] .preview-details-toggle:focus-visible {
   outline: none;
 }
-.preview-details-toggle:hover,
-.preview-details-options button:hover { background: transparent; }
+.preview-view-switch[data-expanded="true"] .preview-details-toggle {
+  width: 20%;
+  grid-template-columns: 1fr;
+}
 
 .preview-details-label {
-  width: var(--detail-label-width);
-  padding-inline-start: calc(12 * var(--control-unit));
-  overflow: hidden;
+  grid-column: 4;
   font: calc(40 * var(--control-unit)) / 1 var(--formation-heading-font);
-  transition: width 180ms ease;
 }
 
-.preview-view-switch[data-expanded="true"] .preview-details-label { width: 0; padding-inline-start: 0; }
+.preview-view-switch[data-expanded="true"] .preview-details-label { display: none; }
 
 .preview-details-toggle .preview-icon {
+  grid-column: 2;
   width: calc(37.5 * var(--control-unit));
   height: calc(38 * var(--control-unit));
-  transform: rotate(180deg);
-  transition: transform 180ms ease;
+  transform: scaleX(-1);
 }
 
-.preview-details-toggle[aria-expanded="true"] .preview-icon { transform: rotate(0deg); }
+.preview-details-toggle[aria-expanded="true"] .preview-icon {
+  grid-column: 1;
+  width: calc(56 * var(--control-unit));
+  height: calc(56 * var(--control-unit));
+  transform: none;
+}
 
 .preview-details-reveal {
-  display: flex;
-  justify-content: flex-end;
-  width: 0;
-  overflow: clip;
-  transition: width 180ms ease;
+  position: absolute;
+  inset: 0 0 0 100%;
+  visibility: hidden;
+  opacity: 0;
 }
 
-.preview-view-switch[data-expanded="true"] .preview-details-reveal { width: var(--detail-options-width); }
+.preview-view-switch[data-expanded="true"] .preview-details-reveal {
+  inset-inline-start: 20%;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 100ms ease-out 60ms;
+}
 
 .preview-details-options {
-  display: flex;
-  flex: none;
-  width: var(--detail-options-width);
-  gap: calc(8 * var(--control-unit));
-  padding-inline: calc(12 * var(--control-unit));
+  display: grid;
+  grid-template-columns: 43fr 37fr;
+  height: 100%;
 }
 
 .preview-details-options button {
-  flex: 1;
+  position: relative;
+  min-height: 0;
   min-width: 0;
   padding: 0;
-  font: calc(29 * var(--control-unit)) / 1 var(--formation-heading-font);
+  color: #040001;
+  font: calc(36 * var(--control-unit)) / 1 var(--formation-heading-font);
   text-transform: uppercase;
 }
 
-.team-preview .preview-details-options button:focus-visible { outline-offset: -3px; }
-.preview-details-options button + button { border-left: 1px solid #99774b; }
+.preview-details-toggle:hover,
+.preview-details-options button:hover { background: transparent; }
+.team-preview .preview-view-switch[data-expanded="true"] button:focus-visible {
+  outline-offset: calc(-12 * var(--control-unit));
+}
+.preview-details-options button + button::before {
+  position: absolute;
+  content: "";
+  inset: 35% auto 35% 0;
+  width: max(1px, calc(2 * var(--control-unit)));
+  background: #040001;
+}
 
 .preview-details-options button[aria-pressed="true"] {
   color: var(--preview-active);
@@ -433,9 +473,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preview-details-toggle .preview-icon,
-  .preview-details-label,
-  .preview-details-reveal { transition: none; }
+  .preview-view-switch,
+  .preview-view-switch[data-expanded="true"] .preview-details-reveal { transition: none; }
 }
 
 .preview-roster-grid {
@@ -677,12 +716,14 @@
 .preview-ego-portrait { width: 26%; height: 82%; object-fit: cover; }
 
 .preview-tools {
+  --sin-panel-width: calc(282 * var(--canvas-unit));
   display: grid;
   justify-items: center;
   z-index: 2;
-  width: calc(220 * var(--canvas-unit));
+  width: var(--sin-panel-width);
   margin-block-start: calc(-4 * var(--canvas-unit));
-  margin-inline-start: calc(var(--panel-gap) - var(--roster-art-inset) - 22 * var(--canvas-unit));
+  /* The visible left edge of EGOPanel is 32 pixels into its 324-pixel sprite. */
+  margin-inline-start: calc(var(--panel-gap) - var(--roster-art-inset) - var(--sin-panel-width) * 32 / 324);
 }
 
 .preview-resources {
@@ -925,10 +966,12 @@
     .preview-team-name input { flex: 1; width: 0; padding-inline: 6px; }
     .preview-team-actions .preview-control { padding-inline: 6px; gap: 4px; font-size: 12px; }
     .preview-view-switch {
-      --detail-label-width: 82px;
-      --detail-options-width: 142px;
+      --details-closed-width: 130px;
+      --details-open-width: 220px;
+      height: 44px;
     }
-    .preview-view-switch::before { inset-block: 3px; }
+    .preview-view-switch[data-expanded="false"]:not(:hover, :has(.preview-details-toggle:focus-visible))::before,
+    .preview-view-switch[data-expanded="true"]::before { inset-block: 3px; }
     .preview-details-label { font-size: 19px; }
     .preview-view-switch button,
     .preview-roster-actions .preview-reset { min-height: 44px; }
@@ -937,5 +980,8 @@
 
   @container loadout (width <= 22.5rem) {
     .preview-layout { --columns: 2; }
+    .preview-view-switch { --details-open-width: min(200px, calc(100cqw - 112px)); }
+    .preview-view-switch[data-expanded="true"] .preview-details-toggle { width: 44px; }
+    .preview-view-switch[data-expanded="true"] .preview-details-reveal { inset-inline-start: 44px; }
   }
 }
