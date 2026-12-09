@@ -52,7 +52,6 @@
 }
 
 .preview-control,
-.preview-view-switch button,
 .preview-teams-list button,
 .preview-teams-picker select {
   border: 1px solid var(--preview-border);
@@ -62,7 +61,6 @@
 }
 
 .preview-control,
-.preview-view-switch button,
 .preview-teams-list button,
 .preview-resource-details summary {
   cursor: pointer;
@@ -87,7 +85,6 @@
 }
 
 .preview-control:hover,
-.preview-view-switch button:hover,
 .preview-teams-list button:hover,
 .preview-resource-details summary:hover {
   background: #304052;
@@ -301,29 +298,62 @@
 .preview-team-name input { width: 15ch; }
 
 .preview-view-switch {
+  --detail-options-width: calc(200 * var(--control-unit));
   display: flex;
-  gap: 2px;
+  align-items: center;
+  justify-content: flex-end;
   flex: 0 0 auto;
-  padding: 3px;
-  border: 1px solid var(--preview-border);
-  border-radius: 8px;
-  background: var(--preview-bg);
 }
 
-.preview-view-switch button {
-  min-height: calc(66 * var(--control-unit));
-  padding: 0 calc(14 * var(--control-unit));
-  border-color: transparent;
-  background: transparent;
-  font-size: calc(25 * var(--control-unit));
-  font-weight: 700;
-  color: var(--preview-muted);
+.preview-details-toggle { order: 1; }
+
+.preview-details-chevron {
+  width: calc(12 * var(--control-unit));
+  height: calc(12 * var(--control-unit));
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
 }
 
-.preview-view-switch button[aria-pressed="true"] {
+.preview-view-switch[data-expanded="true"] .preview-details-chevron { transform: rotate(225deg); }
+
+.preview-details-reveal {
+  display: flex;
+  justify-content: flex-end;
+  width: 0;
+  overflow: clip;
+  transition: width 180ms ease;
+}
+
+.preview-view-switch[data-expanded="true"] .preview-details-reveal { width: var(--detail-options-width); }
+
+.preview-details-options {
+  display: flex;
+  flex: none;
+  width: var(--detail-options-width);
+  gap: calc(6 * var(--control-unit));
+  padding-inline-end: calc(8 * var(--control-unit));
+}
+
+.preview-details-options button {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font-size: calc(24 * var(--control-unit));
+}
+
+.team-preview .preview-details-options button:focus-visible { outline-offset: -3px; }
+
+.preview-details-options button[aria-pressed="true"] {
   background: #263c40;
   border-color: #50736f;
   color: var(--preview-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-details-chevron,
+  .preview-details-reveal { transition: none; }
 }
 
 .preview-roster-grid {
@@ -722,7 +752,7 @@
     .preview-team-name input { flex: 1; width: 0; padding-inline: 6px; }
     .preview-team-actions .preview-control { padding-inline: 6px; gap: 4px; font-size: 12px; }
     .preview-view-switch { width: 100%; }
-    .preview-view-switch button { flex: 1; min-height: 44px; }
+    .preview-view-switch button { min-height: 44px; }
   }
 
   @container loadout (width <= 22.5rem) {
