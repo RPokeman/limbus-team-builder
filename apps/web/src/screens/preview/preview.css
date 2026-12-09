@@ -301,6 +301,8 @@
 }
 
 .preview-card {
+  --portrait-inline-inset: 3.5cqw;
+  --portrait-top-inset: 2%;
   container-type: inline-size;
   position: relative;
   isolation: isolate;
@@ -318,7 +320,7 @@
 
 .preview-card-art {
   position: absolute;
-  inset: 2% 3.5% 2.4%;
+  inset: var(--portrait-top-inset) var(--portrait-inline-inset) 2.4%;
   clip-path: polygon(6% 0, 94% 0, 100% 4%, 100% 96%, 94% 100%, 6% 100%, 0 96%, 0 4%);
   background: #1b2731;
 }
@@ -392,92 +394,33 @@
 }
 
 .preview-card-emblem {
-  top: 0.5%;
-  right: -1.6%;
-  width: 32.8%;
+  /* Unity's 100-unit badge starts 24 units above the 277-unit portrait mask
+     and ends 27 units to its right. Scale the offsets with the web portrait. */
+  --portrait-width: calc(100cqw - 2 * var(--portrait-inline-inset));
+  top: calc(var(--portrait-top-inset) - 24 * var(--portrait-width) / 277);
+  right: calc(var(--portrait-inline-inset) - 27 * var(--portrait-width) / 277);
+  width: calc(100 * var(--portrait-width) / 277);
   aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: solid max(1px, 1cqw) #ad886b;
-  border-radius: 50%;
-  background: radial-gradient(circle at 42% 28%, #2e4050, #111821 74%);
-  box-shadow: inset 0 0 0 2px #121820, 0 2px 5px #04070c91;
-  color: #eee2d3;
+  pointer-events: none;
 }
 
-.preview-emblem-mark {
-  width: 57%;
-  aspect-ratio: 1;
-  background: currentColor;
+.preview-emblem-ring,
+.preview-emblem-icon {
+  position: absolute;
 }
 
-.preview-card-emblem[data-mark="glider"] .preview-emblem-mark {
-  clip-path: polygon(5% 44%, 97% 12%, 72% 92%, 54% 63%, 88% 22%, 43% 55%);
+.preview-emblem-ring {
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.preview-card-emblem[data-mark="hourglass"] .preview-emblem-mark {
-  color: #ead5f4;
-  clip-path: polygon(18% 8%, 82% 8%, 70% 24%, 57% 50%, 70% 76%, 82% 92%, 18% 92%, 30% 76%, 43% 50%, 30% 24%);
-}
-
-.preview-card-emblem[data-mark="windmill"] .preview-emblem-mark {
-  color: #f9d787;
-  clip-path: polygon(41% 4%, 60% 15%, 57% 41%, 89% 29%, 96% 47%, 61% 55%, 70% 86%, 52% 96%, 46% 61%, 13% 72%, 4% 54%, 41% 46%);
-}
-
-.preview-card-emblem[data-mark="flame"] .preview-emblem-mark {
-  color: #ffad93;
-  clip-path: polygon(54% 4%, 72% 33%, 78% 53%, 88% 41%, 94% 69%, 84% 87%, 60% 98%, 32% 95%, 12% 78%, 9% 55%, 24% 36%, 28% 60%, 46% 42%);
-}
-
-.preview-card-emblem[data-mark="sun"] .preview-emblem-mark {
-  color: #f4bb85;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, currentColor 32%, transparent 34%),
-    repeating-conic-gradient(currentColor 0deg 8deg, transparent 8deg 45deg);
-  mask-image: radial-gradient(circle, #000 0 31%, transparent 34% 44%, #000 46%);
-}
-
-.preview-card-emblem[data-mark="gem"] .preview-emblem-mark {
-  color: #97e8c8;
-  clip-path: polygon(50% 5%, 88% 27%, 96% 55%, 50% 95%, 4% 55%, 12% 27%);
-  background: conic-gradient(from 35deg, currentColor, #3e9b88, #d0f5df, #53b99b, currentColor);
-}
-
-.preview-card-emblem[data-mark="bolt"] .preview-emblem-mark {
-  color: #d8b7ff;
-  clip-path: polygon(57% 5%, 20% 56%, 46% 56%, 39% 96%, 81% 39%, 57% 39%, 66% 5%);
-}
-
-.preview-card-emblem[data-mark="waves"] .preview-emblem-mark {
-  color: #a6deff;
-  clip-path: polygon(5% 46%, 26% 24%, 50% 40%, 73% 24%, 96% 46%, 89% 65%, 72% 50%, 50% 65%, 28% 50%, 9% 66%);
-}
-
-.preview-card-emblem[data-mark="coin"] .preview-emblem-mark {
-  width: 49%;
-  color: #f4cf82;
-  border: solid max(1px, 0.95cqw) currentColor;
-  border-radius: 50%;
-  background: linear-gradient(118deg, transparent 43%, currentColor 44% 56%, transparent 57%);
-}
-
-.preview-card-emblem[data-mark="crescent"] .preview-emblem-mark {
-  color: #f7eeaa;
-  border-radius: 50%;
-  mask-image: radial-gradient(circle at 73% 31%, transparent 0 50%, #000 51%);
-}
-
-.preview-card-emblem[data-mark="arrowhead"] .preview-emblem-mark {
-  color: #a8e1dd;
-  clip-path: polygon(50% 5%, 91% 93%, 50% 70%, 9% 93%);
-}
-
-.preview-card-emblem[data-mark="shell"] .preview-emblem-mark {
-  color: #e8b68a;
-  clip-path: polygon(50% 4%, 87% 26%, 94% 61%, 75% 88%, 50% 96%, 25% 88%, 6% 61%, 13% 26%);
-  background: repeating-linear-gradient(0deg, currentColor 0 17%, #987556 18% 28%);
+.preview-emblem-icon {
+  /* Unity's 10%-90% anchors with a -0.1, -2 offset inside the 100-unit square. */
+  top: 12%;
+  left: 9.9%;
+  width: 80%;
+  height: 80%;
 }
 
 .preview-card-name {

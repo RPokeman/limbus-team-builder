@@ -1,4 +1,4 @@
-import type { Catalog, EgoRecord, IdentityRecord } from "@limbus/core/types";
+import type { Catalog, EgoRecord, IdentityRecord, SinnerId } from "@limbus/core/types";
 
 const assetBaseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
 
@@ -44,6 +44,28 @@ export function egoIconUrl(egoPage: string) {
 
 export function rarityBorderUrl(rarity: number) {
   return assetUrl(`images/types/rarity_border/rarity_${rarity}.png`);
+}
+
+const sinnerEmblemDirectory = "images/types/sinner_emblem";
+const sinnerEmblemNames: Record<SinnerId, string> = {
+  "Yi Sang": "yi-sang",
+  Faust: "faust",
+  "Don Quixote": "don-quixote",
+  "Ryōshū": "ryoshu",
+  Meursault: "meursault",
+  "Hong Lu": "hong-lu",
+  Heathcliff: "heathcliff",
+  Ishmael: "ishmael",
+  Rodion: "rodion",
+  Sinclair: "sinclair",
+  Outis: "outis",
+  Gregor: "gregor",
+};
+
+export const sinnerEmblemRingUrl = assetUrl(`${sinnerEmblemDirectory}/ring.png`);
+
+export function sinnerEmblemUrl(sinner: SinnerId) {
+  return assetUrl(`${sinnerEmblemDirectory}/${sinnerEmblemNames[sinner]}.png`);
 }
 
 function titleCase(s: string) {

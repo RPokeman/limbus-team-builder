@@ -1,14 +1,9 @@
 import React, { useMemo } from "react";
 import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoRecord, type IdentityRecord,
-  type SinnerId, type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
-import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl } from "../../catalog/assets";
+  type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
+import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl,
+  sinnerEmblemRingUrl, sinnerEmblemUrl } from "../../catalog/assets";
 import type { DetailsMode } from "./DetailsToggle";
-
-const sinnerMarks: Record<SinnerId, string> = {
-  "Yi Sang": "glider", Faust: "hourglass", "Don Quixote": "windmill", "Ryōshū": "flame",
-  Meursault: "sun", "Hong Lu": "gem", Heathcliff: "bolt", Ishmael: "waves",
-  Rodion: "coin", Sinclair: "crescent", Outis: "arrowhead", Gregor: "shell",
-};
 
 const skillRows = [
   { slot: "skill1", label: "I" },
@@ -67,8 +62,9 @@ export default function TeamPane({
             <span className="preview-card-rarity" data-rarity={rarity} title={`${"0".repeat(rarity)} rarity`} aria-hidden="true">
               {Array.from({ length: rarity }, (_, mark) => <span key={mark} className="preview-rarity-mark" />)}
             </span>
-            <span className="preview-card-emblem" data-mark={sinnerMarks[sinner]} title={sinner} aria-hidden="true">
-              <span className="preview-emblem-mark" />
+            <span className="preview-card-emblem" aria-hidden="true">
+              <img className="preview-emblem-ring" src={sinnerEmblemRingUrl} alt="" draggable={false} />
+              <img className="preview-emblem-icon" src={sinnerEmblemUrl(sinner)} alt="" draggable={false} />
             </span>
             <span
               id={`preview-card-description-${index}`}
