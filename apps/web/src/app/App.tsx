@@ -17,7 +17,6 @@ import {
   saveTeamsToStorage,
   type StoredTeam,
 } from "../state/teamsStorage";
-import GameViewport from "./GameViewport";
 
 type SelectorOptions = { mode?: "identities" | "ego"; sinnerIndex?: number };
 
@@ -87,36 +86,22 @@ export default function App(): JSX.Element {
 
   if (!dataset || !teamState || datasetError) {
     return (
-      <GameViewport>
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "grid",
-            placeItems: "center",
-            color: "white",
-            fontFamily: "system-ui, sans-serif",
-            background: "#0b0b0d",
-          }}
-        >
-          {datasetError ? `Dataset error: ${datasetError}` : "Loading dataset..."}
-        </div>
-      </GameViewport>
+      <p className="app-status" role="status">
+        {datasetError ? `Dataset error: ${datasetError}` : "Loading dataset..."}
+      </p>
     );
   }
 
   if (selector) {
     return (
-      <GameViewport>
-        <SelectorScreen
-          dataset={dataset}
-          teamState={teamState}
-          setTeamState={setTeamStateAndSync}
-          onBack={() => setSelector(null)}
-          initialSinnerIndex={selector.sinnerIndex}
-          initialMode={selector.mode}
-        />
-      </GameViewport>
+      <SelectorScreen
+        dataset={dataset}
+        teamState={teamState}
+        setTeamState={setTeamStateAndSync}
+        onBack={() => setSelector(null)}
+        initialSinnerIndex={selector.sinnerIndex}
+        initialMode={selector.mode}
+      />
     );
   }
 

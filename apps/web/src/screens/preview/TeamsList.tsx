@@ -14,13 +14,21 @@ export default function TeamsList({
 
   useEffect(() => {
     const list = listRef.current;
-    const active = list?.querySelector("button[aria-current]");
-    if (!list || !active || list.clientHeight === 0) return;
+    if (!list) return;
 
-    const viewport = list.getBoundingClientRect();
-    const item = active.getBoundingClientRect();
-    if (item.top < viewport.top) list.scrollTop += item.top - viewport.top;
-    else if (item.bottom > viewport.bottom) list.scrollTop += item.bottom - viewport.bottom;
+    function revealActiveTeam() {
+      const active = list?.querySelector("button[aria-current]");
+      if (!list || !active || list.clientHeight === 0) return;
+      const viewport = list.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.top < viewport.top) list.scrollTop += item.top - viewport.top;
+      else if (item.bottom > viewport.bottom) list.scrollTop += item.bottom - viewport.bottom;
+    }
+
+    revealActiveTeam();
+    const observer = new ResizeObserver(revealActiveTeam);
+    observer.observe(list);
+    return () => observer.disconnect();
   }, [activeIndex]);
 
   return (

@@ -19,6 +19,7 @@ import {
   recordMatchesIdentityFilters,
   recordMatchesEgoFilters,
 } from "./filtering";
+import "./selector-layout.css";
 
 function dateForAscending(d?: string | null): number {
   if (!d) return Number.NEGATIVE_INFINITY;
@@ -146,20 +147,7 @@ export default function SelectorScreen(props: {
   }
 
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        background: "#0b0b0d",
-        color: "#eee",
-        display: "grid",
-        gridTemplateColumns: "200px minmax(0, 1fr) 340px",
-        gap: 12,
-        padding: 12,
-        boxSizing: "border-box",
-        minHeight: 0,
-      }}
-    >
+    <main className="selector-screen">
       <SinnerRail
         sinnerFilter={sinnerFilter}
         onBack={onBack}
@@ -168,22 +156,11 @@ export default function SelectorScreen(props: {
         identitiesByKey={byIdentityKey}
       />
 
-      <div
-        style={{
-          border: "1px solid #1e1e22",
-          borderRadius: 10,
-          overflow: "hidden",
-          background: "#0f0f13",
-          display: "grid",
-          gridTemplateRows: "54px 1fr",
-          minHeight: 0,
-          minWidth: 0,
-        }}
-      >
+      <section className="selector-catalog" aria-label="Catalog">
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "1fr auto auto",
+            display: "flex",
+            flexWrap: "wrap",
             gap: 10,
             alignItems: "center",
             padding: "10px 12px",
@@ -191,7 +168,7 @@ export default function SelectorScreen(props: {
             background: "linear-gradient(180deg, #17171d, #121218)",
           }}
         >
-          <div style={{ fontWeight: 700, letterSpacing: 0.5 }}>{mode === "identities" ? "Identities" : "E.G.O"}</div>
+          <div style={{ marginRight: "auto", fontWeight: 700, letterSpacing: 0.5 }}>{mode === "identities" ? "Identities" : "E.G.O"}</div>
 
           <ModeToggle mode={mode} setMode={changeMode} />
 
@@ -209,26 +186,16 @@ export default function SelectorScreen(props: {
             onPickEgo={onPickEgo}
           />
         </div>
-      </div>
+      </section>
 
-      {/* Right column wrapper so FilterPanel can overlay the right side area */}
-      <div style={{ position: "relative", minHeight: 0 }}>
-        {selectedSinnerIndex != null ? (
+      <aside className="selector-detail-column" aria-label="Equipped loadout">
+        {selectedSinnerIndex != null && (
           <SelectedIdentityPanel
             sinnerIndex={selectedSinnerIndex}
             sinnerName={selectedSinnerName}
             teamState={teamState}
             identitiesByKey={byIdentityKey}
             egosByKey={byEgoKey}
-          />
-        ) : (
-          <div
-            style={{
-              height: "100%",
-              border: "1px solid #1e1e22",
-              borderRadius: 10,
-              background: "#0f0f13",
-            }}
           />
         )}
 
@@ -242,7 +209,7 @@ export default function SelectorScreen(props: {
           onClose={() => setFilterPanelOpen(false)}
           onClear={() => clearFilters(mode)}
         />
-      </div>
-    </div>
+      </aside>
+    </main>
   );
 }

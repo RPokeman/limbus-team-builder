@@ -17,19 +17,37 @@
   --preview-muted: #aab9c6;
   height: 100%;
   overflow: auto;
-  display: flex;
-  padding: clamp(14px, 3vw, 56px);
+  container: loadout / inline-size;
+  color-scheme: dark;
+  scrollbar-color: #597083 var(--preview-bg);
   color: var(--preview-text);
   background: radial-gradient(ellipse at top, #263442, transparent 65%), var(--preview-bg);
   font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
 }
 
 .preview-layout {
+  /* Scale With Screen Size, Match Width. Only the viewport defines this unit. */
+  --canvas-unit: calc(100cqw / 3000);
+  --control-unit: var(--canvas-unit);
+  --roster-width: calc(2065 * var(--canvas-unit));
+  --roster-height: calc(1114.45 * var(--canvas-unit));
+  --slot-width: calc(305 * var(--canvas-unit));
+  --slot-height: calc(450 * var(--canvas-unit));
+  --column-gap: calc(5 * var(--canvas-unit));
+  --row-gap: calc(15 * var(--canvas-unit));
+  --columns: 6;
+  --card-scale: 102%;
   display: grid;
-  width: min(100%, 1760px);
-  margin: auto;
-  grid-template-columns: clamp(136px, 11vw, 200px) minmax(0, 1fr) clamp(176px, 12vw, 230px);
-  gap: 16px;
+  align-items: start;
+  grid-template-columns: calc(311 * var(--canvas-unit)) var(--roster-width) calc(376 * var(--canvas-unit));
+  gap: calc(20 * var(--canvas-unit));
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  /* The main panel and roster center offsets add to 97.5 units above center. */
+  margin-block-start: max(calc(24 * var(--canvas-unit)), calc((100dvh - var(--roster-height)) / 2 - 97.5 * var(--canvas-unit)));
+  padding-block-end: calc(24 * var(--canvas-unit));
+  font-size: calc(26 * var(--control-unit));
 }
 
 .preview-panel {
@@ -67,10 +85,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 14px;
+  gap: calc(12 * var(--control-unit));
+  min-height: calc(76 * var(--control-unit));
+  padding: 0 calc(16 * var(--control-unit));
+  font-size: calc(26 * var(--control-unit));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -84,16 +102,16 @@
 }
 
 .preview-icon-button {
-  width: 44px;
-  flex: 0 0 44px;
+  width: calc(76 * var(--control-unit));
+  flex: 0 0 auto;
   padding: 0;
 }
 
 .preview-icon {
   position: relative;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+  width: calc(36 * var(--control-unit));
+  height: calc(36 * var(--control-unit));
+  flex: 0 0 auto;
   color: var(--preview-copper);
 }
 
@@ -104,74 +122,74 @@
 }
 
 .preview-icon--rename::before {
-  inset: 8px 1px 7px;
+  inset: 40% 5% 35%;
   background: currentColor;
   transform: rotate(-45deg);
   clip-path: polygon(0 50%, 27% 0, 100% 0, 100% 100%, 27% 100%);
 }
 
 .preview-icon--rename::after {
-  width: 2px;
-  height: 6px;
-  top: 3px;
-  right: 6px;
+  width: 10%;
+  height: 30%;
+  top: 15%;
+  right: 30%;
   background: var(--preview-raised);
   transform: rotate(-45deg);
 }
 
 .preview-icon--copy::before {
-  inset: 2px 6px 6px 2px;
+  inset: 10% 30% 30% 10%;
   border: 1.5px solid currentColor;
   border-radius: 2px;
 }
 
 .preview-icon--copy::after {
-  inset: 6px 2px 2px 6px;
+  inset: 30% 10% 10% 30%;
   border: 1.5px solid currentColor;
   border-radius: 2px;
   background: var(--preview-raised);
 }
 
 .preview-icon--reset::before {
-  inset: 3px;
+  inset: 15%;
   border: 1.5px solid currentColor;
   border-left-color: transparent;
   border-radius: 50%;
 }
 
 .preview-icon--reset::after {
-  top: 3px;
-  left: 2px;
-  width: 7px;
-  height: 7px;
+  top: 15%;
+  left: 10%;
+  width: 35%;
+  height: 35%;
   background: currentColor;
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
 
 .preview-icon--identity::before {
-  inset: 1px 3px;
+  inset: 5% 15%;
   border: 1.5px solid currentColor;
   border-radius: 2px;
 }
 
 .preview-icon--identity::after {
-  width: 8px;
-  height: 9px;
-  top: 5px;
-  left: 6px;
+  width: 40%;
+  height: 45%;
+  top: 25%;
+  left: 30%;
   border-radius: 45% 45% 28% 28%;
   background: currentColor;
 }
 
 .preview-icon--ego::before {
-  inset: 4px 1px;
+  inset: 20% 5%;
   border: 1.5px solid currentColor;
   border-radius: 70% 16%;
   transform: rotate(34deg);
 }
 
 .preview-icon--ego::after {
-  inset: 7px;
+  inset: 35%;
   border-radius: 50%;
   background: currentColor;
 }
@@ -187,16 +205,16 @@
 .preview-panel-heading {
   margin: 0;
   border-bottom: 1px solid var(--preview-border);
-  padding: 14px 16px;
+  padding: calc(23 * var(--control-unit));
   color: var(--preview-copper);
-  font-size: 14px;
+  font-size: calc(27 * var(--control-unit));
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .preview-teams {
-  contain: size;
+  height: calc(670 * var(--canvas-unit));
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
 }
@@ -204,8 +222,8 @@
 .preview-teams-list {
   display: grid;
   align-content: start;
-  gap: 5px;
-  padding: 10px;
+  gap: calc(20 * var(--control-unit));
+  padding: calc(14 * var(--control-unit));
   overflow-y: auto;
   scrollbar-color: #597083 transparent;
   scrollbar-width: thin;
@@ -213,14 +231,14 @@
 
 .preview-teams-list button {
   display: block;
-  min-height: 40px;
+  min-height: calc(65 * var(--control-unit));
   min-width: 0;
-  padding: 8px 10px;
+  padding: calc(9 * var(--control-unit)) calc(16 * var(--control-unit));
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: calc(26 * var(--control-unit));
   font-weight: 650;
 }
 
@@ -233,19 +251,24 @@
 
 .preview-teams-picker { display: none; }
 
+.preview-roster {
+  min-height: var(--roster-height);
+}
+
 .preview-toolbar,
 .preview-team-actions,
 .preview-team-name {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: 8px;
+  gap: calc(12 * var(--control-unit));
 }
 
 .preview-toolbar {
+  min-height: calc(125 * var(--canvas-unit));
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
+  gap: calc(16 * var(--control-unit));
+  padding: calc(12 * var(--control-unit)) calc(24 * var(--control-unit));
   border-bottom: 1px solid var(--preview-border);
 }
 
@@ -256,7 +279,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: clamp(18px, 1.5vw, 26px);
+  font-size: calc(39 * var(--control-unit));
   font-weight: 800;
   letter-spacing: 0.015em;
 }
@@ -284,11 +307,11 @@
 }
 
 .preview-view-switch button {
-  min-height: 36px;
-  padding: 0 11px;
+  min-height: calc(66 * var(--control-unit));
+  padding: 0 calc(14 * var(--control-unit));
   border-color: transparent;
   background: transparent;
-  font-size: 13px;
+  font-size: calc(25 * var(--control-unit));
   font-weight: 700;
   color: var(--preview-muted);
 }
@@ -301,10 +324,14 @@
 
 .preview-roster-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 11px 8px;
-  padding: 12px;
-  border-radius: 0 0 12px 12px;
+  grid-template-columns: repeat(var(--columns), var(--slot-width));
+  grid-auto-rows: var(--slot-height);
+  gap: var(--row-gap) var(--column-gap);
+  align-items: center;
+  justify-items: center;
+  width: max-content;
+  margin-inline: auto;
+  margin-block: calc(20 * var(--canvas-unit)) calc(54 * var(--canvas-unit));
   background: #101820;
 }
 
@@ -314,7 +341,8 @@
   container-type: inline-size;
   position: relative;
   isolation: isolate;
-  width: 100%;
+  /* Grid pitch uses 305 × 450. Unity enlarges the card by 1.02 around its center. */
+  width: var(--card-scale);
   min-width: 0;
   aspect-ratio: 305 / 450;
   padding: 0;
@@ -443,14 +471,26 @@
 .preview-card-overlay {
   position: absolute;
   z-index: 2;
-  inset: 25% 8% 9%;
   display: grid;
-  gap: 3%;
-  font-size: clamp(9px, 7.8cqw, 14px);
+  font-size: calc(26 * var(--unity-slot-unit));
 }
 
-.preview-skill-overlay { grid-template-rows: repeat(4, minmax(0, 1fr)); }
-.preview-ego-overlay { grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 2.5%; }
+.preview-skill-overlay {
+  top: calc(116.5 * var(--unity-slot-unit));
+  left: calc(41.93 * var(--unity-slot-unit));
+  width: calc(200 * var(--unity-slot-unit));
+  grid-auto-rows: calc(50 * var(--unity-slot-unit));
+  row-gap: calc(27 * var(--unity-slot-unit));
+}
+
+.preview-ego-overlay {
+  top: calc(112.5 * var(--unity-slot-unit));
+  left: calc(24 * var(--unity-slot-unit));
+  right: calc(37 * var(--unity-slot-unit));
+  /* Unity starts the tiers 60.2 units apart. The web rows have visible gutters. */
+  grid-auto-rows: calc(56 * var(--unity-slot-unit));
+  row-gap: calc(4.2 * var(--unity-slot-unit));
+}
 
 .preview-card-overlay [data-sin="wrath"] { --row-accent: #f68c88; }
 .preview-card-overlay [data-sin="lust"] { --row-accent: #f7ae7d; }
@@ -466,7 +506,7 @@
   min-height: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: calc(8 * var(--unity-slot-unit));
   padding: 0 6%;
   border-radius: 4px;
   border-left: 2px solid var(--row-accent, #586676);
@@ -476,7 +516,7 @@
 
 .preview-skill-row { justify-content: space-between; font-weight: 800; }
 .preview-skill-row img { width: 31%; height: 80%; object-fit: contain; }
-.preview-ego-row { gap: 4px; padding-inline: 4%; }
+.preview-ego-row { padding-inline: 4%; }
 .preview-ego-tier { flex: none; font-size: 0.78em; letter-spacing: 0.04em; font-weight: 800; }
 .preview-ego-name {
   flex: 1;
@@ -495,51 +535,62 @@
   display: grid;
   align-content: start;
   min-width: 0;
-  gap: 12px;
+  gap: calc(16 * var(--control-unit));
 }
 
 .preview-resource-table {
-  width: calc(100% - 20px);
-  margin: 8px 10px 6px;
+  width: calc(100% - 32 * var(--control-unit));
+  margin: calc(10 * var(--control-unit)) auto;
   border-spacing: 0;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 .preview-resource-table thead th {
-  padding: 5px 0;
+  padding: calc(10 * var(--control-unit)) 0;
   color: var(--preview-muted);
-  font-size: 12px;
+  font-size: calc(24 * var(--control-unit));
   font-weight: 700;
 }
 
 .preview-resource-table tbody th,
 .preview-resource-table td {
   border-top: 1px solid #2a3744;
-  padding: 6px 3px;
-  height: 37px;
+  padding: calc(7 * var(--control-unit)) calc(5 * var(--control-unit));
+  height: calc(88 * var(--control-unit));
 }
 
-.preview-resource-table td { font-size: 19px; font-weight: 780; }
-.preview-resource-table tbody th img { display: block; width: 24px; height: 24px; object-fit: contain; margin: auto; }
+.preview-resource-table td { font-size: calc(35 * var(--control-unit)); font-weight: 780; }
+.preview-resource-table tbody th img {
+  display: block;
+  width: calc(46 * var(--control-unit));
+  height: calc(46 * var(--control-unit));
+  object-fit: contain;
+  margin: auto;
+}
 .preview-resource-table td:last-child { color: #efc6a4; }
 
 .preview-resource-note {
-  margin: 8px 14px;
+  margin: calc(12 * var(--control-unit)) calc(20 * var(--control-unit));
   color: var(--preview-muted);
-  font-size: 12px;
+  font-size: calc(24 * var(--control-unit));
 }
 
 .preview-resource-details { border-top: 1px solid var(--preview-border); }
-.preview-resource-details summary { padding: 12px 14px; font-size: 13px; font-weight: 700; }
+.preview-resource-details summary {
+  padding: calc(18 * var(--control-unit)) calc(20 * var(--control-unit));
+  font-size: calc(26 * var(--control-unit));
+  font-weight: 700;
+}
 .preview-breakdown th:first-child { text-align: left; }
 .preview-breakdown tbody th,
-.preview-breakdown td { font-size: 12px; height: auto; }
+.preview-breakdown td { font-size: calc(23 * var(--control-unit)); height: auto; }
 
-.preview-catalog-actions { display: grid; gap: 6px; }
+.preview-catalog-actions { display: grid; gap: calc(10 * var(--control-unit)); }
 .preview-catalog-actions button { width: 100%; justify-content: flex-start; }
 
 .preview-dialog {
+  --control-unit: 0.038rem;
   width: min(540px, calc(100% - 28px));
   max-height: min(640px, calc(100% - 28px));
   padding: 0;
@@ -567,15 +618,24 @@
   clip-path: inset(50%);
 }
 
-@media (max-width: 1200px) {
-  .preview-toolbar { flex-wrap: wrap; }
-  .preview-team-actions { flex: 1 1 100%; }
-}
+@container loadout (width < 74rem) {
+  .preview-layout {
+    /* Reflow leaves the controls at ordinary browser text and target sizes. */
+    --control-unit: 0.038rem;
+    --roster-height: auto;
+    --slot-width: minmax(0, 1fr);
+    --slot-height: auto;
+    --row-gap: 10px;
+    --column-gap: 9px;
+    --card-scale: 100%;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 12px;
+    padding-block-end: 12px;
+    gap: 12px;
+  }
 
-@media (max-width: 860px) {
-  .team-preview { padding: 12px; }
-  .preview-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .preview-teams { contain: none; display: block; }
+  .preview-teams { height: auto; display: block; }
   .preview-teams > h2,
   .preview-teams-list { display: none; }
   .preview-teams-picker {
@@ -587,11 +647,23 @@
     font-weight: 750;
   }
   .preview-teams-picker select { min-width: 0; flex: 1; min-height: 44px; padding: 0 10px; }
+  .preview-toolbar { min-height: 0; flex-wrap: wrap; }
+  .preview-roster-grid { width: auto; margin: 0; padding: 12px; }
   .preview-sidebar { grid-template-columns: minmax(0, 1fr) minmax(160px, 0.6fr); }
+  .preview-resource-table tbody th,
+  .preview-resource-table tbody td { height: 40px; }
+  .preview-breakdown tbody th,
+  .preview-breakdown tbody td { height: auto; }
 }
 
-@media (max-width: 620px) {
+@container loadout (width <= 58rem) {
+  .preview-layout { --columns: 4; }
+}
+
+@container loadout (width <= 38rem) {
+  .preview-layout { --columns: 3; --row-gap: 8px; --column-gap: 7px; }
   .preview-toolbar { padding: 8px; gap: 8px; }
+  .preview-team-actions { flex: 1 1 100%; }
   .preview-team-actions,
   .preview-team-name { gap: 4px; }
   .preview-team-name { flex: 1; }
@@ -600,8 +672,10 @@
   .preview-team-actions .preview-control { padding-inline: 6px; gap: 4px; font-size: 12px; }
   .preview-view-switch { width: 100%; }
   .preview-view-switch button { flex: 1; min-height: 44px; }
-  .preview-roster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px; gap: 7px; }
-  .preview-roster-grid[data-view="ego"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preview-sidebar { grid-template-columns: minmax(0, 1fr); }
   .preview-catalog-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container loadout (width <= 22.5rem) {
+  .preview-layout { --columns: 2; }
 }

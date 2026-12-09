@@ -87,6 +87,19 @@ export function VerticalDragScroll({ height, children }: Props) {
     else if (offsetY < min) animateTo(min);
   };
 
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const content = contentRef.current;
+    if (!viewport || !content) return;
+    const observer = new ResizeObserver(() => {
+      const min = Math.min(0, viewport.clientHeight - content.scrollHeight);
+      setOffsetY((offset) => Math.max(min, Math.min(0, offset)));
+    });
+    observer.observe(viewport);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
   // Suppress clicks only when we actually entered drag mode (long-press).
   useEffect(() => {
     const vp = viewportRef.current;
@@ -112,7 +125,7 @@ export function VerticalDragScroll({ height, children }: Props) {
         overflow: "hidden",
         position: "relative",
         userSelect: isDragging ? "none" : "auto",
-        touchAction: "none",
+        touchAction: "pinch-zoom",
       }}
       onPointerDown={(e) => {
         // left click / primary touch only

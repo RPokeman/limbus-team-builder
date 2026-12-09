@@ -68,13 +68,8 @@ export default function FilterPanel(props: {
 
   return (
     <div
+      className="selector-filter-panel"
       style={{
-        position: "absolute",
-        top: 12,
-        right: 12,
-        left: 12,
-        maxHeight: "calc(100% - 24px)",
-        overflow: "auto",
         borderRadius: 10,
         border: "1px solid #2a2a33",
         background: "#101015",

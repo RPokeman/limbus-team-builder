@@ -29,13 +29,11 @@ export function SinnerRail(props: {
 
   return (
     <div
+      className="selector-sinners"
       style={{
         border: "1px solid #1e1e22",
         borderRadius: 10,
-        overflow: "hidden",
         background: "#0f0f13",
-        display: "grid",
-        gridTemplateRows: "54px 1fr",
       }}
     >
       <div
@@ -67,22 +65,12 @@ export function SinnerRail(props: {
         <div style={{ fontWeight: 800, opacity: 0.9 }}>Sinners</div>
       </div>
 
-      <div
-        style={{
-          padding: 10,
-          display: "grid",
-          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-          gap: 10,
-          alignContent: "start",
-        }}
-      >
-        {/* ALL button spans both columns */}
+      <div className="selector-sinner-list">
         <button
+          className="selector-all-sinners"
           onClick={() => onSelect("ALL")}
           style={{
             ...tileStyle(sinnerFilter === "ALL"),
-            gridColumn: "1 / span 2",
-            height: 56,
             display: "grid",
             placeItems: "center",
             fontWeight: 900,

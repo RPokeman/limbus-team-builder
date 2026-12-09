@@ -20,30 +20,12 @@ select {
   font: inherit;
 }
 
-.game-viewport {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: #050507;
-}
-
-.game-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  transform-origin: top left;
-  backface-visibility: hidden;
-  contain: layout paint size;
-  background: #0b0b0d;
+.app-status {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 1rem;
+  margin: 0;
   color: #eee;
-}
-
-.hide-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
+  font-family: system-ui, sans-serif;
 }
