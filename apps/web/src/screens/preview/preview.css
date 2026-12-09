@@ -303,6 +303,7 @@
 .preview-card {
   --portrait-inline-inset: 3.5cqw;
   --portrait-top-inset: 2%;
+  --unity-slot-unit: calc(100cqw / 305);
   container-type: inline-size;
   position: relative;
   isolation: isolate;
@@ -370,33 +371,19 @@
 }
 
 .preview-card-rarity {
-  top: 7.8%;
-  left: 6.6%;
-  width: 36%;
-  height: 11%;
-  display: flex;
-  align-items: center;
-  gap: 7%;
-  color: #e2b78e;
-}
-
-.preview-card-rarity[data-rarity="2"] { color: #f1c597; }
-.preview-card-rarity[data-rarity="3"] { color: #ffe299; }
-
-.preview-rarity-mark {
-  width: 16%;
-  height: 68%;
-  border: solid max(1px, 0.9cqw) currentColor;
-  border-radius: 30%;
-  background: #1a1a20b3;
-  transform: skew(-9deg);
-  box-shadow: 0 1px 3px #080d14;
+  /* Unity Grade is 110 × 50 at (20, 35), 14 right and 9 down from the mask. */
+  top: calc(var(--portrait-top-inset) + 9 * var(--unity-slot-unit));
+  left: calc(var(--portrait-inline-inset) + 14 * var(--unity-slot-unit));
+  width: calc(110 * var(--unity-slot-unit));
+  height: calc(50 * var(--unity-slot-unit));
+  object-fit: contain;
+  object-position: left top;
+  pointer-events: none;
 }
 
 .preview-card-emblem {
   /* The Unity slot is 305 units wide. The badge overhangs the portrait
      mask by 24 units at the top and 27 at the right. */
-  --unity-slot-unit: calc(100cqw / 305);
   top: calc(var(--portrait-top-inset) - 24 * var(--unity-slot-unit));
   right: calc(var(--portrait-inline-inset) - 27 * var(--unity-slot-unit));
   width: calc(100 * var(--unity-slot-unit));

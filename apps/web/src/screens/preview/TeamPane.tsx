@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoRecord, type IdentityRecord,
   type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
-import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl,
+import { egoIconUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl, rarityMarkUrl,
   sinnerEmblemRingUrl, sinnerEmblemUrl } from "../../catalog/assets";
 import type { DetailsMode } from "./DetailsToggle";
 
@@ -59,9 +59,7 @@ export default function TeamPane({
             <span className="preview-card-frame-layer" aria-hidden="true">
               <img className="preview-card-frame" src={rarityBorderUrl(rarity)} alt="" draggable={false} decoding="async" />
             </span>
-            <span className="preview-card-rarity" data-rarity={rarity} title={`${"0".repeat(rarity)} rarity`} aria-hidden="true">
-              {Array.from({ length: rarity }, (_, mark) => <span key={mark} className="preview-rarity-mark" />)}
-            </span>
+            <img className="preview-card-rarity" src={rarityMarkUrl(rarity)} alt="" draggable={false} aria-hidden="true" />
             <span className="preview-card-emblem" aria-hidden="true">
               <img className="preview-emblem-ring" src={sinnerEmblemRingUrl(rarity)} alt="" draggable={false} />
               <img className="preview-emblem-icon" src={sinnerEmblemUrl(sinner)} alt="" draggable={false} />

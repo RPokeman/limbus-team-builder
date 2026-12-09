@@ -46,6 +46,10 @@ export function rarityBorderUrl(rarity: number) {
   return assetUrl(`images/types/rarity_border/rarity_${rarity}.png`);
 }
 
+export function rarityMarkUrl(rarity: number) {
+  return assetUrl(`images/types/rarity_mark/rarity_${rarity}.png`);
+}
+
 const sinnerEmblemDirectory = "images/types/sinner_emblem";
 const sinnerEmblemNames: Record<SinnerId, string> = {
   "Yi Sang": "yi-sang",
