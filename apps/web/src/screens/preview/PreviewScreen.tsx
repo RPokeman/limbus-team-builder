@@ -31,6 +31,7 @@ const formationBackgrounds = {
   "--details-hover-art": `url("${formationImageUrl("controls/details-hover")}")`,
   "--catalog-button-art": `url("${formationImageUrl("controls/catalog-face")}")`,
   "--catalog-hover-art": `url("${formationImageUrl("controls/catalog-hover")}")`,
+  "--card-hover-art": `url("${formationImageUrl("overlays/card-hover")}")`,
   "--ego-row-art": `url("${formationImageUrl("overlays/ego-row")}")`,
 } as React.CSSProperties;
 

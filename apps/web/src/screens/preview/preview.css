@@ -510,16 +510,38 @@
   text-align: left;
 }
 
+.preview-card-hover {
+  position: absolute;
+  z-index: 4;
+  /* The bump in the hover sprite sits over the Sinner emblem. */
+  inset: calc(-8 * var(--unity-slot-unit)) calc(-15 * var(--unity-slot-unit))
+    calc(-7 * var(--unity-slot-unit)) calc(-17 * var(--unity-slot-unit));
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--card-hover-art) center / 100% 100% no-repeat;
+  color: #fff21a;
+  font: calc(50 * var(--unity-slot-unit)) / 1 var(--formation-heading-font);
+  text-shadow: 0 0 calc(6 * var(--unity-slot-unit)) #ff9f00,
+    0 0 calc(20 * var(--unity-slot-unit)) #ff8400;
+}
+
+.preview-card:focus-visible .preview-card-hover { opacity: 1; }
+
 @media (hover: hover) {
   .preview-card:hover {
     /* PersonalityCardAnimator grows the whole card from 1.02 to 1.05. */
     scale: calc(1.05 / 1.02);
     z-index: 1;
   }
+
+  .preview-card:hover .preview-card-hover { opacity: 1; }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .preview-card { transition: scale 167ms cubic-bezier(.333333, 0, .666667, 1); }
+  .preview-card-hover { transition: opacity 167ms cubic-bezier(.333333, 0, .666667, 1); }
 }
 
 .preview-card-art {

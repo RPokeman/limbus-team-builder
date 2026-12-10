@@ -86,6 +86,7 @@ export default function TeamPane({
             </span>
             {detailsMode === "skills" && <SkillOverlay identity={identity} />}
             {detailsMode === "ego" && <EgoOverlay slot={slot} egos={egos} />}
+            <span className="preview-card-hover" aria-hidden="true">Edit Team</span>
           </button>
         );
       })}
