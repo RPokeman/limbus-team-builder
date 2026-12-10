@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { SINNER_ORDER, type Catalog, type EgoRecord, type IdentityRecord, type TeamState } from "@limbus/core/types";
 import { formationImageUrl, previewControlIconUrl, selectorImageUrl, sinnerEmblemUrl } from "../../catalog/assets";
-import DetailsToggle, { type DetailsMode } from "../preview/DetailsToggle";
+import { DetailsSwitch } from "../preview/DetailsToggle";
 import { SinnerRail } from "./SinnerRail";
 import { SelectedIdentityPanel } from "./SelectedIdentityPanel";
 import { CatalogGrid } from "./CatalogGrid";
@@ -11,6 +11,14 @@ import {
   type SelectorMode, type SinnerFilter, type SortKey, type SortOrder,
 } from "./filtering";
 import "./selector-layout.css";
+import savedLevelCap from "../../../../../data/identity-level-cap.json";
+
+const identityDetailViews = [
+  { mode: "skills", label: "Skill" },
+  { mode: "stats", label: "Identities" },
+] as const;
+
+export type IdentityDetailMode = "min" | (typeof identityDetailViews)[number]["mode"];
 
 const background = (url: string) => `url("${url}")`;
 const selectorSurfaces = {
@@ -49,7 +57,7 @@ export default function SelectorScreen({
   const [sinnerFilter, setSinnerFilter] = useState<SinnerFilter>(initialSinnerIndex ?? "ALL");
   const [mode, setMode] = useState<SelectorMode>(initialMode ?? "identities");
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [details, setDetails] = useState<DetailsMode>("min");
+  const [details, setDetails] = useState<IdentityDetailMode>("min");
   const [showEgoCosts, setShowEgoCosts] = useState(false);
   const [sort, setSort] = useState<SortOrder>(defaultSort);
   const [identityFilters, setIdentityFilters] = useState(emptyIdentityFilters);
@@ -57,6 +65,7 @@ export default function SelectorScreen({
   const [orderedKeys, setOrderedKeys] = useState<string[]>([]);
   const filterButton = useRef<HTMLButtonElement>(null);
   const identities = mode === "identities";
+  const levelCap = dataset.identityLevelCap ?? savedLevelCap;
 
   const selectedSinnerName = sinnerFilter === "ALL" ? null : SINNER_ORDER[sinnerFilter];
   const slot = sinnerFilter === "ALL" ? undefined : teamState.slots[sinnerFilter];
@@ -80,9 +89,9 @@ export default function SelectorScreen({
       ? dataset.identities.filter((record) => matchesSinner(record) && recordMatchesIdentityFilters(record, identityFilters))
       : dataset.egos.filter((record) => matchesSinner(record) && recordMatchesEgoFilters(record, egoFilters));
     records.sort((a, b) => Number(equipped(b)) - Number(equipped(a))
-      || compareCatalogRecords(a, b, sort) || a.name.localeCompare(b.name));
+      || compareCatalogRecords(a, b, sort, levelCap) || a.name.localeCompare(b.name));
     setOrderedKeys(records.map((record) => record.page));
-  }, [identities, selectedSinnerName, dataset, identityFilters, egoFilters, sort]);
+  }, [identities, selectedSinnerName, dataset, identityFilters, egoFilters, sort, levelCap]);
 
   function clearFilters(targetMode: SelectorMode) {
     if (targetMode === "identities") setIdentityFilters(emptyIdentityFilters());
@@ -161,7 +170,7 @@ export default function SelectorScreen({
           <button type="button" className="selector-button" aria-pressed={!identities} onClick={() => changeMode("ego")}>E.G.O.</button>
         </div>
         <div className="selector-tools">
-          {identities ? <DetailsToggle mode={details} setMode={setDetails} /> : (
+          {identities ? <DetailsSwitch mode={details} setMode={setDetails} views={identityDetailViews} context="Identity" /> : (
             <button type="button" className="selector-button selector-ego-details" aria-pressed={showEgoCosts}
               onClick={() => setShowEgoCosts((show) => !show)}>
               <img src={previewControlIconUrl("details")} alt="" />Details
@@ -181,7 +190,7 @@ export default function SelectorScreen({
       <section className="selector-catalog" aria-label={`${viewLabel} catalog`}>
         {selectedSinnerName && <img className="selector-watermark" src={sinnerEmblemUrl(selectedSinnerName)} alt="" aria-hidden="true" />}
         <CatalogGrid key={`${mode}-${sinnerFilter}`} mode={mode} orderedKeys={orderedKeys} byIdentityKey={byIdentityKey}
-          byEgoKey={byEgoKey} teamState={teamState} details={details} showEgoCosts={showEgoCosts}
+          byEgoKey={byEgoKey} teamState={teamState} details={details} levelCap={levelCap} showEgoCosts={showEgoCosts}
           onPickIdentity={onPickIdentity} onPickEgo={onPickEgo} />
       </section>
       <aside className="selector-detail-column" aria-label="Catalog controls and equipped loadout">

@@ -8,6 +8,10 @@ export function SelectedIdentityPanel({ slot, identity, egosByKey }: {
   identity?: IdentityRecord;
   egosByKey: Map<string, EgoRecord>;
 }) {
+  const availableTiers = new Set(Array.from(egosByKey.values())
+    .filter((ego) => ego.sinner === identity?.sinner)
+    .map((ego) => ego.tier));
+
   return (
     <section className="selector-equipped" aria-label="Equipped loadout">
       <h2>Selected Identity</h2>
@@ -20,11 +24,12 @@ export function SelectedIdentityPanel({ slot, identity, egosByKey }: {
       <ul className="selector-equipped-egos">
         {EGO_TIER_ORDER.map((tier) => {
           const ego = egosByKey.get(slot.egos[tier] ?? "");
-          const glyph = formationImageUrl(`overlays/${tier.toLowerCase()}-${ego ? "equipped" : "empty"}`);
+          const available = Boolean(ego) || availableTiers.has(tier);
+          const glyph = formationImageUrl(`overlays/${tier.toLowerCase()}-${available ? "equipped" : "empty"}`);
           return (
             <li key={tier} className="selector-equipped-ego" data-sin={ego?.affinity}
               title={ego?.name ?? `${tier} empty`}>
-              <img className="selector-tier-glyph" src={glyph} alt={tier} draggable={false} />
+              <img className="selector-tier-glyph" src={glyph} alt={tier} draggable={false} data-unavailable={!available} />
               <span>{ego ? egoDisplayName(ego) : tier}</span>
               {ego && <img className="selector-equipped-ego-art" src={egoIconUrl(ego.page)} alt=""
                 decoding="async" referrerPolicy="no-referrer" />}

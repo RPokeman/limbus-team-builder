@@ -67,6 +67,7 @@ export interface SkillMeta {
 
 export interface IdentityStats {
   baseHp: number;
+  hpGrowth: number;
   defenseLevelModifier: number;
   speed: [min: number, max: number];
   resistances: Record<"slash" | "pierce" | "blunt", number>;
@@ -115,6 +116,7 @@ export interface EgoRecord {
 export interface Catalog {
   identities: IdentityRecord[];
   egos: EgoRecord[];
+  identityLevelCap?: number;
 }
 
 export interface TeamSlot {

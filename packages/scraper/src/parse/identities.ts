@@ -77,13 +77,14 @@ function parseIdentityStats(wikitext: string): IdentityRecord["stats"] {
   // have a different defmod from their Identity.
   const fields = wikitext.split(/^\|skill1\s*=/mi, 1)[0];
   const baseHp = Number(getParamLine(fields, "hp") || NaN);
+  const hpGrowth = Number(getParamLine(fields, "hpgrowth") || NaN);
   const defenseLevelModifier = Number(getParamLine(fields, "defmod") || NaN);
   const speed = getParamLine(fields, "speed")?.match(/^(\d+)\s*~\s*(\d+)$/);
   const slash = parseResistance(getParamLine(fields, "slash"));
   const pierce = parseResistance(getParamLine(fields, "pierce"));
   const blunt = parseResistance(getParamLine(fields, "blunt"));
-  if (!speed || ![baseHp, defenseLevelModifier, slash, pierce, blunt].every(Number.isFinite)) return;
-  return { baseHp, defenseLevelModifier, speed: [Number(speed[1]), Number(speed[2])], resistances: { slash, pierce, blunt } };
+  if (!speed || ![baseHp, hpGrowth, defenseLevelModifier, slash, pierce, blunt].every(Number.isFinite)) return;
+  return { baseHp, hpGrowth, defenseLevelModifier, speed: [Number(speed[1]), Number(speed[2])], resistances: { slash, pierce, blunt } };
 }
 
 export function parseIdentityPage(args: {

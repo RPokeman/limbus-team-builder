@@ -12,7 +12,7 @@ const identitySorts: SortOption[] = [
   { key: "rank", label: "Rarity" }, { key: "name", label: "Name" },
   { key: "speed", label: "Speed", description: "Compare maximum speed, then minimum speed, at full Uptie" },
   { key: "defense", label: "Def. Lv.", description: "Compare defense levels at a shared level" },
-  { key: "hp", label: "HP", description: "Compare base HP at Level 1" },
+  { key: "hp", label: "HP", description: "Compare HP at the current level cap" },
   { key: "slash", label: "Slash Res." }, { key: "pierce", label: "Pierce Res." }, { key: "blunt", label: "Blunt Res." },
 ];
 

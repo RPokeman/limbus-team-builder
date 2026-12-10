@@ -15,6 +15,20 @@ export default function DetailsToggle({
   mode: DetailsMode;
   setMode: (mode: DetailsMode) => void;
 }) {
+  return <DetailsSwitch mode={mode} setMode={setMode} views={views} context="roster" />;
+}
+
+export function DetailsSwitch<Mode extends string>({
+  mode,
+  setMode,
+  views,
+  context,
+}: {
+  mode: Mode | "min";
+  setMode: (mode: Mode | "min") => void;
+  views: readonly [{ mode: Mode; label: string }, ...{ mode: Mode; label: string }[]];
+  context: string;
+}) {
   const optionsId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
   const expanded = mode !== "min";
@@ -33,16 +47,16 @@ export default function DetailsToggle({
         ref={toggle}
         className="preview-control preview-details-toggle"
         type="button"
-        aria-label={expanded ? "Close roster details" : "Details"}
+        aria-label={expanded ? `Close ${context} details` : "Details"}
         aria-controls={optionsId}
         aria-expanded={expanded}
-        onClick={() => setMode(expanded ? "min" : "skills")}
+        onClick={() => setMode(expanded ? "min" : views[0].mode)}
       >
         <ControlIcon name="details" tint />
         <span className="preview-details-label">Details</span>
       </button>
       <div className="preview-details-reveal" aria-hidden={!expanded} id={optionsId}>
-        <div className="preview-details-options" role="group" aria-label="Roster detail view">
+        <div className="preview-details-options" role="group" aria-label={`${context} detail view`}>
           {views.map((view) => (
             <button
               key={view.mode}

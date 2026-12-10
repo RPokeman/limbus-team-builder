@@ -1,20 +1,22 @@
 import React from "react";
 import { SINNER_ORDER, SIN_ORDER, type EgoRecord, type IdentityRecord, type TeamState } from "@limbus/core/types";
 import { egoPortraitUrl, selectorImageUrl, sinIconUrl, sinnerEmblemRingUrl, sinnerEmblemUrl } from "../../catalog/assets";
-import { EgoOverlay, formatIdentityName, IdentityCardArt, SkillOverlay } from "../preview/TeamPane";
-import type { DetailsMode } from "../preview/DetailsToggle";
+import { formatIdentityName, IdentityCardArt, SkillOverlay } from "../preview/TeamPane";
 import { egoDisplayName, type SelectorMode } from "./filtering";
+import { IdentityStatsOverlay } from "./IdentityStatsOverlay";
+import type { IdentityDetailMode } from "./SelectorScreen";
 import { VerticalDragScroll } from "./VerticalDragScroll";
 
 export function CatalogGrid({
-  mode, orderedKeys, byIdentityKey, byEgoKey, teamState, details, showEgoCosts, onPickIdentity, onPickEgo,
+  mode, orderedKeys, byIdentityKey, byEgoKey, teamState, details, levelCap, showEgoCosts, onPickIdentity, onPickEgo,
 }: {
   mode: SelectorMode;
   orderedKeys: string[];
   byIdentityKey: Map<string, IdentityRecord>;
   byEgoKey: Map<string, EgoRecord>;
   teamState: TeamState;
-  details: DetailsMode;
+  details: IdentityDetailMode;
+  levelCap: number;
   showEgoCosts: boolean;
   onPickIdentity: (key: string) => void;
   onPickEgo: (key: string) => void;
@@ -31,16 +33,15 @@ export function CatalogGrid({
             const active = slot?.identityKey === key;
             const enabled = identity.gameId !== undefined;
             const title = enabled ? identity.name : `${identity.name} (team code ID pending)`;
+            const statsId = details === "stats" ? `selector-stats-${key}` : undefined;
             return (
               <button key={key} type="button" className="preview-card selector-identity-card" title={title}
-                aria-label={title} aria-pressed={active} disabled={!enabled} onClick={() => onPickIdentity(key)}>
+                aria-label={title} aria-describedby={statsId} aria-pressed={active} disabled={!enabled} onClick={() => onPickIdentity(key)}>
                 <IdentityCardArt identity={identity} sinner={identity.sinner} catalog />
-                {details === "min" && (
-                  <span className="preview-card-name">{formatIdentityName(identity.prefix || identity.name, identity.gameId)}</span>
-                )}
-                {details === "skills" && <SkillOverlay identity={identity} />}
-                {details === "ego" && <EgoOverlay slot={slot} egos={byEgoKey} />}
+                <span className="preview-card-name" aria-hidden="true">{formatIdentityName(identity.prefix || identity.name, identity.gameId)}</span>
                 {active && <img className="selector-selected" src={selectorImageUrl("selected")} alt="" draggable={false} />}
+                {details === "skills" && <SkillOverlay identity={identity} />}
+                {statsId && <IdentityStatsOverlay stats={identity.stats} level={levelCap} id={statsId} />}
               </button>
             );
           }

@@ -39,6 +39,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 2.48,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -91,6 +92,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         5,
@@ -143,6 +145,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -196,6 +199,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -3,
       "speed": [
         4,
@@ -248,6 +252,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -300,6 +305,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -352,6 +358,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -405,6 +412,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -458,6 +466,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -514,6 +523,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -566,6 +576,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -618,6 +629,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -671,6 +683,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -724,6 +737,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 3.41,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -779,6 +793,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 3.03,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -832,6 +847,7 @@
     ],
     "stats": {
       "baseHp": 60,
+      "hpGrowth": 3.03,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -885,6 +901,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -935,6 +952,7 @@
     "statusTags": [],
     "stats": {
       "baseHp": 84,
+      "hpGrowth": 2.9,
       "defenseLevelModifier": 1,
       "speed": [
         2,
@@ -987,6 +1005,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 3,
       "speed": [
         2,
@@ -1040,6 +1059,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -1090,6 +1110,7 @@
     "statusTags": [],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -1142,6 +1163,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.7,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -1194,6 +1216,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -1,
       "speed": [
         4,
@@ -1248,6 +1271,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -1301,6 +1325,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 1,
       "speed": [
         3,
@@ -1353,6 +1378,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.5,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -1405,6 +1431,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -1457,6 +1484,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -1510,6 +1538,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 3.19,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -1563,6 +1592,7 @@
     ],
     "stats": {
       "baseHp": 60,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -1616,6 +1646,7 @@
     ],
     "stats": {
       "baseHp": 57,
+      "hpGrowth": 2.69,
       "defenseLevelModifier": 1,
       "speed": [
         3,
@@ -1669,6 +1700,7 @@
     ],
     "stats": {
       "baseHp": 92,
+      "hpGrowth": 3.19,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -1723,6 +1755,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.88,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -1775,6 +1808,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -1827,6 +1861,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -1879,6 +1914,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 1,
       "speed": [
         2,
@@ -1931,6 +1967,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -1983,6 +2020,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -2036,6 +2074,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -2086,6 +2125,7 @@
     "statusTags": [],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -2138,6 +2178,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.95,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -2190,6 +2231,7 @@
     ],
     "stats": {
       "baseHp": 95,
+      "hpGrowth": 3.26,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -2242,6 +2284,7 @@
     ],
     "stats": {
       "baseHp": 63,
+      "hpGrowth": 2.17,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -2295,6 +2338,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -2348,6 +2392,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -2401,6 +2446,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -2454,6 +2500,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -2507,6 +2554,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -2560,6 +2608,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 2.52,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -2612,6 +2661,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -2664,6 +2714,7 @@
     ],
     "stats": {
       "baseHp": 63,
+      "hpGrowth": 2.17,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -2718,6 +2769,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -2770,6 +2822,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -2822,6 +2875,7 @@
     ],
     "stats": {
       "baseHp": 71,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -2874,6 +2928,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -2926,6 +2981,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -2978,6 +3034,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -3030,6 +3087,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -3083,6 +3141,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.34,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -3135,6 +3194,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.34,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -3189,6 +3249,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -3242,6 +3303,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -3295,6 +3357,7 @@
     ],
     "stats": {
       "baseHp": 75,
+      "hpGrowth": 2.17,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -3349,6 +3412,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 3.03,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -3402,6 +3466,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 3.21,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -3454,6 +3519,7 @@
     ],
     "stats": {
       "baseHp": 90,
+      "hpGrowth": 3.1,
       "defenseLevelModifier": 3,
       "speed": [
         2,
@@ -3506,6 +3572,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 1,
       "speed": [
         2,
@@ -3559,6 +3626,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.7,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -3611,6 +3679,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -3663,6 +3732,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -3716,6 +3786,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -3766,6 +3837,7 @@
     "statusTags": [],
     "stats": {
       "baseHp": 99,
+      "hpGrowth": 3.41,
       "defenseLevelModifier": 5,
       "speed": [
         3,
@@ -3819,6 +3891,7 @@
     ],
     "stats": {
       "baseHp": 95,
+      "hpGrowth": 3,
       "defenseLevelModifier": 5,
       "speed": [
         3,
@@ -3872,6 +3945,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -3924,6 +3998,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -3977,6 +4052,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -4030,6 +4106,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -4083,6 +4160,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -4135,6 +4213,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 2.52,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -4188,6 +4267,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -1,
       "speed": [
         4,
@@ -4241,6 +4321,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 3,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -4294,6 +4375,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -4346,6 +4428,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 1,
       "speed": [
         3,
@@ -4398,6 +4481,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 1,
       "speed": [
         3,
@@ -4451,6 +4535,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -4503,6 +4588,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.36,
       "defenseLevelModifier": -3,
       "speed": [
         3,
@@ -4555,6 +4641,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -4607,6 +4694,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -4659,6 +4747,7 @@
     ],
     "stats": {
       "baseHp": 99,
+      "hpGrowth": 3.41,
       "defenseLevelModifier": 5,
       "speed": [
         2,
@@ -4711,6 +4800,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -4763,6 +4853,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -4815,6 +4906,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -4868,6 +4960,7 @@
     ],
     "stats": {
       "baseHp": 65,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -4921,6 +5014,7 @@
     ],
     "stats": {
       "baseHp": 60,
+      "hpGrowth": 2.2,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -4975,6 +5069,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 3.03,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -5028,6 +5123,7 @@
     ],
     "stats": {
       "baseHp": 84,
+      "hpGrowth": 2.9,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -5081,6 +5177,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -5134,6 +5231,7 @@
     ],
     "stats": {
       "baseHp": 95,
+      "hpGrowth": 3.4,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -5186,6 +5284,7 @@
     ],
     "stats": {
       "baseHp": 78,
+      "hpGrowth": 2.69,
       "defenseLevelModifier": 0,
       "speed": [
         2,
@@ -5238,6 +5337,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 1,
       "speed": [
         2,
@@ -5290,6 +5390,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 1,
       "speed": [
         3,
@@ -5342,6 +5443,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.7,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -5394,6 +5496,7 @@
     ],
     "stats": {
       "baseHp": 71,
+      "hpGrowth": 2.55,
       "defenseLevelModifier": -1,
       "speed": [
         4,
@@ -5448,6 +5551,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -5502,6 +5606,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 2,
       "speed": [
         3,
@@ -5555,6 +5660,7 @@
     ],
     "stats": {
       "baseHp": 99,
+      "hpGrowth": 3.41,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -5607,6 +5713,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -5660,6 +5767,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -5712,6 +5820,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.3,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -5764,6 +5873,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 3.19,
       "defenseLevelModifier": 3,
       "speed": [
         3,
@@ -5817,6 +5927,7 @@
     ],
     "stats": {
       "baseHp": 99,
+      "hpGrowth": 3.41,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -5870,6 +5981,7 @@
     ],
     "stats": {
       "baseHp": 92,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -1,
       "speed": [
         4,
@@ -5923,6 +6035,7 @@
     ],
     "stats": {
       "baseHp": 90,
+      "hpGrowth": 3.2,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -5977,6 +6090,7 @@
     ],
     "stats": {
       "baseHp": 83,
+      "hpGrowth": 2.95,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -6030,6 +6144,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 3.2,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -6082,6 +6197,7 @@
     ],
     "stats": {
       "baseHp": 78,
+      "hpGrowth": 2.69,
       "defenseLevelModifier": 0,
       "speed": [
         5,
@@ -6134,6 +6250,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 1,
       "speed": [
         2,
@@ -6187,6 +6304,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 3,
       "speed": [
         2,
@@ -6240,6 +6358,7 @@
     ],
     "stats": {
       "baseHp": 90,
+      "hpGrowth": 3.1,
       "defenseLevelModifier": 5,
       "speed": [
         2,
@@ -6293,6 +6412,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -1,
       "speed": [
         4,
@@ -6346,6 +6466,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.69,
       "defenseLevelModifier": 3,
       "speed": [
         3,
@@ -6398,6 +6519,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -6451,6 +6573,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -6505,6 +6628,7 @@
     ],
     "stats": {
       "baseHp": 68,
+      "hpGrowth": 2.3,
       "defenseLevelModifier": -3,
       "speed": [
         4,
@@ -6557,6 +6681,7 @@
     ],
     "stats": {
       "baseHp": 93,
+      "hpGrowth": 3.21,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -6609,6 +6734,7 @@
     ],
     "stats": {
       "baseHp": 93,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -6662,6 +6788,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -6717,6 +6844,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -6770,6 +6898,7 @@
     ],
     "stats": {
       "baseHp": 92,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -6823,6 +6952,7 @@
     ],
     "stats": {
       "baseHp": 85,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -6876,6 +7006,7 @@
     ],
     "stats": {
       "baseHp": 85,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -6928,6 +7059,7 @@
     ],
     "stats": {
       "baseHp": 78,
+      "hpGrowth": 2.69,
       "defenseLevelModifier": 0,
       "speed": [
         2,
@@ -6978,6 +7110,7 @@
     "statusTags": [],
     "stats": {
       "baseHp": 63,
+      "hpGrowth": 2.17,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -7030,6 +7163,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -7082,6 +7216,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 3,
       "speed": [
         2,
@@ -7134,6 +7269,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": -1,
       "speed": [
         4,
@@ -7187,6 +7323,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 2,
       "speed": [
         2,
@@ -7241,6 +7378,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.51,
       "defenseLevelModifier": -1,
       "speed": [
         3,
@@ -7293,6 +7431,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 3.1,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -7345,6 +7484,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.74,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -7397,6 +7537,7 @@
     ],
     "stats": {
       "baseHp": 81,
+      "hpGrowth": 2.88,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -7450,6 +7591,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -7503,6 +7645,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -7556,6 +7699,7 @@
     ],
     "stats": {
       "baseHp": 90,
+      "hpGrowth": 3.14,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -7609,6 +7753,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.4,
       "defenseLevelModifier": 1,
       "speed": [
         3,
@@ -7662,6 +7807,7 @@
     ],
     "stats": {
       "baseHp": 71,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -7718,6 +7864,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 3.03,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -7771,6 +7918,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 3.03,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -7823,6 +7971,7 @@
     ],
     "stats": {
       "baseHp": 60,
+      "hpGrowth": 2.07,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -7875,6 +8024,7 @@
     ],
     "stats": {
       "baseHp": 88,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 3,
       "speed": [
         2,
@@ -7928,6 +8078,7 @@
     ],
     "stats": {
       "baseHp": 95,
+      "hpGrowth": 3.26,
       "defenseLevelModifier": 3,
       "speed": [
         2,
@@ -7980,6 +8131,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.7,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -8032,6 +8184,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -8084,6 +8237,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 4,
       "speed": [
         3,
@@ -8137,6 +8291,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 2,
       "speed": [
         2,
@@ -8191,6 +8346,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -8243,6 +8399,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.73,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -8295,6 +8452,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -8347,6 +8505,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -8398,6 +8557,7 @@
     ],
     "stats": {
       "baseHp": 92,
+      "hpGrowth": 3.05,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -8452,6 +8612,7 @@
     ],
     "stats": {
       "baseHp": 79,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -8505,6 +8666,7 @@
     ],
     "stats": {
       "baseHp": 75,
+      "hpGrowth": 2.5,
       "defenseLevelModifier": -4,
       "speed": [
         4,
@@ -8558,6 +8720,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -8612,6 +8775,7 @@
     ],
     "stats": {
       "baseHp": 77,
+      "hpGrowth": 2.9,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -8665,6 +8829,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 2.52,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -8718,6 +8883,7 @@
     ],
     "stats": {
       "baseHp": 83,
+      "hpGrowth": 2.85,
       "defenseLevelModifier": 0,
       "speed": [
         4,
@@ -8770,6 +8936,7 @@
     ],
     "stats": {
       "baseHp": 60,
+      "hpGrowth": 2.07,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -8822,6 +8989,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 0,
       "speed": [
         2,
@@ -8874,6 +9042,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -8926,6 +9095,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.82,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -8982,6 +9152,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.26,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -9034,6 +9205,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 2.96,
       "defenseLevelModifier": 3,
       "speed": [
         5,
@@ -9086,6 +9258,7 @@
     ],
     "stats": {
       "baseHp": 68,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -3,
       "speed": [
         3,
@@ -9138,6 +9311,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -3,
       "speed": [
         3,
@@ -9190,6 +9364,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -3,
       "speed": [
         3,
@@ -9243,6 +9418,7 @@
     ],
     "stats": {
       "baseHp": 70,
+      "hpGrowth": 2.32,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -9295,6 +9471,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.23,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -9347,6 +9524,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.34,
       "defenseLevelModifier": -3,
       "speed": [
         4,
@@ -9399,6 +9577,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 2,
       "speed": [
         4,
@@ -9452,6 +9631,7 @@
     ],
     "stats": {
       "baseHp": 73,
+      "hpGrowth": 2.85,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -9504,6 +9684,7 @@
     ],
     "stats": {
       "baseHp": 91,
+      "hpGrowth": 3.24,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -9558,6 +9739,7 @@
     ],
     "stats": {
       "baseHp": 85,
+      "hpGrowth": 3.1,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -9610,6 +9792,7 @@
     ],
     "stats": {
       "baseHp": 72,
+      "hpGrowth": 2.48,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -9662,6 +9845,7 @@
     ],
     "stats": {
       "baseHp": 63,
+      "hpGrowth": 2.17,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -9714,6 +9898,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.7,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -9768,6 +9953,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -2,
       "speed": [
         4,
@@ -9820,6 +10006,7 @@
     ],
     "stats": {
       "baseHp": 76,
+      "hpGrowth": 2.6,
       "defenseLevelModifier": 1,
       "speed": [
         4,
@@ -9872,6 +10059,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -9922,6 +10110,7 @@
     "statusTags": [],
     "stats": {
       "baseHp": 90,
+      "hpGrowth": 3,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -9975,6 +10164,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -3,
       "speed": [
         3,
@@ -10027,6 +10217,7 @@
     ],
     "stats": {
       "baseHp": 66,
+      "hpGrowth": 2.28,
       "defenseLevelModifier": -4,
       "speed": [
         3,
@@ -10080,6 +10271,7 @@
     ],
     "stats": {
       "baseHp": 108,
+      "hpGrowth": 3.41,
       "defenseLevelModifier": 5,
       "speed": [
         4,
@@ -10132,6 +10324,7 @@
     ],
     "stats": {
       "baseHp": 82,
+      "hpGrowth": 2.95,
       "defenseLevelModifier": 3,
       "speed": [
         4,
@@ -10185,6 +10378,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": 0,
       "speed": [
         3,
@@ -10238,6 +10432,7 @@
     ],
     "stats": {
       "baseHp": 69,
+      "hpGrowth": 2.39,
       "defenseLevelModifier": -2,
       "speed": [
         3,
@@ -10291,6 +10486,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 3.14,
       "defenseLevelModifier": 5,
       "speed": [
         1,
@@ -10344,6 +10540,7 @@
     ],
     "stats": {
       "baseHp": 86,
+      "hpGrowth": 3.14,
       "defenseLevelModifier": 3,
       "speed": [
         5,
@@ -10397,6 +10594,7 @@
     ],
     "stats": {
       "baseHp": 85,
+      "hpGrowth": 3.1,
       "defenseLevelModifier": 4,
       "speed": [
         4,
@@ -10451,6 +10649,7 @@
     ],
     "stats": {
       "baseHp": 80,
+      "hpGrowth": 3.2,
       "defenseLevelModifier": 3,
       "speed": [
         3,

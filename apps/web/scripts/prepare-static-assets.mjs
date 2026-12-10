@@ -31,6 +31,7 @@ function attachGameIds(records, mapping) {
 const dataset = {
   identities: attachGameIds(readJson("identities.json"), gameIds.identities),
   egos: attachGameIds(readJson("egos.json"), gameIds.egos),
+  identityLevelCap: readJson("identity-level-cap.json"),
 };
 
 fs.writeFileSync(path.join(outputDir, "dataset.json"), `${JSON.stringify(dataset)}\n`);

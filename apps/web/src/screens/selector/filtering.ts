@@ -1,4 +1,4 @@
-import { EGO_TIER_ORDER, type EgoRecord, type EgoTier, type IdentityRarity, type IdentityRecord, type PhysicalType, type Sin, type StatusTag } from "@limbus/core/types";
+import { EGO_TIER_ORDER, type EgoRecord, type EgoTier, type IdentityRarity, type IdentityRecord, type IdentityStats, type PhysicalType, type Sin, type StatusTag } from "@limbus/core/types";
 
 export type SelectorMode = "identities" | "ego";
 export type SinnerFilter = "ALL" | number;
@@ -11,7 +11,11 @@ export function egoDisplayName(ego: EgoRecord): string {
   return ego.name.endsWith(suffix) ? ego.name.slice(0, -suffix.length) : ego.name;
 }
 
-export function compareCatalogRecords(a: IdentityRecord | EgoRecord, b: IdentityRecord | EgoRecord, sort: SortOrder) {
+export function identityHp(stats: IdentityStats, level: number): number {
+  return Math.round(stats.baseHp + stats.hpGrowth * level);
+}
+
+export function compareCatalogRecords(a: IdentityRecord | EgoRecord, b: IdentityRecord | EgoRecord, sort: SortOrder, level: number) {
   const direction = sort.direction === "asc" ? 1 : -1;
   if (sort.key === "name") return a.name.localeCompare(b.name) * direction;
   if (sort.key === "rank") {
@@ -27,7 +31,7 @@ export function compareCatalogRecords(a: IdentityRecord | EgoRecord, b: Identity
     case "defense":
       return (aStats.defenseLevelModifier - bStats.defenseLevelModifier) * direction;
     case "hp":
-      return (aStats.baseHp - bStats.baseHp) * direction;
+      return (identityHp(aStats, level) - identityHp(bStats, level)) * direction;
     default:
       return (aStats.resistances[sort.key] - bStats.resistances[sort.key]) * direction;
   }
