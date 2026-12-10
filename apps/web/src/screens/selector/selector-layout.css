@@ -253,6 +253,24 @@
   --unity-slot-unit: calc(100cqw / 310);
   aspect-ratio: 310 / 450;
 }
+.selector-identity-card::after {
+  position: absolute;
+  /* Unity's ClickedFrame sits below the emblem, selected banner, and details. */
+  inset: calc(10 * var(--unity-slot-unit)) calc(5 * var(--unity-slot-unit))
+    calc(5 * var(--unity-slot-unit)) calc(-5 * var(--unity-slot-unit));
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  background: var(--selector-identity-hover) center / 100% 100% no-repeat;
+  opacity: 0;
+}
+.selector-identity-card:enabled:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .selector-identity-card:enabled:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selector-identity-card::after { transition: opacity 167ms cubic-bezier(.333333, 0, .666667, 1); }
+}
 .selector-identity-card .preview-card-name {
   right: calc(48.6 * var(--unity-slot-unit));
   width: calc(240 * var(--unity-slot-unit));

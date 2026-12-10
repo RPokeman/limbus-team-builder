@@ -35,7 +35,7 @@ export function CatalogGrid({
             const title = enabled ? identity.name : `${identity.name} (team code ID pending)`;
             const statsId = details === "stats" ? `selector-stats-${key}` : undefined;
             return (
-              <button key={key} type="button" className="preview-card selector-identity-card" title={title}
+              <button key={key} type="button" className="preview-card selector-identity-card" title={enabled ? undefined : title}
                 aria-label={title} aria-describedby={statsId} aria-pressed={active} disabled={!enabled} onClick={() => onPickIdentity(key)}>
                 <IdentityCardArt identity={identity} sinner={identity.sinner} catalog />
                 <span className="preview-card-name" aria-hidden="true">{formatIdentityName(identity.prefix || identity.name, identity.gameId)}</span>

@@ -28,6 +28,7 @@ const selectorSurfaces = {
   "--selector-sinner-panel": background(selectorImageUrl("sinner-panel")),
   "--selector-sinner-face": background(selectorImageUrl("sinner-face")),
   "--selector-sinner-highlight": background(selectorImageUrl("sinner-highlight")),
+  "--selector-identity-hover": background(selectorImageUrl("identity-hover")),
   "--selector-equipped-panel": background(selectorImageUrl("equipped-panel")),
   "--selector-equipped-portrait": background(selectorImageUrl("equipped-portrait")),
   "--selector-filter-panel": background(selectorImageUrl("filter-panel")),
