@@ -73,7 +73,7 @@ export default function TeamCodeModal({
         />
         <div className="preview-dialog-actions">
           <button type="button" className="preview-control" onClick={copy}>
-            <ControlIcon name="copy" /> Copy
+            <ControlIcon name="copy" tint /> Copy
           </button>
           <button type="button" className="preview-control" onClick={paste}>Paste</button>
           <button type="button" className="preview-control preview-primary" onClick={() => {

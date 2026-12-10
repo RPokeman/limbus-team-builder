@@ -21,6 +21,7 @@
   --preview-active: #ffc644;
   --preview-text: #f0d0a2;
   --preview-muted: #d4b893;
+  --preview-hover-fade: 200ms ease-out;
   --formation-heading-font: "Mikodacs", "Segoe UI", sans-serif;
   --formation-number-font: "Bebas Kai", "Mikodacs", sans-serif;
   position: relative;
@@ -144,28 +145,62 @@
 .preview-view-switch::before,
 .preview-team-code::after,
 .preview-reset::after,
-.preview-team-name::after {
+.preview-team-name::after,
+.preview-view-switch::after,
+.preview-teams-list button::before,
+.preview-teams-list button::after,
+.preview-catalog-actions button::before,
+.preview-catalog-actions button::after,
+.preview-dialog .preview-control::before,
+.preview-dialog .preview-control::after {
   position: absolute;
   z-index: -1;
   inset: 0;
   content: "";
   pointer-events: none;
+}
+
+.preview-team-code::before,
+.preview-reset::before,
+.preview-view-switch::before {
   border-image: var(--toolbar-button-art) 15 fill / calc(15 * var(--control-unit));
 }
+
+.preview-team-code::after,
+.preview-reset::after,
+.preview-team-name::after,
+.preview-view-switch::after,
+.preview-teams-list button::before,
+.preview-teams-list button::after,
+.preview-catalog-actions button::before,
+.preview-catalog-actions button::after,
+.preview-dialog .preview-control::after {
+  transition: opacity var(--preview-hover-fade);
+}
+
+.preview-team-code,
+.preview-reset,
+.preview-details-toggle,
+.preview-details-options button {
+  transition: color var(--preview-hover-fade), text-shadow var(--preview-hover-fade);
+}
+
+.preview-team-code::before,
+.preview-reset::before { transition: filter var(--preview-hover-fade); }
 
 .preview-reset::before { border-image-source: var(--toolbar-reset-art); }
 .preview-team-code::after,
 .preview-reset::after {
   inset: calc(-15 * var(--control-unit));
   border-image: var(--toolbar-hover-art) 35 fill / calc(35 * var(--control-unit));
-  visibility: hidden;
+  opacity: 0;
 }
 .preview-team-code:is(:hover, :focus-visible),
 .preview-reset:is(:hover, :focus-visible) { color: var(--toolbar-tan); }
 .preview-team-code:is(:hover, :focus-visible)::before,
 .preview-reset:is(:hover, :focus-visible)::before { filter: brightness(.075); }
 .preview-team-code:is(:hover, :focus-visible)::after,
-.preview-reset:is(:hover, :focus-visible)::after { visibility: visible; }
+.preview-reset:is(:hover, :focus-visible)::after { opacity: 1; }
 .preview-team-code:hover,
 .preview-reset:hover,
 .preview-rename:hover,
@@ -230,16 +265,15 @@
   font-size: calc(27 * var(--control-unit));
 }
 
-.preview-teams-list button:is(:hover, [aria-current])::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  border-image: var(--team-row-hover-art) 35 fill / calc(17 * var(--control-unit));
+.preview-teams-list button::before,
+.preview-teams-list button::after {
+  border-image: var(--team-row-selected-art) 35 fill / calc(17 * var(--control-unit));
+  opacity: 0;
 }
 
-.preview-teams-list button[aria-current]::before { border-image-source: var(--team-row-selected-art); }
+.preview-teams-list button::after { border-image-source: var(--team-row-hover-art); }
+.preview-teams-list button[aria-current]::before,
+.preview-teams-list button:is(:hover, :focus-visible)::after { opacity: 1; }
 
 .preview-teams-scroll {
   position: absolute;
@@ -302,10 +336,10 @@
 .preview-team-name::after {
   inset: calc(-12 * var(--control-unit));
   border-image: var(--team-name-hover-art) 30 fill / calc(30 * var(--control-unit));
-  visibility: hidden;
+  opacity: 0;
 }
 
-.preview-team-name:is(:hover, :focus-within)::after { visibility: visible; }
+.preview-team-name:is(:hover, :focus-within)::after { opacity: 1; }
 
 .preview-rename {
   width: 100%;
@@ -347,6 +381,7 @@
 .preview-view-switch {
   --details-closed-width: calc(250 * var(--control-unit));
   --details-open-width: calc(360 * var(--control-unit));
+  --details-ink: #040001;
   position: relative;
   isolation: isolate;
   flex: none;
@@ -356,26 +391,39 @@
 }
 
 .preview-view-switch[data-expanded="true"] {
+  --details-ink: var(--toolbar-tan);
   width: var(--details-open-width);
 }
 
 .preview-view-switch::before {
   inset-block: calc(12.5 * var(--control-unit));
   border-image-source: var(--details-art);
-}
-.preview-view-switch[data-expanded="false"]:is(:hover, :has(.preview-details-toggle:focus-visible))::before {
-  inset: calc(-3 * var(--control-unit)) calc(-15 * var(--control-unit));
-  border-image: var(--details-hover-art) 35 fill / calc(35 * var(--control-unit));
+  transition: filter var(--preview-hover-fade), opacity var(--preview-hover-fade);
 }
 
-.preview-view-switch[data-expanded="true"]::before { filter: brightness(.75) saturate(1.25); }
-.preview-view-switch[data-expanded="true"]::after {
-  position: absolute;
-  z-index: -1;
+.preview-view-switch::after {
   inset: calc(-3 * var(--control-unit)) calc(-15 * var(--control-unit));
-  content: "";
-  pointer-events: none;
-  border-image: var(--toolbar-hover-art) 35 fill / calc(35 * var(--control-unit));
+  border-image: var(--details-hover-art) 35 fill / calc(35 * var(--control-unit));
+  opacity: 0;
+}
+
+.preview-view-switch[data-expanded="false"]:is(:hover, :has(.preview-details-toggle:focus-visible)) {
+  --details-ink: var(--toolbar-tan);
+}
+.preview-view-switch[data-expanded="false"]:is(:hover, :has(.preview-details-toggle:focus-visible))::before { opacity: 0; }
+.preview-view-switch:is(:hover, :has(button:focus-visible))::after { opacity: 1; }
+
+.preview-view-switch[data-expanded="true"]::before { filter: brightness(.28) saturate(1.25); }
+.preview-view-switch[data-expanded="true"]::after {
+  border-image-source: var(--toolbar-hover-art);
+  opacity: 1;
+}
+
+.preview-view-switch[data-expanded="true"]:is(:hover, :has(button:focus-visible)) {
+  --details-ink: #040001;
+}
+.preview-view-switch[data-expanded="true"]:is(:hover, :has(button:focus-visible))::before {
+  filter: brightness(.75) saturate(1.25);
 }
 
 .preview-details-toggle {
@@ -388,12 +436,9 @@
   gap: 0;
   padding: 0;
   min-height: 0;
-  color: #040001;
+  color: var(--details-ink);
 }
 
-.preview-view-switch[data-expanded="false"]:is(:hover, :has(.preview-details-toggle:focus-visible)) .preview-details-toggle {
-  color: var(--toolbar-tan);
-}
 .preview-toolbar :is(.preview-rename, .preview-team-code, .preview-reset):focus-visible,
 .preview-view-switch[data-expanded="false"] .preview-details-toggle:focus-visible {
   outline: none;
@@ -449,7 +494,7 @@
   min-height: 0;
   min-width: 0;
   padding: 0;
-  color: #040001;
+  color: var(--details-ink);
   font: calc(36 * var(--control-unit)) / 1 var(--formation-heading-font);
   text-transform: uppercase;
 }
@@ -464,7 +509,8 @@
   content: "";
   inset: 35% auto 35% 0;
   width: max(1px, calc(2 * var(--control-unit)));
-  background: #040001;
+  background-color: var(--details-ink);
+  transition: background-color var(--preview-hover-fade);
 }
 
 .preview-details-options button[aria-pressed="true"] {
@@ -473,6 +519,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .team-preview { --preview-hover-fade: 0s; }
   .preview-view-switch,
   .preview-view-switch[data-expanded="true"] .preview-details-reveal { transition: none; }
 }
@@ -857,17 +904,16 @@
 }
 
 .preview-catalog-actions button::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  pointer-events: none;
   border-image: var(--catalog-button-art) 34 fill / calc(26 * var(--control-unit));
 }
 
-.preview-catalog-actions button:hover::before {
+.preview-catalog-actions button::after {
   border-image: var(--catalog-hover-art) 26 fill / calc(21 * var(--control-unit));
+  opacity: 0;
 }
+
+.preview-catalog-actions button:is(:hover, :focus-visible)::before { opacity: 0; }
+.preview-catalog-actions button:is(:hover, :focus-visible)::after { opacity: 1; }
 
 .preview-catalog-actions .preview-icon {
   width: calc(78 * var(--control-unit));
@@ -902,13 +948,28 @@
 .preview-dialog-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .preview-dialog-body p { margin: 0; color: var(--preview-muted); font-size: 13px; }
 .preview-dialog .preview-control {
+  position: relative;
+  isolation: isolate;
   border: 0;
-  border-image: var(--dialog-button-art) 30 fill / 12px;
   background: transparent;
   color: #241508;
+  transition: color var(--preview-hover-fade);
 }
-.preview-dialog .preview-control:hover { filter: brightness(1.13); }
-.preview-dialog .preview-icon { filter: brightness(.12); }
+.preview-dialog .preview-control::before {
+  border-image: var(--dialog-button-art) 30 fill / 12px;
+  transition: filter var(--preview-hover-fade);
+}
+.preview-dialog .preview-control::after {
+  inset: -5px;
+  border-image: var(--team-name-hover-art) 30 fill / 14px;
+  opacity: 0;
+}
+.preview-dialog-actions .preview-control:not(.preview-primary)::after {
+  border-image: var(--catalog-hover-art) 26 fill / 14px;
+}
+.preview-dialog .preview-control:is(:hover, :focus-visible) { color: var(--preview-text); }
+.preview-dialog .preview-control:is(:hover, :focus-visible)::before { filter: brightness(.26); }
+.preview-dialog .preview-control:is(:hover, :focus-visible)::after { opacity: 1; }
 .preview-dialog .preview-primary { font-weight: 850; }
 
 .preview-sr-only {
@@ -1002,8 +1063,7 @@
       --details-open-width: 220px;
       height: 44px;
     }
-    .preview-view-switch[data-expanded="false"]:not(:hover, :has(.preview-details-toggle:focus-visible))::before,
-    .preview-view-switch[data-expanded="true"]::before { inset-block: 3px; }
+    .preview-view-switch::before { inset-block: 3px; }
     .preview-details-label { font-size: 19px; }
     .preview-view-switch button,
     .preview-roster-actions .preview-reset { min-height: 44px; }
