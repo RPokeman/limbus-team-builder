@@ -1,4 +1,6 @@
 // packages\scraper\src\types.ts
+import type { IdentityStats } from "../../core/src/types.ts";
+
 export type Sin = "lust" | "pride" | "wrath" | "envy" | "gluttony" | "sloth" | "gloom";
 
 export type AttackType = "slash" | "blunt" | "pierce" | "guard" | "counter" | "evade" | "clashable_guard";
@@ -25,6 +27,7 @@ export interface IdentityRecord {
   skills: IdentitySkillMeta[];
   affinities: Sin[];
   statusTags: StatusTag[];
+  stats?: IdentityStats;
 }
 
 /** EGO risk levels as seen on the wiki (kept as-is, uppercase) */

@@ -65,6 +65,13 @@ export interface SkillMeta {
   type: PhysicalType;
 }
 
+export interface IdentityStats {
+  baseHp: number;
+  defenseLevelModifier: number;
+  speed: [min: number, max: number];
+  resistances: Record<"slash" | "pierce" | "blunt", number>;
+}
+
 export interface IdentityRecord {
   gameId?: number;
   page: string;
@@ -77,6 +84,7 @@ export interface IdentityRecord {
   affinities: Sin[];
   statusTags: StatusTag[];
   portraitUrl?: string;
+  stats?: IdentityStats;
 }
 
 export interface EgoCost {

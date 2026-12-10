@@ -64,6 +64,28 @@ function parseIdentitySkill(
   };
 }
 
+function parseResistance(raw = "") {
+  const value = raw.trim().toLowerCase().replace(/\.$/, "");
+  const multipliers: Record<string, number> = {
+    ineffective: 0.5, ineff: 0.5, endured: 0.75, normal: 1, weak: 1.5, fatal: 2,
+  };
+  return multipliers[value] ?? (value ? Number(value) : NaN);
+}
+
+function parseIdentityStats(wikitext: string): IdentityRecord["stats"] {
+  // Only the infobox fields precede the first skill template. Defense skills may
+  // have a different defmod from their Identity.
+  const fields = wikitext.split(/^\|skill1\s*=/mi, 1)[0];
+  const baseHp = Number(getParamLine(fields, "hp") || NaN);
+  const defenseLevelModifier = Number(getParamLine(fields, "defmod") || NaN);
+  const speed = getParamLine(fields, "speed")?.match(/^(\d+)\s*~\s*(\d+)$/);
+  const slash = parseResistance(getParamLine(fields, "slash"));
+  const pierce = parseResistance(getParamLine(fields, "pierce"));
+  const blunt = parseResistance(getParamLine(fields, "blunt"));
+  if (!speed || ![baseHp, defenseLevelModifier, slash, pierce, blunt].every(Number.isFinite)) return;
+  return { baseHp, defenseLevelModifier, speed: [Number(speed[1]), Number(speed[2])], resistances: { slash, pierce, blunt } };
+}
+
 export function parseIdentityPage(args: {
   page: string;
   name: string;
@@ -118,5 +140,6 @@ export function parseIdentityPage(args: {
     skills,
     affinities,
     statusTags,
+    stats: parseIdentityStats(wikitext),
   };
 }

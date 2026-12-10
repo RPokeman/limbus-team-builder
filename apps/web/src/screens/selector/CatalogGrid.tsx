@@ -1,274 +1,81 @@
-// apps/web/src/screens/selector/CatalogGrid.tsx
-import React, { useEffect, useRef, useState } from "react";
-import { SINNER_ORDER, type EgoRecord, type IdentityRecord, type TeamState } from "@limbus/core/types";
-import { egoIconUrl, identityPortraitUrl, rarityBorderUrl } from "../../catalog/assets";
+import React from "react";
+import { SINNER_ORDER, SIN_ORDER, type EgoRecord, type IdentityRecord, type TeamState } from "@limbus/core/types";
+import { egoPortraitUrl, selectorImageUrl, sinIconUrl, sinnerEmblemRingUrl, sinnerEmblemUrl } from "../../catalog/assets";
+import { EgoOverlay, formatIdentityName, IdentityCardArt, SkillOverlay } from "../preview/TeamPane";
+import type { DetailsMode } from "../preview/DetailsToggle";
+import { egoDisplayName, type SelectorMode } from "./filtering";
 import { VerticalDragScroll } from "./VerticalDragScroll";
 
-function LazyImg(props: {
-  src: string;
-  alt: string;
-  style: React.CSSProperties;
-  loading?: "lazy" | "eager";
-}) {
-  const { src, alt, style, loading = "lazy" } = props;
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    if (shouldLoad) return;
-
-    // Fallback: load immediately if IO isn't available.
-    if (typeof IntersectionObserver === "undefined") {
-      setShouldLoad(true);
-      return;
-    }
-
-    const el = ref.current;
-    if (!el) {
-      setShouldLoad(true);
-      return;
-    }
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setShouldLoad(true);
-            obs.disconnect();
-            return;
-          }
-        }
-      },
-      // Start loading a bit before it scrolls into view to avoid pop-in.
-      { root: null, rootMargin: "600px 0px", threshold: 0.01 }
-    );
-
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [shouldLoad]);
-
-  return (
-    <div ref={ref} style={{ position: "absolute", inset: 0 }}>
-      {shouldLoad ? (
-        <img
-          src={src}
-          alt={alt}
-          draggable={false}
-          loading={loading}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          style={style}
-        />
-      ) : null}
-    </div>
-  );
-}
-
-export function CatalogGrid(props: {
-  mode: "identities" | "ego";
-
+export function CatalogGrid({
+  mode, orderedKeys, byIdentityKey, byEgoKey, teamState, details, showEgoCosts, onPickIdentity, onPickEgo,
+}: {
+  mode: SelectorMode;
   orderedKeys: string[];
   byIdentityKey: Map<string, IdentityRecord>;
   byEgoKey: Map<string, EgoRecord>;
-
   teamState: TeamState;
-
+  details: DetailsMode;
+  showEgoCosts: boolean;
   onPickIdentity: (key: string) => void;
   onPickEgo: (key: string) => void;
 }) {
-  const {
-    mode,
-    orderedKeys,
-    byIdentityKey,
-    byEgoKey,
-    teamState,
-    onPickIdentity,
-    onPickEgo,
-  } = props;
-
   return (
-    <div style={{ padding: 12, height: "100%", minHeight: 0 }}>
-      <VerticalDragScroll height="100%">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, var(--catalog-item-width)), 1fr))",
-            gap: 10,
-            paddingRight: 6,
-          }}
-        >
-          {orderedKeys.map((key) => {
-            if (mode === "identities") {
-              const rec = byIdentityKey.get(key);
-              if (!rec) return null;
-
-              const slot = teamState.slots[SINNER_ORDER.indexOf(rec.sinner)];
-              const active = slot?.identityKey === rec.page;
-              const enabled = rec.gameId !== undefined;
-              const portrait = identityPortraitUrl(rec.page);
-              const border = rarityBorderUrl(rec.rarity);
-
-              return (
-                <button
-                  key={key}
-                  onClick={() => onPickIdentity(key)}
-                  disabled={!enabled}
-                  style={cardStyle(active, enabled)}
-                  title={enabled ? rec.name : `${rec.name} (team code ID pending)`}
-                >
-                  <div
-                    style={{
-                      position: "relative",
-                      width: "100%",
-                      aspectRatio: "333 / 465",
-                      borderRadius: 12,
-                      overflow: "hidden",
-                      background: "#0b0b0d",
-                    }}
-                  >
-                    <LazyImg
-                      src={portrait}
-                      alt={rec.name}
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        userSelect: "none",
-                        pointerEvents: "none",
-                      }}
-                    />
-
-                    <img
-                      src={border}
-                      alt=""
-                      draggable={false}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "fill",
-                        userSelect: "none",
-                        pointerEvents: "none",
-                      }}
-                    />
-                  </div>
-
-                  <div
-                    style={{
-                      marginTop: 8,
-                      fontWeight: 900,
-                      fontSize: 12,
-                      lineHeight: 1.2,
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {rec.name}
-                  </div>
-                  {!enabled && <small>Team code ID pending</small>}
-                </button>
-              );
-            }
-
-            const rec = byEgoKey.get(key);
-            if (!rec) return null;
-
-            const { tier } = rec;
-            const slot = teamState.slots[SINNER_ORDER.indexOf(rec.sinner)];
-            const active = slot?.egos[tier] === rec.page;
-            const enabled = rec.gameId !== undefined;
-            const icon = egoIconUrl(rec.page);
-
+    <VerticalDragScroll>
+      {!orderedKeys.length && <p className="selector-empty" role="status">No matches for these filters.</p>}
+      <div className="selector-cards" data-mode={mode} data-details={details}>
+        {orderedKeys.map((key) => {
+          if (mode === "identities") {
+            const identity = byIdentityKey.get(key);
+            if (!identity) return null;
+            const slot = teamState.slots[SINNER_ORDER.indexOf(identity.sinner)];
+            const active = slot?.identityKey === key;
+            const enabled = identity.gameId !== undefined;
+            const title = enabled ? identity.name : `${identity.name} (team code ID pending)`;
             return (
-              <button
-                key={key}
-                onClick={() => onPickEgo(key)}
-                disabled={!enabled}
-                style={cardStyle(active, enabled)}
-                title={enabled ? rec.name : `${rec.name} (team code ID pending)`}
-              >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    aspectRatio: "1 / 1",
-                    borderRadius: 12,
-                    overflow: "hidden",
-                    background: "#0b0b0d",
-                  }}
-                >
-                  <LazyImg
-                    src={icon}
-                    alt={rec.name}
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      userSelect: "none",
-                      pointerEvents: "none",
-                    }}
-                  />
-
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: 8,
-                      right: 8,
-                      padding: "4px 8px",
-                      borderRadius: 999,
-                      background: "rgba(0,0,0,0.65)",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      fontWeight: 900,
-                      fontSize: 11,
-                      letterSpacing: 0.2,
-                      pointerEvents: "none",
-                    }}
-                  >
-                    {tier}
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    marginTop: 8,
-                    fontWeight: 900,
-                    fontSize: 12,
-                    lineHeight: 1.2,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {rec.name}
-                </div>
-                {!enabled && <small>Team code ID pending</small>}
+              <button key={key} type="button" className="preview-card selector-identity-card" title={title}
+                aria-label={title} aria-pressed={active} disabled={!enabled} onClick={() => onPickIdentity(key)}>
+                <IdentityCardArt identity={identity} sinner={identity.sinner} catalog />
+                {details === "min" && (
+                  <span className="preview-card-name">{formatIdentityName(identity.prefix || identity.name, identity.gameId)}</span>
+                )}
+                {details === "skills" && <SkillOverlay identity={identity} />}
+                {details === "ego" && <EgoOverlay slot={slot} egos={byEgoKey} />}
+                {active && <img className="selector-selected" src={selectorImageUrl("selected")} alt="" draggable={false} />}
               </button>
             );
-          })}
-        </div>
-      </VerticalDragScroll>
-    </div>
-  );
-}
+          }
 
-function cardStyle(active: boolean, enabled: boolean): React.CSSProperties {
-  return {
-    padding: 10,
-    borderRadius: 14,
-    border: `1px solid ${active ? "#ffb84d" : "#2a2a33"}`,
-    background: active ? "rgba(255,184,77,0.08)" : "#101015",
-    color: "#eee",
-    cursor: enabled ? "pointer" : "default",
-    opacity: enabled ? 1 : 0.75,
-    textAlign: "left",
-  };
+          const ego = byEgoKey.get(key);
+          if (!ego) return null;
+          const slot = teamState.slots[SINNER_ORDER.indexOf(ego.sinner)];
+          const active = slot?.egos[ego.tier] === key;
+          const enabled = ego.gameId !== undefined;
+          const title = enabled ? ego.name : `${ego.name} (team code ID pending)`;
+          return (
+            <button key={key} type="button" className="selector-ego-card" title={title} aria-label={title}
+              aria-pressed={active} disabled={!enabled} data-sin={ego.affinity} onClick={() => onPickEgo(key)}>
+              <img className="selector-ego-art" src={egoPortraitUrl(ego.page)} alt={ego.name}
+                loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} />
+              <span className="preview-card-emblem" aria-hidden="true">
+                <img className="preview-emblem-ring" src={sinnerEmblemRingUrl(1)} alt="" draggable={false} />
+                <img className="preview-emblem-icon" src={sinnerEmblemUrl(ego.sinner)} alt="" draggable={false} />
+              </span>
+              <span className="selector-ego-label">
+                <img className="selector-ego-tier" src={selectorImageUrl(`ego-${ego.tier.toLowerCase()}`)} alt={ego.tier} draggable={false} />
+                <span>{egoDisplayName(ego)}</span>
+              </span>
+              {active && <img className="selector-selected" src={selectorImageUrl("selected")} alt="" draggable={false} />}
+              {showEgoCosts && (
+                <span className="selector-ego-costs" aria-label="Sin costs">
+                  {SIN_ORDER.filter((sin) => ego.cost[sin] > 0).map((sin) => (
+                    <span key={sin}><img src={sinIconUrl(sin)} alt={sin} draggable={false} />{ego.cost[sin]}</span>
+                  ))}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </VerticalDragScroll>
+  );
 }

@@ -42,6 +42,11 @@ export function egoIconUrl(egoPage: string) {
   return assetUrl(`images/egos/${encodeURIComponent(egoPage)}.png`);
 }
 
+export function egoPortraitUrl(egoPage: string) {
+  const url = egoIconUrl(egoPage);
+  return url.replace(/^(https:\/\/limbuscompany\.wiki\.gg\/images\/)thumb\/([^/]+)\/\d+px-[^/]+$/, "$1$2");
+}
+
 export function rarityBorderUrl(rarity: number) {
   return assetUrl(`images/types/rarity_border/rarity_${rarity}.png`);
 }
@@ -54,6 +59,10 @@ const formationImages = "images/ui/formation";
 
 export function formationImageUrl(path: string) {
   return assetUrl(`${formationImages}/${path}.png`);
+}
+
+export function selectorImageUrl(name: string) {
+  return assetUrl(`images/ui/selector/${name}.png`);
 }
 
 export type PreviewControlIconName = "rename" | "copy" | "reset" | "identity" | "ego" | "details";

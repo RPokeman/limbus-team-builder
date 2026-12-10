@@ -96,6 +96,7 @@ export default function App(): JSX.Element {
     return (
       <SelectorScreen
         dataset={dataset}
+        teamName={activeTeam.name}
         teamState={teamState}
         setTeamState={setTeamStateAndSync}
         onBack={() => setSelector(null)}

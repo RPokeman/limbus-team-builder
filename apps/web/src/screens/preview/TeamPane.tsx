@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { EGO_TIER_ORDER, SINNER_ORDER, type Catalog, type EgoRecord, type IdentityRecord,
-  type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
+  type SinnerId, type SkillMeta, type TeamSlot, type TeamState } from "@limbus/core/types";
 import { egoIconUrl, formationImageUrl, identityPortraitUrl, physicalIconUrl, rarityBorderUrl, rarityMarkUrl,
   sinnerEmblemRingUrl, sinnerEmblemUrl, skillFrameUrl } from "../../catalog/assets";
 import type { DetailsMode } from "./DetailsToggle";
@@ -8,7 +8,7 @@ import identityNameBreaks from "../../../../../data/identity-name-breaks.json";
 
 const nameBreaksByGameId: Partial<Record<number, { title: string; breaks: number[] }>> = identityNameBreaks;
 
-function formatIdentityName(label: string, gameId?: number) {
+export function formatIdentityName(label: string, gameId?: number) {
   const layout = gameId === undefined ? undefined : nameBreaksByGameId[gameId];
   if (layout?.title !== label) return label;
 
@@ -26,6 +26,37 @@ const skillRows = [
   { slot: "skill3", label: "III", number: 3 },
   { slot: "defense", label: "DEF", number: null },
 ] as const;
+
+export function IdentityCardArt({ identity, sinner, catalog = false }: {
+  identity?: IdentityRecord;
+  sinner: SinnerId;
+  catalog?: boolean;
+}) {
+  const rarity = identity?.rarity ?? 1;
+  return (
+    <>
+      <span className="preview-card-art" aria-hidden={!catalog}>
+        {identity && (
+          <img
+            className="preview-card-portrait"
+            src={identityPortraitUrl(identity.page)}
+            alt={catalog ? identity.name : ""}
+            loading={catalog ? "lazy" : undefined}
+            draggable={false}
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+        )}
+      </span>
+      <img className="preview-card-frame" src={rarityBorderUrl(rarity)} alt="" draggable={false} decoding="async" />
+      <img className="preview-card-rarity" src={rarityMarkUrl(rarity)} alt="" draggable={false} />
+      <span className="preview-card-emblem" aria-hidden="true">
+        <img className="preview-emblem-ring" src={sinnerEmblemRingUrl(rarity)} alt="" draggable={false} />
+        <img className="preview-emblem-icon" src={sinnerEmblemUrl(sinner)} alt="" draggable={false} />
+      </span>
+    </>
+  );
+}
 
 export default function TeamPane({
   dataset,
@@ -59,24 +90,7 @@ export default function TeamPane({
             aria-describedby={`preview-card-description-${index}`}
             onClick={() => onClickCard(index)}
           >
-            <span className="preview-card-art" aria-hidden="true">
-              {identity && (
-                <img
-                  className="preview-card-portrait"
-                  src={identityPortraitUrl(identity.page)}
-                  alt=""
-                  draggable={false}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                />
-              )}
-            </span>
-            <img className="preview-card-frame" src={rarityBorderUrl(rarity)} alt="" draggable={false} decoding="async" aria-hidden="true" />
-            <img className="preview-card-rarity" src={rarityMarkUrl(rarity)} alt="" draggable={false} aria-hidden="true" />
-            <span className="preview-card-emblem" aria-hidden="true">
-              <img className="preview-emblem-ring" src={sinnerEmblemRingUrl(rarity)} alt="" draggable={false} />
-              <img className="preview-emblem-icon" src={sinnerEmblemUrl(sinner)} alt="" draggable={false} />
-            </span>
+            <IdentityCardArt identity={identity} sinner={sinner} />
             <span
               id={`preview-card-description-${index}`}
               className={detailsMode === "min" ? "preview-card-name" : "preview-sr-only"}
@@ -94,7 +108,7 @@ export default function TeamPane({
   );
 }
 
-function SkillOverlay({ identity }: { identity?: IdentityRecord }) {
+export function SkillOverlay({ identity }: { identity?: IdentityRecord }) {
   return (
     <span className="preview-card-overlay preview-skill-overlay">
       {skillRows.map(({ slot, label, number }) => {
@@ -117,7 +131,7 @@ function SkillOverlay({ identity }: { identity?: IdentityRecord }) {
   );
 }
 
-function EgoOverlay({ slot, egos }: { slot?: TeamSlot; egos: Map<string, EgoRecord> }) {
+export function EgoOverlay({ slot, egos }: { slot?: TeamSlot; egos: Map<string, EgoRecord> }) {
   return (
     <span className="preview-card-overlay preview-ego-overlay">
       {EGO_TIER_ORDER.map((tier) => {

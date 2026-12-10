@@ -15,23 +15,20 @@ export function parseDateDotsToIso(dots: string): string | null {
   return `${m[1]}-${m[2]}-${m[3]}`;
 }
 
-/** Extracts the "{{Skill ...}}" template content after a parameter like |skill1=, |defense=, |skill= */
+/** Extracts the skill template after a parameter such as |skill1= or |defense=. */
 export function extractSkillBlock(src: string, paramKey: string): string | null {
-  const startRe = new RegExp(`^\\|${escapeRegExp(paramKey)}\\s*=\\s*\\{\\{Skill\\b`, "mi");
-  const start = src.search(startRe);
-  if (start < 0) return null;
-
-  const tail = src.slice(start);
-  const idx = tail.indexOf("{{Skill");
-  if (idx < 0) return null;
+  const startRe = new RegExp(`^\\|${escapeRegExp(paramKey)}\\s*=\\s*(\\{\\{(?:Skill|UptieSkills)\\b)`, "mi");
+  const match = startRe.exec(src);
+  if (!match) return null;
+  const start = match.index + match[0].length - match[1].length;
 
   let depth = 0;
-  for (let i = idx; i < tail.length - 1; i++) {
-    const two = tail.slice(i, i + 2);
+  for (let i = start; i < src.length - 1; i++) {
+    const two = src.slice(i, i + 2);
     if (two === "{{") depth++;
     else if (two === "}}") depth--;
 
-    if (depth === 0) return tail.slice(idx, i + 2);
+    if (depth === 0) return src.slice(start, i + 2);
   }
   return null;
 }

@@ -1,7 +1,37 @@
-import type { EgoRecord, EgoTier, IdentityRarity, IdentityRecord, PhysicalType, Sin, StatusTag } from "@limbus/core/types";
+import { EGO_TIER_ORDER, type EgoRecord, type EgoTier, type IdentityRarity, type IdentityRecord, type PhysicalType, type Sin, type StatusTag } from "@limbus/core/types";
 
 export type SelectorMode = "identities" | "ego";
 export type SinnerFilter = "ALL" | number;
+export type SortKey = "rank" | "name" | "speed" | "defense" | "hp" | "slash" | "pierce" | "blunt";
+export type SortOrder = { key: SortKey; direction: "asc" | "desc" };
+export const defaultSort: SortOrder = { key: "rank", direction: "desc" };
+
+export function egoDisplayName(ego: EgoRecord): string {
+  const suffix = ` ${ego.sinner}`;
+  return ego.name.endsWith(suffix) ? ego.name.slice(0, -suffix.length) : ego.name;
+}
+
+export function compareCatalogRecords(a: IdentityRecord | EgoRecord, b: IdentityRecord | EgoRecord, sort: SortOrder) {
+  const direction = sort.direction === "asc" ? 1 : -1;
+  if (sort.key === "name") return a.name.localeCompare(b.name) * direction;
+  if (sort.key === "rank") {
+    const rank = (record: IdentityRecord | EgoRecord) => "rarity" in record ? record.rarity : EGO_TIER_ORDER.indexOf(record.tier);
+    return (rank(a) - rank(b)) * direction;
+  }
+  const aStats = "rarity" in a ? a.stats : undefined;
+  const bStats = "rarity" in b ? b.stats : undefined;
+  if (!aStats || !bStats) return Number(Boolean(bStats)) - Number(Boolean(aStats));
+  switch (sort.key) {
+    case "speed":
+      return (aStats.speed[1] - bStats.speed[1] || aStats.speed[0] - bStats.speed[0]) * direction;
+    case "defense":
+      return (aStats.defenseLevelModifier - bStats.defenseLevelModifier) * direction;
+    case "hp":
+      return (aStats.baseHp - bStats.baseHp) * direction;
+    default:
+      return (aStats.resistances[sort.key] - bStats.resistances[sort.key]) * direction;
+  }
+}
 
 export type IdentityFilterState = {
   rarity: Set<IdentityRarity>;
