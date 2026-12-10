@@ -88,6 +88,14 @@ export default function PreviewScreen({
           />
         </section>
 
+        <footer className="preview-attribution" aria-label="Project attribution">
+          <p>Limbus Team Builder is an unofficial, fan-made project.</p>
+          <p>
+            Limbus Company, its game assets, trademarks, copyrights, and other intellectual property belong to Project Moon.
+            All rights reserved.
+          </p>
+        </footer>
+
         <aside className="preview-tools" aria-label="Sin totals and catalogs">
           <SinCostPanel dataset={dataset} team={teamState} />
           <QuickButtons

@@ -26,8 +26,8 @@
   --formation-number-font: "Bebas Kai", "Mikodacs", sans-serif;
   position: relative;
   height: 100%;
-  overflow: clip;
-  container: loadout / inline-size;
+  overflow: hidden auto;
+  container: loadout / size;
   color-scheme: dark;
   scrollbar-color: #87613a var(--preview-bg);
   color: var(--preview-text);
@@ -36,8 +36,9 @@
 }
 
 .preview-layout {
-  /* Scale With Screen Size, Match Width. Only the viewport defines this unit. */
-  --canvas-unit: calc(100cqw / 3000);
+  /* Grow the width-scaled canvas while there is room for the roster and credit. */
+  --width-unit: calc(100cqw / 3000);
+  --canvas-unit: clamp(var(--width-unit), calc((100cqh - 94px) / 1114.45), calc(1.1 * var(--width-unit)));
   --control-unit: var(--canvas-unit);
   --roster-width: calc(2065 * var(--canvas-unit));
   --roster-height: calc(1114.45 * var(--canvas-unit));
@@ -49,17 +50,33 @@
   --row-gap: calc(15 * var(--canvas-unit));
   --columns: 6;
   --card-scale: 102%;
-  position: absolute;
-  /* Keep the roster's Unity vertical anchor as the side panels move with it. */
-  top: calc((100% - var(--roster-height)) / 2 - 97.5 * var(--canvas-unit));
-  left: 50%;
-  transform: translateX(-50%);
   display: grid;
   grid-template-columns: max-content var(--roster-width) max-content;
   grid-template-rows: var(--roster-height);
+  grid-template-areas:
+    "teams roster tools"
+    ". attribution .";
   align-items: start;
+  width: max-content;
+  margin-inline: auto;
+  /* Keep the Unity anchor where it fits and scroll from the top on short screens. */
+  padding-block: max(12px, calc((100cqh - var(--roster-height)) / 2 - 97.5 * var(--canvas-unit))) 24px;
   font-size: calc(26 * var(--control-unit));
 }
+
+.preview-attribution {
+  grid-area: attribution;
+  justify-self: center;
+  max-width: 72ch;
+  margin-block-start: calc(-12 * var(--canvas-unit));
+  padding-inline: 12px;
+  color: var(--preview-muted);
+  font-size: clamp(.8125rem, calc(18 * var(--canvas-unit)), 1rem);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.preview-attribution p { margin: 0; }
 
 .preview-panel {
   min-width: 0;
@@ -222,6 +239,7 @@
 }
 
 .preview-teams {
+  grid-area: teams;
   position: relative;
   z-index: 2;
   align-self: stretch;
@@ -299,6 +317,7 @@
 .preview-teams-picker { display: none; }
 
 .preview-roster {
+  grid-area: roster;
   position: relative;
   height: var(--roster-height);
   z-index: 1;
@@ -795,6 +814,7 @@
 .preview-ego-portrait { width: 26%; height: 82%; object-fit: cover; }
 
 .preview-tools {
+  grid-area: tools;
   --sin-panel-width: calc(282 * var(--canvas-unit));
   display: grid;
   justify-items: center;
@@ -981,8 +1001,6 @@
 }
 
 @media (hover: none) and (pointer: coarse) and (width < 74rem) {
-  .team-preview { overflow: auto; }
-
   .preview-layout {
     /* The touch layout keeps browser-sized tap targets. */
     --control-unit: 0.038rem;
@@ -992,14 +1010,16 @@
     --row-gap: 10px;
     --column-gap: 9px;
     --card-scale: 100%;
-    position: static;
-    transform: none;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
+    grid-template-areas: "teams" "roster" "attribution" "tools";
+    width: auto;
     margin: 12px;
-    padding-block-end: 12px;
+    padding-block: 0 12px;
     gap: 12px;
   }
+
+  .preview-attribution { margin: 0; }
 
   .preview-teams,
   .preview-roster,
