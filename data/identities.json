@@ -787,9 +787,9 @@
       "wrath"
     ],
     "statusTags": [
+      "burn",
       "sinking",
-      "poise",
-      "burn"
+      "poise"
     ],
     "stats": {
       "baseHp": 66,
@@ -2603,8 +2603,8 @@
       "pride"
     ],
     "statusTags": [
-      "poise",
-      "tremor"
+      "tremor",
+      "poise"
     ],
     "stats": {
       "baseHp": 72,
@@ -4287,7 +4287,7 @@
     "sinner": "Meursault",
     "rarity": 3,
     "releaseDate": "2026-12-10",
-    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Placeholder_Identity.png/256px-Placeholder_Identity.png",
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Heishou_Pack_-_Si_Branch_Adept_Meursault_Uptied.png/256px-Heishou_Pack_-_Si_Branch_Adept_Meursault_Uptied.png",
     "skills": [
       {
         "slot": "skill1",
@@ -8849,7 +8849,7 @@
     "sinner": "Sinclair",
     "rarity": 3,
     "releaseDate": "2026-12-10",
-    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Placeholder_Identity.png/256px-Placeholder_Identity.png",
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Night_Drifter_of_the_Drunken_Palm_Sinclair_Uptied.png/256px-Night_Drifter_of_the_Drunken_Palm_Sinclair_Uptied.png",
     "skills": [
       {
         "slot": "skill1",

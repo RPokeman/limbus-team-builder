@@ -1841,16 +1841,16 @@
       "wrath": 0,
       "lust": 0,
       "sloth": 0,
-      "gluttony": 0,
-      "gloom": 0,
+      "gluttony": 6,
+      "gloom": 2,
       "pride": 0,
-      "envy": 0
+      "envy": 2
     },
     "statusTags": [
       "rupture",
       "poise"
     ],
-    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Placeholder_E.G.O.png/130px-Placeholder_E.G.O.png"
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Tears_of_the_Tarnished_Blood_%E6%B1%9A%E8%A1%80%E6%B3%A3%E6%B7%9A_Ishmael.png/130px-Tears_of_the_Tarnished_Blood_%E6%B1%9A%E8%A1%80%E6%B3%A3%E6%B7%9A_Ishmael.png"
   },
   {
     "page": "What_is_Cast_Rodion",
