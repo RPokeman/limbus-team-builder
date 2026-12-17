@@ -6835,8 +6835,8 @@
       "wrath",
       "sloth",
       "gloom",
-      "envy",
-      "pride"
+      "pride",
+      "envy"
     ],
     "statusTags": [
       "tremor",
@@ -7913,8 +7913,8 @@
       "sloth"
     ],
     "statusTags": [
-      "tremor",
-      "charge"
+      "charge",
+      "tremor"
     ],
     "stats": {
       "baseHp": 72,
@@ -8445,7 +8445,8 @@
     "affinities": [
       "gloom",
       "envy",
-      "wrath"
+      "wrath",
+      "lust"
     ],
     "statusTags": [
       "burn"
@@ -8824,8 +8825,8 @@
       "pride"
     ],
     "statusTags": [
-      "poise",
-      "tremor"
+      "tremor",
+      "poise"
     ],
     "stats": {
       "baseHp": 72,
@@ -9734,8 +9735,8 @@
       "envy"
     ],
     "statusTags": [
-      "poise",
-      "tremor"
+      "tremor",
+      "poise"
     ],
     "stats": {
       "baseHp": 85,
