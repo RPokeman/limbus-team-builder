@@ -645,6 +645,30 @@
     "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Red_Sheet_Don_Quixote.png/130px-Red_Sheet_Don_Quixote.png"
   },
   {
+    "page": "TV_Special:_Christmas_Shift_Don_Quixote",
+    "name": "TV Special: Christmas Shift Don Quixote",
+    "sinner": "Don Quixote",
+    "tier": "HE",
+    "releaseDate": "2026-12-24",
+    "isDefault": false,
+    "affinity": "pride",
+    "type": "blunt",
+    "cost": {
+      "wrath": 0,
+      "lust": 0,
+      "sloth": 4,
+      "gluttony": 0,
+      "gloom": 0,
+      "pride": 4,
+      "envy": 0
+    },
+    "statusTags": [
+      "tremor",
+      "poise"
+    ],
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/TV_Special_Christmas_Shift_Don_Quixote.png/130px-TV_Special_Christmas_Shift_Don_Quixote.png"
+  },
+  {
     "page": "Yearning-Mircalla_Don_Quixote",
     "name": "Yearning-Mircalla Don Quixote",
     "sinner": "Don Quixote",

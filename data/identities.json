@@ -7020,6 +7020,60 @@
     }
   },
   {
+    "page": "Haute_Couture::Le_Noir_B2F_Dyehouse_Ishmael",
+    "name": "Haute Couture::Le Noir B2F Dyehouse Ishmael",
+    "prefix": "Haute Couture::Le Noir B2F Dyehouse",
+    "sinner": "Ishmael",
+    "rarity": 3,
+    "releaseDate": "2026-12-24",
+    "portraitUrl": "https://limbuscompany.wiki.gg/images/thumb/Haute_Couture_Le_Noir_B2F_Dyehouse_Ishmael_Uptied.png/256px-Haute_Couture_Le_Noir_B2F_Dyehouse_Ishmael_Uptied.png",
+    "skills": [
+      {
+        "slot": "skill1",
+        "sin": "wrath",
+        "type": "blunt"
+      },
+      {
+        "slot": "skill2",
+        "sin": "lust",
+        "type": "blunt"
+      },
+      {
+        "slot": "skill3",
+        "sin": "sloth",
+        "type": "blunt"
+      },
+      {
+        "slot": "defense",
+        "sin": "sloth",
+        "type": "blunt"
+      }
+    ],
+    "affinities": [
+      "wrath",
+      "lust",
+      "sloth"
+    ],
+    "statusTags": [
+      "tremor",
+      "charge"
+    ],
+    "stats": {
+      "baseHp": 82,
+      "hpGrowth": 2.82,
+      "defenseLevelModifier": 0,
+      "speed": [
+        4,
+        6
+      ],
+      "resistances": {
+        "slash": 2,
+        "pierce": 1,
+        "blunt": 0.5
+      }
+    }
+  },
+  {
     "page": "LCB_Sinner_Rodion",
     "name": "LCB Sinner Rodion",
     "prefix": "LCB Sinner",
